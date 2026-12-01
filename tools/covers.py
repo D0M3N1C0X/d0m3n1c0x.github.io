@@ -52,6 +52,16 @@ SPECS = {
                   ["3 engines", "Python, a live spreadsheet and a browser tool, in agreement"]],
         "chips": ["Python", "Excel and Google Sheets", "Browser tool", "Sourced rules"],
     },
+    "strategic-workforce-plan": {
+        "eyebrow": "Workforce planning · four countries, three years",
+        "title": "Who stays, who to hire, what it costs",
+        "sub": "A three-year workforce plan for the portfolio's 3,443-person employer: supply tested on its own history, "
+               "demand from the cost model's plan, pension ages and labour markets from official sources, skills from ESCO.",
+        "stats": [["2,418", "of today's 3,443 still here in June 2029, before any hiring"],
+                  ["1,879", "hires in three years to meet the plan; 61 of them are the cost of uncertainty"],
+                  ["4.7 months", "to fill a customer service post in Munich, against one in Spain (Eurostat)"]],
+        "chips": ["Python", "Excel model", "Scenario tool", "Official sources"],
+    },
     "workforce-cost-model": {
         "eyebrow": "People budget · HR and finance",
         "title": "What will next year's people cost be?",
@@ -150,7 +160,7 @@ SPECS = {
         "title": "Domenico Perroni",
         "sub": "I build the analysis an HR function runs on: payroll checks, pay transparency reporting, workforce costs and "
                "business cases. Every figure computed twice or traced to its source.",
-        "stats": [["6,738", "figures reconciled between Python and Excel"], ["12", "projects to open live, nothing to install"],
+        "stats": [["7,488", "figures reconciled between Python and Excel"], ["13", "projects to open live, nothing to install"],
                   ["5", "languages: Italian, English, Spanish, French, Polish"]],
         "chips": ["Payroll", "Pay transparency", "Workforce planning", "Business analysis"],
     },
@@ -159,7 +169,7 @@ SPECS = {
         "title": "Prove the spreadsheet matches the model",
         "sub": "excel-twin checks that a workbook's live formulas reproduce a Python model, recalculates it with LibreOffice "
                "in CI and keeps .xlsx files byte-stable.",
-        "stats": [["8", "analysis repositories reconcile through it"], ["6,738", "figures checked between Python and Excel"],
+        "stats": [["9", "analysis repositories reconcile through it"], ["7,488", "figures checked between Python and Excel"],
                   ["34.25", "ROUND(34.245, 2) the way Excel computes it"]],
         "chips": ["Python 3.12+", "openpyxl", "LibreOffice", "Typed"],
     },
@@ -172,7 +182,7 @@ CASES_CARD = {
     "title": "Ten client questions, one page each",
     "sub": "The question, what was done, what it found and what real data would change. Every page is also a PDF "
            "to attach to an application.",
-    "stats": [["10", "case studies, each also a PDF"], ["6,738", "values reconciled between Excel and Python"]],
+    "stats": [["12", "case studies, each also a PDF"], ["7,488", "values reconciled between Excel and Python"]],
     "chips": ["Pay transparency", "AI Act", "Payroll", "Automation"],
 }
 

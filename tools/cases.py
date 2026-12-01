@@ -253,6 +253,109 @@ CASES = [
         "skills": ["Pay structures", "Market pricing", "Compa-ratio", "Excel modelling", "Python"],
     },
     {
+        "slug": "strategic-workforce-plan",
+        "repo": "strategic-workforce-plan",
+        "translation": "strategic-workforce-plan-it",
+        "media": ("swp-tool", "The scenario tool: fast growth against the base case, then a tight labour market, with "
+                              "today's staff still here, demand, headcount and hires year by year."),
+        "tag": "Workforce planning",
+        "title": "Who stays, who to hire, and what it costs",
+        "as_of": "1 December 2026",
+        "client": "The portfolio's employer, 3,443 people in Milan, Kraków, Munich and Barcelona, planning FY2027 to "
+                  "FY2029.",
+        "question": "How many of today's people will still be here in three years, what will the business need, how many "
+                    "hires close the gap, and what does that cost?",
+        "did": [
+            "Projected today's staff cell by cell with a Markov model, after testing seven rules on the organisation's "
+            "own history: the simplest won, and the report shows where its interval fails.",
+            "Took FY2027 demand from workforce-cost-model's headcount plan and priced every hire with its employer-cost "
+            "rules, copied at a pinned checksum, so the two models plan the same year the same way.",
+            "Read pension ages in the texts of four countries, set time to hire from Eurostat's vacancy rates and mapped "
+            "each role to ESCO's skills to see which gaps internal moves could fill.",
+            "Built the plan three ways that agree: Python, a live Excel model and a scenario tool.",
+        ],
+        "kpis": [("2,418", "of today's 3,443 still here in June 2029, before any hiring"),
+                 ("1,879", "hires in three years; 22% of hires leave within their first year"),
+                 ("61", "extra FY2027 hires that uncertainty alone requires"),
+                 ("4.7 months", "to fill a customer service post in Munich, one in Spain")],
+        "found": [
+            "On one year of history, one exit rate for everyone, higher for new joiners, forecasts better than each "
+            "team's own rate: 7.3% error by cell against 12.7%.",
+            "Retirement is not the risk: with a median age of 34, four people reach their pension age in three years. "
+            "The labour market is: Munich's customer service takes almost five times as long to staff as Spain's.",
+            "A plan built on averages under-hires: in FY2027 the simulations need 61 more hires than the expected plan, "
+            "because spare people in one team cannot fill gaps in another.",
+        ],
+        "real": [
+            "Several years of HR history, so rates can differ by team and the backtest can judge promotions too.",
+            "Demand drivers from the business, team by team, instead of illustrative ones.",
+            "The client's own job architecture in place of ESCO occupations, to measure skills overlap properly.",
+        ],
+        "checked": "The Excel model checked against Python on 750 values and recalculated by LibreOffice in CI; the tool "
+                   "on 7,938 values in six scenarios; workforce-cost-model's rules and the employee file at pinned "
+                   "checksums; pension ages, Eurostat and ESCO read at source on 30 November 2026.",
+        "links": [("Read the report", f"{SITE}/strategic-workforce-plan/"),
+                  ("Try the scenario tool", f"{SITE}/strategic-workforce-plan/tool/")],
+        "skills": ["Workforce planning", "Markov models", "Forecast validation", "Excel modelling", "Python"],
+    },
+    {
+        "slug": "strategic-workforce-plan-it",
+        "repo": "strategic-workforce-plan",
+        "lang": "it",
+        "translation": "strategic-workforce-plan",
+        "media": ("swp-tool", "Lo strumento degli scenari: crescita forte contro lo scenario base, poi un mercato del "
+                              "lavoro teso, con il personale di oggi ancora presente, il fabbisogno, l'organico e le "
+                              "assunzioni anno per anno."),
+        "tag": "Pianificazione del personale",
+        "title": "Chi resta, chi assumere e quanto costa",
+        "as_of": "1 dicembre 2026",
+        "client": "Il datore di lavoro del portfolio, 3.443 persone a Milano, Cracovia, Monaco e Barcellona, che pianifica "
+                  "dal FY2027 al FY2029.",
+        "question": "Quante delle persone di oggi ci saranno ancora tra tre anni, di quante ne avrà bisogno il business, "
+                    "quante assunzioni chiudono la differenza e quanto costano?",
+        "did": [
+            "Ho proiettato il personale di oggi cella per cella con un modello di Markov, dopo aver messo alla prova "
+            "sette regole sulla storia dell'organizzazione: ha vinto la più semplice, e il rapporto mostra dove il suo "
+            "intervallo non tiene.",
+            "Ho preso il fabbisogno del FY2027 dal piano di organico di workforce-cost-model e ho prezzato ogni "
+            "assunzione con le sue regole sul costo del lavoro, copiate con un checksum fissato: i due modelli "
+            "pianificano lo stesso anno allo stesso modo.",
+            "Ho letto le età di pensione nei testi di quattro paesi, fissato i tempi di assunzione dai tassi di posti "
+            "vacanti Eurostat e collegato ogni ruolo alle competenze ESCO, per vedere quali buchi la mobilità interna "
+            "può coprire.",
+            "Ho costruito il piano in tre forme che danno lo stesso risultato: Python, un modello Excel con formule "
+            "vive e uno strumento per gli scenari.",
+        ],
+        "kpis": [("2.418", "delle 3.443 persone di oggi ancora presenti a giugno 2029, prima di assumere"),
+                 ("1.879", "assunzioni in tre anni; il 22% dei nuovi assunti esce entro il primo anno"),
+                 ("61", "assunzioni in più nel FY2027 dovute solo all'incertezza"),
+                 ("4,7 mesi", "per coprire un posto nel customer service di Monaco, uno in Spagna")],
+        "found": [
+            "Con un solo anno di storia, un unico tasso di uscita per tutti, più alto per i nuovi assunti, prevede "
+            "meglio del tasso di ogni team: 7,3% di errore per cella contro 12,7%.",
+            "Il rischio non sono le pensioni: con un'età mediana di 34 anni, in tre anni sono quattro le persone che "
+            "raggiungono l'età di pensione. Il rischio è il mercato del lavoro: il customer service di Monaco richiede "
+            "quasi cinque volte il tempo della Spagna.",
+            "Un piano costruito sulle medie assume troppo poco: nel FY2027 le simulazioni richiedono 61 assunzioni in "
+            "più del piano atteso, perché le persone in più in un team non coprono i buchi di un altro.",
+        ],
+        "real": [
+            "Diversi anni di storia HR, così i tassi possono variare per team e la prova può giudicare anche le "
+            "promozioni.",
+            "I driver di fabbisogno dal business, team per team, al posto di quelli illustrativi.",
+            "L'architettura dei ruoli del cliente al posto delle professioni ESCO, per misurare bene le competenze in "
+            "comune.",
+        ],
+        "checked": "Il modello Excel verificato su Python su 750 valori e ricalcolato da LibreOffice nella CI; lo "
+                   "strumento su 7.938 valori in sei scenari; le regole di workforce-cost-model e il file dei "
+                   "dipendenti con checksum fissati; età di pensione, Eurostat ed ESCO letti alla fonte il 30 "
+                   "novembre 2026.",
+        "links": [("Leggi il rapporto (inglese)", f"{SITE}/strategic-workforce-plan/"),
+                  ("Prova lo strumento", f"{SITE}/strategic-workforce-plan/tool/?lang=it")],
+        "skills": ["Pianificazione del personale", "Modelli di Markov", "Validazione delle previsioni", "Modelli Excel",
+                   "Python"],
+    },
+    {
         "slug": "workforce-cost-model",
         "repo": "workforce-cost-model",
         "translation": "workforce-cost-model-it",
@@ -950,7 +1053,7 @@ def index() -> str:
 <meta property="og:image" content="https://d0m3n1c0x.github.io/media/og-cases.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="{count.capitalize()} client questions, one page each; 6,738 values reconciled between Excel and Python.">
+<meta property="og:image:alt" content="{count.capitalize()} client questions, one page each; 7,488 values reconciled between Excel and Python.">
 <meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style></head>
 <body><main class="page">

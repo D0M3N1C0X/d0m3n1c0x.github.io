@@ -83,6 +83,14 @@ SCENES = {
         (scroll_to("#novembre", -560), 2400),
         (scroll_to("#novembre", -140), 2400),
     ], 3),
+    # the workforce plan: the base case, fast growth, a tight market, then the table by year
+    "swp-tool": ("https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/?lang=en", [
+        (nothing, 1400),
+        (scroll_to("#h-ris", -20), 2200),
+        (lambda p: (p.click("#preset button[data-p='pGrowth']"), scroll_to("#h-ris", -20)(p)), 2400),
+        (lambda p: (p.click("#preset button[data-p='pTight']"), scroll_to("#h-ris", -20)(p)), 2400),
+        (scroll_to("#tab-anni", -120), 2600),
+    ], 2),
     # the people-cost simulator: a hiring freeze against the base case, then the outlook and plan, then one employee
     "wcm-sim": ("https://d0m3n1c0x.github.io/workforce-cost-model/simulator/?lang=en", [
         (nothing, 1200),
