@@ -9,6 +9,7 @@ updated later; when a project changes its headline numbers, change them here too
     .venv/bin/python tools/cases.py          # pages, index and PDFs
 """
 import html
+import re
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -28,7 +29,7 @@ CASES = [
                               "rows reconciled to the cent, then Milan's results and the category screen."),
         "tag": "Reward & HR consulting",
         "title": "Is a four-country employer ready for the EU Pay Transparency Directive?",
-        "as_of": "25 November 2026",
+        "as_of": "2 December 2026",
         "client": "A synthetic employer with 3,443 workers in Italy, Poland, Germany and Spain, about to file its first "
                   "pay gap reports under Directive (EU) 2023/970.",
         "question": "When do we report, what will the numbers say, how far can we trust them, and how will they look "
@@ -49,12 +50,10 @@ CASES = [
                  ("8 of 12", "still flagged on a full year of pay, leavers and joiners in"),
                  ("3.4×", "Milan's gap against Italy's national figure, yet inside its sectors")],
         "found": [
-            "Within the same role the gap is about 2% in every employer, and indistinguishable from zero once the "
-            "planted mechanisms are removed: too small to see category by category, clear employer by employer.",
-            "On a full year 15 categories are flagged instead of 12; all 7 newcomers had been marked as close to the "
-            "line. 7 of the 15 come from annual pay alone, which moves with turnover.",
-            "Against Eurostat, Milan and Kraków are three times their national figure but ordinary for the sectors "
-            "they resemble; Barcelona is above every one of them.",
+            "Within the same role the gap is about 2% in every employer, and indistinguishable from zero once the planted mechanisms are removed: too small to see category by category, clear employer by employer.",
+            "On a full year 15 categories are flagged instead of 12, all 7 newcomers already marked close to the line; 7 of the 15 come from annual pay alone.",
+            "Against Eurostat, Milan and Kraków are three times their national figure but ordinary for the sectors they resemble; Barcelona is above every one of them.",
+            "Italy and Spain have transposed; the filing pack prepares each report on its own law's measure.",
         ],
         "real": [
             "A calendar year with pay history, instead of current rates applied to the twelve months to the snapshot.",
@@ -78,7 +77,7 @@ CASES = [
                               "e le categorie."),
         "tag": "Reward e consulenza HR",
         "title": "Un datore di lavoro in quattro paesi è pronto per la direttiva sulla trasparenza retributiva?",
-        "as_of": "25 novembre 2026",
+        "as_of": "2 dicembre 2026",
         "client": "Un datore di lavoro sintetico con 3.443 lavoratori in Italia, Polonia, Germania e Spagna, alla vigilia "
                   "del primo rapporto sul divario retributivo previsto dalla Direttiva (UE) 2023/970.",
         "question": "Quando dobbiamo riferire, cosa diranno i numeri, quanto possiamo fidarci e come appariranno accanto "
@@ -100,12 +99,10 @@ CASES = [
                  ("8 su 12", "ancora segnalate su un anno intero, con chi è uscito e chi è entrato"),
                  ("3,4×", "il divario di Milano rispetto al dato italiano, ma nella norma del suo settore")],
         "found": [
-            "A parità di ruolo il divario è di circa il 2% in ogni datore di lavoro, e scompare togliendo i meccanismi "
-            "inseriti: troppo piccolo per vederlo categoria per categoria, chiaro datore per datore.",
-            "Su un anno intero le categorie segnalate sono 15 invece di 12; le 7 nuove erano già indicate come vicine "
-            "alla soglia. 7 delle 15 dipendono solo dalla retribuzione annua, che si muove con il turnover.",
-            "Rispetto a Eurostat, Milano e Cracovia hanno un divario triplo di quello nazionale ma normale per i "
-            "settori a cui somigliano; Barcellona è sopra tutti.",
+            "A parità di ruolo il divario è di circa il 2% in ogni datore di lavoro, e scompare togliendo i meccanismi inseriti: troppo piccolo per vederlo categoria per categoria, chiaro datore per datore.",
+            "Su un anno intero le categorie segnalate sono 15 invece di 12, le 7 nuove già indicate come vicine alla soglia; 7 delle 15 dipendono solo dalla retribuzione annua.",
+            "Rispetto a Eurostat, Milano e Cracovia hanno un divario triplo di quello nazionale ma normale per i settori a cui somigliano; Barcellona è sopra tutti.",
+            "Italia e Spagna hanno recepito; il pacchetto prepara ogni relazione sulla misura della propria legge.",
         ],
         "real": [
             "Un anno solare con lo storico delle retribuzioni, invece delle paghe attuali applicate ai dodici mesi.",
@@ -639,7 +636,7 @@ CASES = [
                               "intervals, what drives engagement, results by team."),
         "tag": "People analytics",
         "title": "What does the survey say, and did acting on it work?",
-        "as_of": "24 November 2026",
+        "as_of": "2 December 2026",
         "client": "A services group of 3,800 employees in 149 teams across four countries (synthetic), whose HR team "
                   "runs a yearly engagement survey and acts on it.",
         "question": "What does the survey say, does it tell us who will leave, and did the action plan work?",
@@ -663,6 +660,8 @@ CASES = [
             "Against its comparison group the plan is worth +14.0 points; the truth is +8.2. With 23 teams a side, "
             "the interval is the part to report.",
             "Building the tool's cross-check found a bug in the read-out: an eNPS of 0 was read as no answer.",
+            "A briefing page per team calls a difference only when the data carry it: with teams shuffled at random, "
+            "one page in seven still does, and the method notes say so.",
         ],
         "real": [
             "Resignations per team from the HRIS, aggregated before they meet the survey.",
@@ -685,7 +684,7 @@ CASES = [
                               "intervalli, cosa guida l'engagement, i risultati per team."),
         "tag": "People analytics",
         "title": "Cosa dice il sondaggio, e agire è servito?",
-        "as_of": "24 novembre 2026",
+        "as_of": "2 dicembre 2026",
         "client": "Un gruppo di servizi con 3.800 dipendenti in 149 team e quattro paesi (dati sintetici), il cui HR "
                   "fa un sondaggio di engagement ogni anno e agisce sui risultati.",
         "question": "Cosa dice il sondaggio, ci dice chi se ne andrà, e il piano d'azione ha funzionato?",
@@ -710,6 +709,8 @@ CASES = [
             "l'intervallo è la parte da riportare.",
             "Costruendo la verifica dello strumento è emerso un bug nel rapporto: un eNPS di 0 era letto come non "
             "risposta.",
+            "Una pagina per team segnala una differenza solo quando i dati la reggono: con i team rimescolati a caso "
+            "lo fa ancora una pagina su sette, e le note di metodo lo dicono.",
         ],
         "real": [
             "Le dimissioni per team dal gestionale HR, aggregate prima di incontrare il sondaggio.",
@@ -731,7 +732,7 @@ CASES = [
                               "what goes with resigning, warning signs per team."),
         "tag": "People analytics",
         "title": "Who leaves, and may a model say who?",
-        "as_of": "24 November 2026",
+        "as_of": "2 December 2026",
         "client": "A shared-services organisation of 4,000 employees in Italy, Poland, Germany and Spain (synthetic), "
                   "whose HR team wants a retention model and has to decide whether it may use one.",
         "question": "Who leaves and when, can a model warn in time, is it fair, and what may HR do with it under the "
@@ -751,12 +752,10 @@ CASES = [
                  ("77 of 100", "hires still here after a year; 94 if early leavers are miscounted"),
                  ("88%", "of flagged people stay: why the card rules out decisions")],
         "found": [
-            "Most of the value is in knowing which signs to watch: the weights add 0.03 of AUC over counting them, and "
-            "the model closes 84% of the gap between chance and the ceiling.",
-            "Country of work is not an input, so Germany is over-read, 3.6% predicted where 2.2% resign. Fixing it is a "
-            "significant change under the AI Act, so the provider's duties come first.",
-            "People paid below band stay 22.4 of their first 36 months against 31.3, the same effect in year one as "
-            "after it.",
+            "Most of the value is in knowing which signs to watch: the weights add 0.03 of AUC over counting them, and the model closes 84% of the gap between chance and the ceiling.",
+            "Country of work is not an input, so Germany is over-read: 3.6% predicted, 2.2% resign. Fixing it is a significant change under the AI Act.",
+            "People paid below band stay 22.4 of their first 36 months against 31.3, the same effect in year one as after it.",
+            "A programme that worked can look like it failed: compared afterwards, enrolled teams show +11%; the difference in differences finds the planted −25%.",
         ],
         "real": [
             "Inputs as they stood on each scoring date, with pay position changing at every raise.",
@@ -780,7 +779,7 @@ CASES = [
                               "accompagna alle dimissioni, segnali per reparto."),
         "tag": "People analytics",
         "title": "Chi se ne va, e può dirlo un modello?",
-        "as_of": "24 novembre 2026",
+        "as_of": "2 dicembre 2026",
         "client": "Un centro servizi condivisi di 4.000 dipendenti in Italia, Polonia, Germania e Spagna (dati "
                   "sintetici), il cui HR vuole un modello di retention e deve decidere se può usarlo.",
         "question": "Chi se ne va e quando, un modello può avvisare in tempo, è equo, e cosa può farne l'HR secondo "
@@ -800,12 +799,10 @@ CASES = [
                  ("77 su 100", "assunti ancora qui dopo un anno; 94 contando male chi se n'è andato prima"),
                  ("88%", "dei segnalati resta: per questo la scheda esclude le decisioni")],
         "found": [
-            "Quasi tutto il valore sta nel sapere quali segnali guardare: i pesi aggiungono 0,03 di AUC rispetto a "
-            "contarli, e il modello copre l'84% della distanza tra il caso e il massimo.",
-            "Il paese di lavoro non è tra gli ingressi, così la Germania è sovrastimata, 3,6% previsto dove si dimette "
-            "il 2,2%. Correggerlo è una modifica sostanziale per l'AI Act: prima vengono gli obblighi del fornitore.",
-            "Chi è pagato sotto la fascia resta 22,4 dei primi 36 mesi contro 31,3, con lo stesso effetto nel primo "
-            "anno e dopo.",
+            "Quasi tutto il valore sta nel sapere quali segnali guardare: i pesi aggiungono 0,03 di AUC rispetto a contarli, e il modello copre l'84% della distanza tra il caso e il massimo.",
+            "Il paese di lavoro non è tra gli ingressi, così la Germania è sovrastimata: 3,6% previsto, 2,2% si dimette. Correggerlo è una modifica sostanziale per l'AI Act.",
+            "Chi è pagato sotto la fascia resta 22,4 dei primi 36 mesi contro 31,3, con lo stesso effetto nel primo anno e dopo.",
+            "Un programma riuscito può sembrare fallito: a posteriori i team iscritti mostrano +11%; la differenza nelle differenze ritrova il −25% inserito.",
         ],
         "real": [
             "Ingressi presi com'erano a ogni data di calcolo, con la posizione in fascia che cambia a ogni aumento.",
@@ -1068,6 +1065,22 @@ year asks</a>, from who leaves to who to hire, and which project answers each.</
 """
 
 
+def pages(pdf: Path) -> int:
+    """Pages in a PDF Chrome wrote: one /Type /Page object each."""
+    return len(re.findall(rb"/Type\s*/Page[^s]", pdf.read_bytes()))
+
+
+def print_pdf(pg, path: Path) -> float:
+    """A4, one page: if the page runs over, print it again a little smaller, never below 90%. A case study that
+    needs more than that has too much text, and the loop says so."""
+    for scale in (1.0, 0.98, 0.96, 0.94, 0.92, 0.90):
+        pg.pdf(path=str(path), format="A4", print_background=True, scale=scale,
+               margin={"top": "12mm", "bottom": "12mm", "left": "13mm", "right": "13mm"})
+        if pages(path) == 1:
+            return scale
+    raise SystemExit(f"{path.name} does not fit one page even at 90%: shorten it")
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     (OUT / "index.html").write_text(index(), encoding="utf-8")
@@ -1075,7 +1088,8 @@ def main() -> None:
     for c in CASES:
         html_path, pdf = OUT / f"{c['slug']}.html", OUT / f"{c['slug']}.pdf"
         text = page(c)
-        if not pdf.exists() or not html_path.exists() or html_path.read_text(encoding="utf-8") != text:
+        if (not pdf.exists() or not html_path.exists() or html_path.read_text(encoding="utf-8") != text
+                or pages(pdf) != 1):
             changed.append(c)
         html_path.write_text(text, encoding="utf-8")
     # PDFs only for pages that changed: Chrome stamps every PDF with a new date, so an unchanged case keeps its bytes
@@ -1085,9 +1099,8 @@ def main() -> None:
         for c in changed:
             pg.goto((OUT / f"{c['slug']}.html").as_uri())
             pg.emulate_media(media="print", color_scheme="light")
-            pg.pdf(path=str(OUT / f"{c['slug']}.pdf"), format="A4", print_background=True,
-                   margin={"top": "12mm", "bottom": "12mm", "left": "13mm", "right": "13mm"})
-            print(f"{c['slug']}: html + pdf")
+            scale = print_pdf(pg, OUT / f"{c['slug']}.pdf")
+            print(f"{c['slug']}: html + pdf" + (f" (printed at {scale:.0%} to fit one page)" if scale < 1 else ""))
         browser.close()
 
 
