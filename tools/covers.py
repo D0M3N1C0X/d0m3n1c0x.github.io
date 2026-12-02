@@ -122,11 +122,11 @@ SPECS = {
     "job-search-agent": {
         "eyebrow": "Automation · a job search scored by rules, and measured",
         "title": "A job search that runs as a pipeline",
-        "sub": "Postings from 306 company boards and two job feeds, scored with rules you can read, and the rules checked "
+        "sub": "Postings from 307 company boards and two job feeds, scored with rules you can read, and the rules checked "
                "against 160 hand-labelled postings: the held-out figures quoted, the misses listed. One-line install.",
         "stats": [["21 of 30", "held-out postings scored as a person labelled them"],
                   ["0 of 12", "postings worth applying to thrown away"],
-                  ["380", "offline tests, zero dependencies"]],
+                  ["386", "offline tests, zero dependencies"]],
         "chips": ["Python, no dependencies", "Benchmark", "Dashboard", "One-line install"],
     },
     "pompei-stratificata": {
