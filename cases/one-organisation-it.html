@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un&#x27;organizzazione, le domande di un anno di HR · Domenico Perroni</title>
+<meta name="description" content="Cinque di questi progetti analizzano la stessa organizzazione sintetica: 4.000 persone a Milano, Cracovia, Monaco e Barcellona, un solo file dei dipendenti fissato con un checksum in ogni repository che lo usa. Ecco le domande nell&#x27;ordine in cui le incontra un anno di HR, e che cosa risponde ciascun progetto.">
+<style>
+:root{--paper:#ffffff;--paper-2:#f5f5f7;--surface:#ffffff;--ink:#1d1d1f;--ink-soft:#424245;--muted:#6e6e73;
+--line:#e8e8ed;--accent:#0066cc;--accent-wash:#eef5fd;--glow:none;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#000000;--paper-2:#0b0c0f;--surface:#15171c;
+--ink:#f5f5f7;--ink-soft:#c7c9d1;--muted:#8b8f9a;--line:#23262e;--accent:#4f8cff;--accent-wash:#101b33;color-scheme:dark;
+--glow:radial-gradient(55% 70% at 90% 0%,rgba(79,140,255,.22),transparent 70%)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);background-image:var(--glow);background-repeat:no-repeat;color:var(--ink);
+font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.page{max-width:820px;margin:0 auto;padding:40px 24px 56px}
+.top{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted)}
+.top a{color:var(--muted)}
+.tag{display:inline-block;margin-top:28px;padding:4px 12px;border-radius:999px;background:var(--accent-wash);
+color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+h1{font:700 34px/1.12 var(--display);letter-spacing:-.02em;margin:12px 0 10px}
+.client{color:var(--ink-soft);margin:0 0 18px;font-size:15px}
+.q{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 22px;font-size:17px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 22px}
+.kpi{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px}
+.kpi b{display:block;font:700 21px/1.15 var(--display);letter-spacing:-.01em;margin-bottom:4px}
+.kpi span{display:block;font-size:12px;line-height:1.35;color:var(--ink-soft)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+h2{font:650 13px/1.3 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+ul{margin:0 0 18px;padding-left:18px}li{margin:0 0 6px}
+.check{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 18px;font-size:14px}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.skills span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--ink-soft)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:600}
+.foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.list{display:grid;gap:12px;margin-top:24px}
+.item{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+border-radius:16px;padding:16px 18px}
+.item:hover{border-color:var(--accent)}
+.shot{margin:0 0 22px}.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.item small{color:var(--accent);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.item strong{display:block;font:650 19px/1.25 var(--display);margin:4px 0}
+.item span{color:var(--ink-soft);font-size:14px}
+@media (max-width:680px){.kpis{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr;gap:0}h1{font-size:28px}}
+@page{size:A4;margin:12mm 13mm}
+@media print{:root{--paper:#fff;--paper-2:#f5f5f7;--ink:#1d1d1f;--ink-soft:#424245;--muted:#6e6e73;--line:#e8e8ed;
+--accent:#0066cc;--accent-wash:#eef5fd;--glow:none}body{font-size:12.4px}.page{padding:0;max-width:none}
+.top .web,.shot{display:none}h1{font-size:26px;margin-top:8px}.tag{margin-top:12px}.q{font-size:14.5px;margin-bottom:14px}
+.client{font-size:12.6px;margin-bottom:12px}.kpis{margin-bottom:14px}.kpi b{font-size:17px}.kpi span{font-size:10.5px}
+li{margin-bottom:4px}ul{margin-bottom:12px}.check{font-size:11.6px;margin-bottom:12px}.skills{margin-bottom:12px}
+.foot{margin-top:12px;padding-top:8px}.links a::after{content:" " attr(href);
+font-weight:400;color:#6e6e73}}
+</style></head>
+<body><main class="page">
+<div class="top"><span>Il portfolio, come una sola storia · Domenico Perroni</span>
+<span class="web"><a href="./">Tutti i casi di studio (inglese)</a> · <a href="one-organisation.html" hreflang="en">English</a></span></div>
+<h1>Un&#x27;organizzazione, le domande di un anno di HR</h1>
+<p class="client">Cinque di questi progetti analizzano la stessa organizzazione sintetica: 4.000 persone a Milano, Cracovia, Monaco e Barcellona, un solo file dei dipendenti fissato con un checksum in ogni repository che lo usa. Ecco le domande nell&#x27;ordine in cui le incontra un anno di HR, e che cosa risponde ciascun progetto.</p>
+<div class="list"><a class="item" href="https://d0m3n1c0x.github.io/hr-people-analytics/"><small>1. hr-people-analytics</small><strong>Chi se ne va, e perché?</strong><span>Il turnover volontario è del 13,6%, il più alto in Customer Service con il 16,8%. Una retribuzione sotto la fascia è il segnale più forte: 3,53 volte le probabilità di dimettersi. Un engagement nel quartile più basso aggiunge 1,77 volte.</span></a><a class="item" href="https://github.com/D0M3N1C0X/ai-act-hr-readiness-kit"><small>2. hr-people-analytics · ai-act-hr-readiness-kit</small><strong>Possiamo prevederlo, e può un modello dire chi?</strong><span>Su trimestri mai visti il modello di attrition mantiene un AUC di 0,75; la maggior parte delle persone che segnala resta, quindi può orientare le conversazioni e nient&#x27;altro. Per l&#x27;AI Act è un sistema ad alto rischio di cui il datore di lavoro è fornitore, e soddisfa già 3 dei 21 obblighi del fornitore.</span></a><a class="item" href="https://github.com/D0M3N1C0X/hr-people-analytics#4-did-the-retention-programme-work"><small>3. hr-people-analytics</small><strong>Il programma di retention ha funzionato?</strong><span>Su un panel con la risposta nota, confrontare dopo il programma i team iscritti con gli altri sbaglia segno in media (+11%); la differenza nelle differenze ritrova il calo inserito (−25%). La lezione: pianificare il confronto prima di partire.</span></a><a class="item" href="https://github.com/D0M3N1C0X/engagement-survey-analytics#the-manager-briefing-pack"><small>4. engagement-survey-analytics</small><strong>Che cosa dicono le persone, e agire funziona?</strong><span>Gira su un&#x27;organizzazione propria, quindi le sue cifre non si sommano alle altre: i team nel quarto con i punteggi più bassi hanno perso il 16,8% delle persone in un anno, quelli più alti il 7,3%. Una pagina per team dice dove si trova solo quando i dati lo reggono.</span></a><a class="item" href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit"><small>5. pay-transparency-readiness-kit</small><strong>La retribuzione è equa, e che cosa dobbiamo comunicare?</strong><span>Il divario retributivo orario è del 17,6%; 12 categorie su 28 vanno giustificate o corrette. Italia e Spagna hanno recepito la direttiva; il pacchetto prepara la relazione di ogni datore di lavoro sulla misura della propria legge.</span></a><a class="item" href="https://d0m3n1c0x.github.io/workforce-cost-model/"><small>6. workforce-cost-model</small><strong>Quanto costeranno le persone l&#x27;anno prossimo?</strong><span>192,9 milioni di euro nello scenario base per l&#x27;FY2027, con un intervallo al 90% da 184,4 a 207,0 milioni; l&#x27;FY2026 ha superato il budget di 9,9 milioni, per effetto dell&#x27;organico.</span></a><a class="item" href="https://d0m3n1c0x.github.io/strategic-workforce-plan/"><small>7. strategic-workforce-plan</small><strong>Chi resta, e chi assumiamo?</strong><span>2.418 delle 3.443 persone di oggi sono ancora qui a giugno 2029 prima di assumere; per il piano servono 1.879 assunzioni in tre anni, e un posto in customer service a Monaco richiede 4,7 mesi.</span></a></div>
+<p class="check">Il questionario di engagement è l&#x27;eccezione: gira su un&#x27;organizzazione propria, quindi il metodo si trasferisce e le cifre non si sommano. Nell&#x27;organizzazione condivisa il legame che indica regge: chi è nel quarto più basso di engagement ha 1,77 volte le probabilità di dimettersi.</p>
+<p class="foot">Dati sintetici; non è consulenza legale, retributiva o finanziaria. Cifre pubblicate il 2 December 2026. <a href="https://d0m3n1c0x.github.io/">d0m3n1c0x.github.io</a></p>
+</main></body></html>
