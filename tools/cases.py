@@ -157,7 +157,7 @@ CASES = [
         "real": [
             "The suppliers' instructions for use and their Article 6(4) assessments, on file.",
             "The Commission's high-risk guidelines, once final, applied to the boundary cases.",
-            "Italy's Law 132/2025 read in the official text, and a labour lawyer in each country for the notices.",
+            "The update to Italy's Law 132/2025 and the designations still pending in five countries, read once adopted, and a labour lawyer in each country for the notices.",
         ],
         "checked": "838 figures reconciled between the Excel formulas and Python, recalculated by LibreOffice on every "
                    "change; the browser tool checked against Python on 16,309 values; every legal statement logged "
@@ -206,7 +206,7 @@ CASES = [
         "real": [
             "Le istruzioni d'uso dei fornitori e le loro valutazioni ai sensi dell'art. 6(4).",
             "Le linee guida della Commissione sull'alto rischio, quando saranno definitive.",
-            "La legge 132/2025 letta nel testo ufficiale, e un giuslavorista in ogni paese per le informative.",
+            "La modifica alla legge 132/2025 e le designazioni ancora attese in cinque paesi, lette quando adottate, e un giuslavorista in ogni paese per le informative.",
         ],
         "checked": "838 cifre riconciliate tra le formule Excel e Python, ricalcolate da LibreOffice a ogni modifica; lo "
                    "strumento verificato su 16.309 valori; ogni affermazione legale registrata con fonte e stato, e "
