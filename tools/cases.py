@@ -1061,6 +1061,8 @@ def index() -> str:
 <h1 style="margin-top:28px">Case studies</h1>
 <p class="client">One page each, in the shape a consulting firm uses: the client's question, what was done, what it
 found, and what real data would change. Every page is also a PDF to attach to an application.</p>
+<p class="check"><b>Read them as one story:</b> <a href="one-organisation.html">one organisation, the questions an HR
+year asks</a>, from who leaves to who to hire, and which project answers each.</p>
 <div class="list">{items}</div>
 </main></body></html>
 """
