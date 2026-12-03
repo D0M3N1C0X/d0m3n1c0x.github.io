@@ -353,6 +353,101 @@ CASES = [
                    "Python"],
     },
     {
+        "slug": "recruiting-funnel-analytics",
+        "repo": "recruiting-funnel-analytics",
+        "translation": "recruiting-funnel-analytics-it",
+        "tag": "Recruiting analytics",
+        "title": "Where candidates are lost, and whether selection is fair",
+        "as_of": "3 December 2026",
+        "client": "The portfolio's employer, 4,000 people in Milan, Kraków, Munich and Barcelona: one year of its "
+                  "applicant tracking system, 34,819 applications for 859 hires.",
+        "question": "Where in the funnel are candidates lost, is any group screened out at any stage, and which "
+                    "channels bring people who stay, at what cost?",
+        "did": [
+            "Built a synthetic ATS around the organisation's real FY2026 hires, with three effects planted and stated, "
+            "so every finding can be checked against the truth - including the ones the analysis should not make.",
+            "Screened each stage the employer decides for gender, age band and career break with the four-fifths rule "
+            "and a test for chance adjusted for twelve comparisons, then traced the overall gap to the stage making it.",
+            "Joined the hires to the employee file to compare how fast each channel's hires leave, and priced each hire "
+            "with workforce-cost-model's cost per hire plus the channel's own cost.",
+            "Built it three ways that agree: Python, a live Excel model on the export itself, and a browser tool an HR "
+            "team can run on its own ATS export.",
+        ],
+        "kpis": [("0.52", "the 50+ impact ratio at the CV screen: the one gap, where it was planted"),
+                 ("0 of 10", "other comparisons flagged; gender and career breaks show no gap"),
+                 ("15.9%", "of interviewed candidates go on: the narrowest step"),
+                 ("€13,917", "per agency hire who stayed, against €4,061 from the careers site")],
+        "found": [
+            "The gap opens at the CV screen and only there: 50+ candidates are 0.42 times as likely to reach an offer, "
+            "and almost all of that is made before anyone has spoken to them.",
+            "A four-fifths flag alone would also have raised the phone screen; on 52 decisions it is within chance, so "
+            "the report calls it a watch item, not a finding.",
+            "Job-board and agency hires leave faster, as planted, but one year of hires cannot confirm it: the honest "
+            "advice is to pool a second year before moving budget.",
+        ],
+        "real": [
+            "The employer's own ATS export: the browser tool reads it as it is and keeps it on the computer.",
+            "What candidates bring - experience, qualifications - to tell a justified gap from an unjustified one.",
+            "Real channel costs from the recruiting budget in place of the illustrative ones.",
+        ],
+        "checked": "The Excel model recalculated by LibreOffice and checked against Python on 138 results; the tool on "
+                   "1,690 values in five slices; the employee file, the workforce plan's hires and the cost model's "
+                   "rules at pinned checksums.",
+        "links": [("Read the report", f"{SITE}/recruiting-funnel-analytics/"),
+                  ("Try the funnel check", f"{SITE}/recruiting-funnel-analytics/tool/")],
+        "skills": ["Recruiting analytics", "Adverse impact", "Multiple testing", "Excel modelling", "Python"],
+    },
+    {
+        "slug": "recruiting-funnel-analytics-it",
+        "repo": "recruiting-funnel-analytics",
+        "lang": "it",
+        "translation": "recruiting-funnel-analytics",
+        "tag": "Analisi della selezione",
+        "title": "Dove si perdono i candidati, e se la selezione è equa",
+        "as_of": "3 dicembre 2026",
+        "client": "Il datore di lavoro del portfolio, 4.000 persone a Milano, Cracovia, Monaco e Barcellona: un anno "
+                  "del suo sistema di gestione delle candidature, 34.819 candidature per 859 assunzioni.",
+        "question": "In quale punto del funnel si perdono i candidati, c'è un gruppo scartato in qualche fase, e quali "
+                    "canali portano persone che restano, a quale costo?",
+        "did": [
+            "Ho costruito un ATS sintetico attorno alle assunzioni reali del FY2026, con tre effetti inseriti e "
+            "dichiarati, così ogni risultato si può verificare contro la verità - anche quelli che l'analisi non deve "
+            "trovare.",
+            "Ho esaminato ogni fase in cui decide l'azienda per genere, fascia d'età e interruzione di carriera, con la "
+            "regola dei quattro quinti e un test sul caso corretto per dodici confronti, poi ho ricondotto il divario "
+            "complessivo alla fase che lo crea.",
+            "Ho collegato gli assunti al file dei dipendenti per confrontare quanto in fretta escono gli assunti di "
+            "ogni canale, e ho prezzato ogni assunzione con il costo per assunzione di workforce-cost-model più il "
+            "costo del canale.",
+            "L'ho costruita in tre forme che danno lo stesso risultato: Python, un modello Excel con formule vive "
+            "sull'export stesso, e uno strumento nel browser che un team HR può usare sul proprio export.",
+        ],
+        "kpis": [("0,52", "il rapporto d'impatto dei 50+ allo screening dei CV: l'unico divario, dove era stato inserito"),
+                 ("0 su 10", "gli altri confronti segnalati; genere e interruzioni di carriera senza divario"),
+                 ("15,9%", "dei candidati al colloquio va avanti: il passaggio più stretto"),
+                 ("13.917 €", "per assunto da agenzia rimasto, contro 4.061 € dal sito carriere")],
+        "found": [
+            "Il divario si apre allo screening dei CV e solo lì: i candidati 50+ hanno 0,42 volte le probabilità di "
+            "arrivare a un'offerta, e quasi tutto nasce prima che qualcuno abbia parlato con loro.",
+            "La sola regola dei quattro quinti avrebbe segnalato anche lo screening telefonico; su 52 decisioni è "
+            "entro il caso, quindi il rapporto lo indica come da osservare, non come un risultato.",
+            "Gli assunti da job board e agenzia escono prima, come inserito, ma un anno di assunzioni non basta a "
+            "confermarlo: il consiglio onesto è aggiungere un secondo anno prima di spostare il budget.",
+        ],
+        "real": [
+            "L'export ATS del datore di lavoro: lo strumento nel browser lo legge così com'è e lo tiene sul computer.",
+            "Che cosa portano i candidati - esperienza, titoli - per distinguere un divario giustificato da uno che "
+            "non lo è.",
+            "I costi reali dei canali dal budget di recruiting al posto di quelli illustrativi.",
+        ],
+        "checked": "Il modello Excel ricalcolato da LibreOffice e verificato su Python su 138 risultati; lo strumento "
+                   "su 1.690 valori in cinque sottoinsiemi; il file dei dipendenti, le assunzioni del piano e le "
+                   "regole del modello dei costi con checksum fissati.",
+        "links": [("Leggi il rapporto (inglese)", f"{SITE}/recruiting-funnel-analytics/"),
+                  ("Prova lo strumento", f"{SITE}/recruiting-funnel-analytics/tool/?lang=it")],
+        "skills": ["Analisi della selezione", "Impatto sfavorevole", "Test multipli", "Modelli Excel", "Python"],
+    },
+    {
         "slug": "workforce-cost-model",
         "repo": "workforce-cost-model",
         "translation": "workforce-cost-model-it",
