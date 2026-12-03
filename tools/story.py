@@ -3,7 +3,7 @@ One organisation, the questions an HR year asks: the page that ties the portfoli
 
     python3 tools/story.py          # cases/one-organisation.html and cases/one-organisation-it.html
 
-Five repositories analyse the same synthetic organisation, 4,000 people in Milan, Kraków, Munich and Barcelona, and
+Six repositories analyse the same synthetic organisation, 4,000 people in Milan, Kraków, Munich and Barcelona, and
 pin its employee file by checksum; the engagement survey runs on an organisation of its own. The page follows the
 questions in the order an HR year meets them and says, for each, which repository answers it and with what figure.
 Every figure is copied from that repository's README or report as published on AS_OF; the survey's figures are
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from cases import CSS, REPO, SITE
 
-AS_OF = "2 December 2026"
+AS_OF = {"en": "3 December 2026", "it": "3 dicembre 2026"}
 OUT = Path(__file__).resolve().parent.parent / "cases"
 
 STEPS = {
@@ -50,6 +50,11 @@ STEPS = {
          "2,418 of today's 3,443 people are still here in June 2029 before any hiring; meeting the plan takes 1,879 "
          "hires in three years, and a customer service post in Munich takes 4.7 months to fill.",
          f"{SITE}/strategic-workforce-plan/"),
+        ("Where are candidates lost, and is selection fair?", "recruiting-funnel-analytics",
+         "The year's 859 hires, read from the applicant tracking system: the interview is the narrowest step (15.9% "
+         "go on), and the one gap in selection is at the CV screen, where candidates aged 50+ pass at 0.52 times the "
+         "rate of those under 30. The workforce plan's 681 FY2027 hires mean attracting about 26,510 applicants.",
+         f"{SITE}/recruiting-funnel-analytics/"),
     ],
     "it": [
         ("Chi se ne va, e perché?", "hr-people-analytics",
@@ -85,12 +90,18 @@ STEPS = {
          "2.418 delle 3.443 persone di oggi sono ancora qui a giugno 2029 prima di assumere; per il piano servono "
          "1.879 assunzioni in tre anni, e un posto in customer service a Monaco richiede 4,7 mesi.",
          f"{SITE}/strategic-workforce-plan/"),
+        ("Dove si perdono i candidati, e la selezione è equa?", "recruiting-funnel-analytics",
+         "Le 859 assunzioni dell'anno, lette dal sistema di gestione delle candidature: il colloquio è il passaggio "
+         "più stretto (va avanti il 15,9%), e l'unico divario nella selezione è allo screening dei CV, dove i "
+         "candidati 50+ passano a 0,52 volte il tasso degli under 30. Le 681 assunzioni del piano per l'FY2027 "
+         "richiedono circa 26.510 candidati.",
+         f"{SITE}/recruiting-funnel-analytics/"),
     ],
 }
 
 TEXT = {
     "en": {"kind": "The portfolio, as one story", "title": "One organisation, the questions an HR year asks",
-           "lede": "Five of these projects analyse the same synthetic organisation: 4,000 people in Milan, Kraków, "
+           "lede": "Six of these projects analyse the same synthetic organisation: 4,000 people in Milan, Kraków, "
                    "Munich and Barcelona, one employee file pinned by checksum in every repository that uses it. "
                    "Here are the questions in the order an HR year meets them, and what each project answers.",
            "note": "The engagement survey is the exception: it runs on an organisation of its own, so its method "
@@ -99,7 +110,7 @@ TEXT = {
            "all": "All case studies", "other": "Italiano", "go": "Open",
            "foot": "Synthetic data; not legal, pay or investment advice. Figures as published on"},
     "it": {"kind": "Il portfolio, come una sola storia", "title": "Un'organizzazione, le domande di un anno di HR",
-           "lede": "Cinque di questi progetti analizzano la stessa organizzazione sintetica: 4.000 persone a Milano, "
+           "lede": "Sei di questi progetti analizzano la stessa organizzazione sintetica: 4.000 persone a Milano, "
                    "Cracovia, Monaco e Barcellona, un solo file dei dipendenti fissato con un checksum in ogni "
                    "repository che lo usa. Ecco le domande nell'ordine in cui le incontra un anno di HR, e che cosa "
                    "risponde ciascun progetto.",
@@ -130,7 +141,7 @@ def page(lang: str) -> str:
 <p class="client">{e(t['lede'])}</p>
 <div class="list">{steps}</div>
 <p class="check">{e(t['note'])}</p>
-<p class="foot">{t['foot']} {AS_OF}. <a href="{SITE}/">d0m3n1c0x.github.io</a></p>
+<p class="foot">{t['foot']} {AS_OF[lang]}. <a href="{SITE}/">d0m3n1c0x.github.io</a></p>
 </main></body></html>
 """
 

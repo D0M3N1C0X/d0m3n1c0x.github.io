@@ -62,6 +62,16 @@ SPECS = {
                   ["4.7 months", "to fill a customer service post in Munich, against one in Spain (Eurostat)"]],
         "chips": ["Python", "Excel model", "Scenario tool", "Official sources"],
     },
+    "recruiting-funnel-analytics": {
+        "eyebrow": "Recruiting analytics · one year of the ATS",
+        "title": "Where candidates are lost, and is selection fair?",
+        "sub": "The portfolio's employer, read from its applicant tracking system: the funnel stage by stage, adverse "
+               "impact at every stage the employer decides, and which channels bring people who stay, at what cost.",
+        "stats": [["0.52", "the 50+ impact ratio at the CV screen: the one gap, where it was planted"],
+                  ["0 of 10", "other comparisons flagged; gender and career breaks show no gap"],
+                  ["€13,917", "per agency hire who stayed, against €4,061 from the careers site"]],
+        "chips": ["Python", "Excel model", "Browser tool", "AI Act monitoring"],
+    },
     "workforce-cost-model": {
         "eyebrow": "People budget · HR and finance",
         "title": "What will next year's people cost be?",
