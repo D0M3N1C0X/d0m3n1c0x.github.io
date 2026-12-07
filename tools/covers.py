@@ -170,7 +170,7 @@ SPECS = {
         "title": "Domenico Perroni",
         "sub": "I build the analysis an HR function runs on: payroll checks, pay transparency reporting, workforce costs and "
                "business cases. Every figure computed twice or traced to its source.",
-        "stats": [["7,488", "figures reconciled between Python and Excel"], ["13", "projects to open live, nothing to install"],
+        "stats": [["7,488", "figures reconciled between Python and Excel"], ["14", "projects to open live, nothing to install"],
                   ["5", "languages: Italian, English, Spanish, French, Polish"]],
         "chips": ["Payroll", "Pay transparency", "Workforce planning", "Business analysis"],
     },
@@ -189,7 +189,7 @@ SPECS = {
 # The portfolio's case-study index: a social card only, written into this repository's media folder.
 CASES_CARD = {
     "eyebrow": "Case studies · Domenico Perroni",
-    "title": "Ten client questions, one page each",
+    "title": "Twelve client questions, one page each",
     "sub": "The question, what was done, what it found and what real data would change. Every page is also a PDF "
            "to attach to an application.",
     "stats": [["12", "case studies, each also a PDF"], ["7,488", "values reconciled between Excel and Python"]],
