@@ -198,7 +198,7 @@
     {"from": "job-search-agent", "to": "strategic-workforce-plan", "status": "live",
      "what": {"en": "ESCO skills base", "it": "base di competenze ESCO"},
      "evidence": {"repo": "strategic-workforce-plan", "path": "src/config.py", "contains": "D0M3N1C0X/job-search-agent/"}},
-    {"from": "job-search-agent", "to": "recruiting-funnel-analytics", "status": "coming",
+    {"from": "job-search-agent", "to": "recruiting-funnel-analytics", "status": "live",
      "what": {"en": "a candidate's own funnel", "it": "il funnel di chi cerca lavoro"},
      "evidence": {"repo": "recruiting-funnel-analytics", "path": "src/job_search.py", "contains": "job-search-agent"}}
   ],

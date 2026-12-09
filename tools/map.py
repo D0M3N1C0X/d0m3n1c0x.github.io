@@ -615,7 +615,10 @@ def apply_block(readme: Path, block: str) -> str:
     text = readme.read_text(encoding="utf-8")
     if START in text:
         new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, text, flags=re.S)
-        return "updated" if new != text and not readme.write_text(new, encoding="utf-8") else "unchanged"
+        if new == text:
+            return "unchanged"
+        readme.write_text(new, encoding="utf-8")
+        return "updated"
     more = re.search(r"\n\*\*More from the same portfolio\*\*\n\n(?:- .*\n)+", text)
     if more:
         text = text[:more.start()] + "\n" + text[more.end():]
