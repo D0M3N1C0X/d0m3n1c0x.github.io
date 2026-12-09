@@ -1,0 +1,106 @@
+"""
+Prove the map against the code: every arrow on map/index.html must be visible in the repository that receives it.
+
+    python3 tools/map_check.py                  # reads each repository's main branch from GitHub
+    python3 tools/map_check.py --local ~/code   # reads local clones instead (folder names as on GitHub)
+
+For each live edge, the consumer's file named in portfolio.json must contain the quoted text (a pinned commit, a
+checksum constant, a source comment). For each repository the engine serves, excel-twin must appear in its
+requirements, pyproject or workflows. Each README's "Part of one system" block must match what tools/map.py would
+write today. An edge marked "coming" whose evidence has appeared is reported, so it can be switched to live.
+A file that cannot be read is a failure, never a pass: an empty answer is not a proof.
+"""
+import argparse
+import json
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import map as portfolio_map  # noqa: E402
+
+RAW = "https://raw.githubusercontent.com/D0M3N1C0X/{repo}/main/{path}"
+ENGINE_FILES = ["requirements.txt", "requirements-dev.txt", "pyproject.toml", ".github/workflows/ci.yml"]
+
+
+class Reader:
+    def __init__(self, local):
+        self.local = local.expanduser() if local else None
+        self.cache = {}
+
+    def read(self, repo, path):
+        key = (repo, path)
+        if key not in self.cache:
+            self.cache[key] = self._read(repo, path)
+        return self.cache[key]
+
+    def _read(self, repo, path):
+        if self.local:
+            f = self.local / repo / path
+            return f.read_text(encoding="utf-8") if f.exists() else None
+        try:
+            with urllib.request.urlopen(RAW.format(repo=repo, path=path), timeout=30) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            raise
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--local", type=Path)
+    ap.add_argument("--skip-readmes", action="store_true", help="only edges and engine, not the README blocks")
+    args = ap.parse_args()
+    data, nodes = portfolio_map.load()
+    rd = Reader(args.local)
+    failures, notes = [], []
+
+    for e in data["edges"]:
+        ev = e["evidence"]
+        text = rd.read(ev["repo"], ev["path"])
+        found = text is not None and ev["contains"] in text
+        label = f'{e["from"]} → {e["to"]} ({e["what"]["en"]})'
+        if e["status"] == "live":
+            if text is None:
+                failures.append(f"{label}: {ev['repo']}/{ev['path']} could not be read")
+            elif not found:
+                failures.append(f"{label}: {ev['repo']}/{ev['path']} no longer contains {ev['contains']!r}")
+            else:
+                print(f"ok    {label}")
+        else:
+            print(f"{'ready' if found else 'later'} {label} (coming)")
+            if found:
+                notes.append(f"{label}: evidence is on main now; set its status to live")
+
+    for u in data["engine"]["users"]:
+        hit = [p for p in ENGINE_FILES if "excel-twin" in (rd.read(u, p) or "")]
+        if hit:
+            print(f"ok    excel-twin in {u} ({hit[0]})")
+        else:
+            failures.append(f"excel-twin: not found in {u} ({', '.join(ENGINE_FILES)})")
+
+    if not args.skip_readmes:
+        for nid in nodes:
+            text = rd.read(nid, "README.md")
+            want = portfolio_map.readme_block(data, nodes, nid)
+            if text is None:
+                failures.append(f"{nid}: README.md could not be read")
+            elif portfolio_map.START not in text:
+                notes.append(f"{nid}: README has no 'Part of one system' block yet")
+            elif want not in text:
+                failures.append(f"{nid}: README block is out of date; run tools/map.py --apply and commit it there")
+            else:
+                print(f"ok    README block in {nid}")
+
+    for n in notes:
+        print(f"note  {n}")
+    for f in failures:
+        print(f"FAIL  {f}")
+    print(f"\n{len(failures)} failure(s), {len(notes)} note(s)")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()
