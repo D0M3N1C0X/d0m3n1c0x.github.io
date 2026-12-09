@@ -1,0 +1,31 @@
+name: map
+
+# The portfolio map (map/) is built from map/portfolio.json. This checks that the built pages are up to date and
+# that every arrow on them is still visible in the code of the repository that receives it.
+on:
+  push:
+    branches: [main]
+    paths: ["map/**", "tools/map.py", "tools/map_check.py", ".github/workflows/map.yml"]
+  pull_request:
+    paths: ["map/**", "tools/map.py", "tools/map_check.py", ".github/workflows/map.yml"]
+  schedule:
+    - cron: "17 6 * * 1"   # every Monday: another repository may have moved a pin
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: The built map matches portfolio.json
+        run: |
+          python tools/map.py
+          git diff --exit-code -- map/
+      - name: Every arrow is in the code, every README block is current
+        run: python tools/map_check.py
