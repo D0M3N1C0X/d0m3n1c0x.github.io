@@ -168,7 +168,7 @@
     {"from": "hr-people-analytics", "to": "ai-act-hr-readiness-kit", "status": "live",
      "what": {"en": "attrition model to classify", "it": "modello sulle uscite da classificare"},
      "evidence": {"repo": "ai-act-hr-readiness-kit", "path": "src/build_workbook.py", "contains": "evidence from hr-people-analytics"}},
-    {"from": "where-pay-transparency-bites", "to": "pay-transparency-readiness-kit", "status": "coming",
+    {"from": "where-pay-transparency-bites", "to": "pay-transparency-readiness-kit", "status": "live",
      "what": {"en": "national benchmarks", "it": "confronti nazionali"},
      "evidence": {"repo": "pay-transparency-readiness-kit", "path": "src/config.py", "contains": "BENCHMARK_SHA256"}},
     {"from": "pay-transparency-readiness-kit", "to": "equal-value-pay-ranges", "status": "live",
