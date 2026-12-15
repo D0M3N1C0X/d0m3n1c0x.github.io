@@ -1,7 +1,7 @@
 """
 Prove the map against the code: every arrow on map/index.html must be visible in the repository that receives it.
 
-    python3 tools/map_check.py                  # reads each repository's main branch from GitHub
+    python3 tools/map_check.py                  # reads each repository's default branch from GitHub
     python3 tools/map_check.py --local ~/code   # reads local clones instead (folder names as on GitHub)
 
 For each live edge, the consumer's file named in portfolio.json must contain the quoted text (a pinned commit, a
@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import map as portfolio_map  # noqa: E402
 
-RAW = "https://raw.githubusercontent.com/D0M3N1C0X/{repo}/main/{path}"
+RAW = "https://raw.githubusercontent.com/D0M3N1C0X/{repo}/HEAD/{path}"
 ENGINE_FILES = ["requirements.txt", "requirements-dev.txt", "pyproject.toml", ".github/workflows/ci.yml"]
 
 
