@@ -143,7 +143,7 @@
       "id": "job-search-agent", "short": "Job search agent", "stage": "hire", "col": 4, "row": 2, "group": "europe", "flagship": true,
       "site": "https://d0m3n1c0x.github.io/job-search-agent/", "case": "cases/job-search-agent.html",
       "question": {"en": "Which real jobs fit this CV, and why?", "it": "Quali offerte reali vanno bene per questo CV, e perché?"},
-      "figure": {"en": "21 of 30 held-out postings scored as a person labelled them; 386 offline tests", "it": "21 offerte su 30 mai viste valutate come una persona; 386 test offline"},
+      "figure": {"en": "21 of 30 held-out postings scored as a person labelled them; 590 offline tests", "it": "21 offerte su 30 mai viste valutate come una persona; 590 test offline"},
       "alone": {"en": "The other side of the hiring table: live postings from European employers' public job boards, scored against a CV with rules anyone can read, in the browser, free.",
                 "it": "L'altro lato del tavolo: offerte reali dalle bacheche pubbliche delle aziende europee, valutate su un CV con regole leggibili, nel browser, gratis."},
       "together": {"en": "Its ESCO skills base is the one the workforce plan uses, and its export reads as a candidate's own recruiting funnel.",
@@ -152,7 +152,7 @@
     {
       "id": "excel-twin", "short": "excel-twin", "engine": true, "group": "engine",
       "question": {"en": "Does the spreadsheet say what the code says?", "it": "Il foglio di calcolo dice quello che dice il codice?"},
-      "figure": {"en": "7,488 figures reconciled between Python and Excel on every change", "it": "7.488 cifre riconciliate tra Python ed Excel a ogni modifica"},
+      "figure": {"en": "9,761 figures reconciled between Python and Excel on every change", "it": "9.761 cifre riconciliate tra Python ed Excel a ogni modifica"},
       "alone": {"en": "A small typed library that proves a spreadsheet's live formulas reproduce a Python model: LibreOffice recalculation, Excel-exact rounding, byte-stable files.",
                 "it": "Una piccola libreria tipizzata che prova che le formule vive di un foglio riproducono un modello Python: ricalcolo con LibreOffice, arrotondamenti come Excel, file stabili al byte."},
       "together": {"en": "The engine under the portfolio: every repository with an Excel model checks it with excel-twin in CI.",
@@ -241,6 +241,6 @@
     "id": "excel-twin",
     "users": ["hr-people-analytics", "engagement-survey-analytics", "pay-transparency-readiness-kit", "equal-value-pay-ranges",
               "controlli-cedolini", "ai-act-hr-readiness-kit", "workforce-cost-model", "strategic-workforce-plan",
-              "recruiting-funnel-analytics", "vimeo-growth-case"]
+              "recruiting-funnel-analytics", "vimeo-growth-case", "job-architecture-and-levelling"]
   }
 }
