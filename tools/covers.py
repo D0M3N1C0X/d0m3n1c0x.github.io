@@ -156,7 +156,7 @@ SPECS = {
                "against 160 hand-labelled postings: the held-out figures quoted, the misses listed. One-line install.",
         "stats": [["21 of 30", "held-out postings scored as a person labelled them"],
                   ["0 of 12", "postings worth applying to thrown away"],
-                  ["386", "offline tests, zero dependencies"]],
+                  ["590", "offline tests, zero dependencies"]],
         "chips": ["Python, no dependencies", "Benchmark", "Dashboard", "One-line install"],
     },
     "pompei-stratificata": {
@@ -190,7 +190,7 @@ SPECS = {
         "title": "Domenico Perroni",
         "sub": "I build the analysis an HR function runs on: payroll checks, pay transparency reporting, workforce costs and "
                "business cases. Every figure computed twice or traced to its source.",
-        "stats": [["7,488", "figures reconciled between Python and Excel"], ["16", "projects to open live, nothing to install"],
+        "stats": [["9,761", "figures reconciled between Python and Excel"], ["16", "projects to open live, nothing to install"],
                   ["5", "languages: Italian, English, Spanish, French, Polish"]],
         "chips": ["Payroll", "Pay transparency", "Workforce planning", "Business analysis"],
     },
@@ -199,7 +199,7 @@ SPECS = {
         "title": "Prove the spreadsheet matches the model",
         "sub": "excel-twin checks that a workbook's live formulas reproduce a Python model, recalculates it with LibreOffice "
                "in CI and keeps .xlsx files byte-stable.",
-        "stats": [["9", "analysis repositories reconcile through it"], ["7,488", "figures checked between Python and Excel"],
+        "stats": [["11", "analysis repositories reconcile through it"], ["9,761", "figures checked between Python and Excel"],
                   ["34.25", "ROUND(34.245, 2) the way Excel computes it"]],
         "chips": ["Python 3.12+", "openpyxl", "LibreOffice", "Typed"],
     },
@@ -212,7 +212,7 @@ CASES_CARD = {
     "title": "Twelve client questions, one page each",
     "sub": "The question, what was done, what it found and what real data would change. Every page is also a PDF "
            "to attach to an application.",
-    "stats": [["12", "case studies, each also a PDF"], ["7,488", "values reconciled between Excel and Python"]],
+    "stats": [["12", "case studies, each also a PDF"], ["9,761", "values reconciled between Excel and Python"]],
     "chips": ["Pay transparency", "AI Act", "Payroll", "Automation"],
 }
 

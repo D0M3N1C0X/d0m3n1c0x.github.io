@@ -921,7 +921,7 @@ CASES = [
                          "and the funnel."),
         "tag": "Automation · Recruitment",
         "title": "Which postings deserve an application?",
-        "as_of": "15 November 2026",
+        "as_of": "15 December 2026",
         "client": "A job seeker in HR applying across Europe, with more postings than evenings. The figures are "
                   "measured on an invented candidate, so they can be published.",
         "question": "Which of this week's postings deserve an application, and how far can a scorer that decides it be "
@@ -953,7 +953,7 @@ CASES = [
             "decisions on.",
             "A week of real postings labelled blind, to measure the market instead of written cases.",
         ],
-        "checked": "386 offline tests; the benchmark runs at every change with a floor on the tuning set, so a rule "
+        "checked": "590 offline tests; the benchmark runs at every change with a floor on the tuning set, so a rule "
                    "that makes the scorer worse fails the build; the held-out set is replaced before the next figures "
                    "are published.",
         "links": [("Try the dashboard", f"{SITE}/job-search-agent/demo/"),
@@ -969,7 +969,7 @@ CASES = [
                          "e il funnel delle candidature."),
         "tag": "Automazione · Selezione",
         "title": "Quali annunci meritano una candidatura?",
-        "as_of": "15 novembre 2026",
+        "as_of": "15 dicembre 2026",
         "client": "Chi cerca lavoro nelle risorse umane in Europa, con più annunci che sere. Le cifre sono misurate "
                   "su un candidato inventato, così si possono pubblicare.",
         "question": "Quali annunci di questa settimana meritano una candidatura, e quanto ci si può fidare di un "
@@ -1002,7 +1002,7 @@ CASES = [
             "Le decisioni del candidato come etichette: cosa ha inviato e cosa ha scartato, da 20 decisioni in su.",
             "Una settimana di annunci veri etichettati alla cieca, per misurare il mercato e non casi scritti.",
         ],
-        "checked": "386 test senza rete; la misura gira a ogni modifica, e una regola che peggiora il punteggio "
+        "checked": "590 test senza rete; la misura gira a ogni modifica, e una regola che peggiora il punteggio "
                    "blocca la build; l'insieme di verifica si sostituisce prima di pubblicare nuove cifre.",
         "links": [("Prova la dashboard", f"{SITE}/job-search-agent/demo/"),
                   ("Come si misura il punteggio (inglese)", f"{REPO}/job-search-agent#measured-not-asserted")],
@@ -1145,7 +1145,7 @@ def index() -> str:
 <meta property="og:image" content="https://d0m3n1c0x.github.io/media/og-cases.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="{count.capitalize()} client questions, one page each; 7,488 values reconciled between Excel and Python.">
+<meta property="og:image:alt" content="{count.capitalize()} client questions, one page each; 9,761 values reconciled between Excel and Python.">
 <meta name="twitter:card" content="summary_large_image">
 <style>{CSS}</style></head>
 <body><main class="page">
