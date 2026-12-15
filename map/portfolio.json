@@ -230,10 +230,10 @@
     {"from": "hr-people-analytics", "to": "retention-uplift", "status": "live", "bundle": "org",
      "what": {"en": "employee file", "it": "file dei dipendenti"},
      "evidence": {"repo": "retention-uplift", "path": "data/README.md", "contains": "commit `e525ba3`"}},
-    {"from": "hr-people-analytics", "to": "job-architecture-and-levelling", "status": "coming", "bundle": "org",
+    {"from": "hr-people-analytics", "to": "job-architecture-and-levelling", "status": "live", "bundle": "org",
      "what": {"en": "employee file", "it": "file dei dipendenti"},
      "evidence": {"repo": "job-architecture-and-levelling", "path": "src/config.py", "contains": "SOURCE_COMMIT = \"201495b\""}},
-    {"from": "pay-transparency-readiness-kit", "to": "job-architecture-and-levelling", "status": "coming",
+    {"from": "pay-transparency-readiness-kit", "to": "job-architecture-and-levelling", "status": "live",
      "what": {"en": "four-factor scores", "it": "punteggi a quattro fattori"},
      "evidence": {"repo": "job-architecture-and-levelling", "path": "src/config.py", "contains": "KIT_COMMIT = \"e0c7bef\""}}
   ],
