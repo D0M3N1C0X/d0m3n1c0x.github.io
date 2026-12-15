@@ -109,6 +109,26 @@ SPECS = {
                   ["22 of 27", "Member States where the headline flatters"]],
         "chips": ["R", "Quarto", "Eurostat", "Working paper"],
     },
+    "retention-uplift": {
+        "eyebrow": "People analytics · uplift modelling, randomised pilot",
+        "title": "Whom will a stay plan actually keep?",
+        "sub": "A randomised pilot simulated on a 3,443-person organisation, every model checked against a truth only a "
+               "simulation holds: which rule picks the people the plan changes, and how much one pilot overstates.",
+        "stats": [["115 of 3,443", "people the plan changes: they leave without it and stay with it"],
+                  ["€1.2M", "lost a year by offering the plan to everyone"],
+                  ["52 of 200", "confirmatory waves that confirm the pilot's pick"]],
+        "chips": ["Python, no dependencies", "Causal inference", "Browser tool", "AI Act model card"],
+    },
+    "job-architecture-and-levelling": {
+        "eyebrow": "Reward · job evaluation, EU Pay Transparency Directive",
+        "title": "Which roles are work of equal value?",
+        "sub": "36 roles levelled on the 14 subfactors of the EU guidelines' gender-neutral job evaluation, grouped "
+               "into grades of equal value, with bias tests on the plan itself and a live Excel model.",
+        "stats": [["36 → 7", "roles into grades of equal value"],
+                  ["3", "roles too close to a break to call, for the committee first"],
+                  ["25 of 36", "roles change grade with equal weights: agree them first"]],
+        "chips": ["Python", "Excel model", "Browser tool", "EU guidelines"],
+    },
     "hr-people-analytics": {
         "eyebrow": "People analytics · attrition, survival, pay equity",
         "title": "Why people leave, and whether a model may say who",
@@ -170,7 +190,7 @@ SPECS = {
         "title": "Domenico Perroni",
         "sub": "I build the analysis an HR function runs on: payroll checks, pay transparency reporting, workforce costs and "
                "business cases. Every figure computed twice or traced to its source.",
-        "stats": [["7,488", "figures reconciled between Python and Excel"], ["14", "projects to open live, nothing to install"],
+        "stats": [["7,488", "figures reconciled between Python and Excel"], ["16", "projects to open live, nothing to install"],
                   ["5", "languages: Italian, English, Spanish, French, Polish"]],
         "chips": ["Payroll", "Pay transparency", "Workforce planning", "Business analysis"],
     },

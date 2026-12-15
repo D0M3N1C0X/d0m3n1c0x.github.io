@@ -1,6 +1,6 @@
 {
   "about": "The portfolio as one system: one entry per public repository, one edge per thing a repository takes from another. tools/map.py builds the map pages, the per-repository images and the README blocks from this file; tools/map_check.py proves every live edge against the consumer's code. Figures are copied from each repository's README as published on as_of.",
-  "as_of": {"en": "9 December 2026", "it": "9 dicembre 2026"},
+  "as_of": {"en": "15 December 2026", "it": "15 dicembre 2026"},
   "stages": [
     {"id": "people", "col": 0, "en": "Understand the people", "it": "Capire le persone"},
     {"id": "pay", "col": 1, "en": "Pay fairly, stay compliant", "it": "Pagare in modo equo, restare in regola"},
@@ -26,8 +26,8 @@
       "figure": {"en": "13.6% voluntary turnover; pay below band triples the odds of resigning", "it": "13,6% di uscite volontarie; la paga sotto fascia triplica le probabilità di dimettersi"},
       "alone": {"en": "A complete people analytics study: attrition drivers, a model tested on quarters it never saw (AUC 0.75), a retention programme evaluated with difference in differences, and a SQL layer.",
                 "it": "Uno studio di people analytics completo: cause delle uscite, un modello provato su trimestri mai visti (AUC 0,75), un programma di retention valutato con le differenze nelle differenze, e uno strato SQL."},
-      "together": {"en": "It creates the organisation the rest of the portfolio works on: its employee file is the starting point of five other repositories.",
-                   "it": "Crea l'organizzazione su cui lavora il resto del portfolio: il suo file dei dipendenti è il punto di partenza di altri cinque repo."}
+      "together": {"en": "It creates the organisation the rest of the portfolio works on: its employee file is the starting point of seven other repositories.",
+                   "it": "Crea l'organizzazione su cui lavora il resto del portfolio: il suo file dei dipendenti è il punto di partenza di altri sette repo."}
     },
     {
       "id": "engagement-survey-analytics", "short": "Engagement survey", "stage": "people", "col": 0, "row": 2, "group": "own",
@@ -38,6 +38,16 @@
                 "it": "Un questionario analizzato dall'inizio alla fine: distorsione da non risposta, fattori chiave con stabilità bootstrap, analisi dei testi misurata su dati etichettati, e una dashboard che nasconde i gruppi sotto i cinque rispondenti."},
       "together": {"en": "It shares the engine and the look; within the shared organisation, the link it points to holds: low engagement goes with 1.77 times the odds of resigning.",
                    "it": "Condivide il motore e lo stile; nell'organizzazione comune il legame che indica regge: un coinvolgimento basso va con probabilità di dimissioni 1,77 volte più alte."}
+    },
+    {
+      "id": "retention-uplift", "short": "Retention uplift", "stage": "people", "col": 0, "row": 3, "group": "org",
+      "site": "https://d0m3n1c0x.github.io/retention-uplift/",
+      "question": {"en": "Whom will a stay plan actually keep?", "it": "Chi trattiene davvero un piano di permanenza?"},
+      "figure": {"en": "Only 115 of 3,443 people are persuadable; offering the plan to everyone loses about €1.2M", "it": "Solo 115 persone su 3.443 sono persuadibili; offrire il piano a tutti costa circa 1,2 milioni di euro"},
+      "alone": {"en": "Uplift modelling on a simulated randomised pilot, checked against a truth only a simulation holds: which rule picks the people a stay plan changes, what one pilot overstates, and how large the confirmatory wave must be.",
+                "it": "Modelli di uplift su un pilota randomizzato simulato, verificati contro una verità che solo una simulazione conosce: quale regola sceglie le persone che il piano cambia davvero, quanto un solo pilota sovrastima, e quanto grande deve essere l'ondata di conferma."},
+      "together": {"en": "It takes the 3,443 active people of the shared organisation and turns the attrition study's question, who leaves, into the one a budget needs: whom an intervention keeps.",
+                   "it": "Prende le 3.443 persone attive dell'organizzazione comune e trasforma la domanda dello studio sulle uscite, chi se ne va, in quella che serve al budget: chi un intervento trattiene."}
     },
     {
       "id": "where-pay-transparency-bites", "short": "Pay gaps across the EU", "stage": "pay", "col": 1, "row": 0, "group": "europe",
@@ -68,6 +78,16 @@
                 "it": "Fasce retributive di pari valore per grado e paese, prezzate sui dati Eurostat, con un cercatore di fasce per gli annunci."},
       "together": {"en": "It turns the kit's job evaluation into the ranges the Directive asks employers to publish.",
                    "it": "Trasforma la valutazione delle posizioni del kit nelle fasce che la direttiva chiede di pubblicare."}
+    },
+    {
+      "id": "job-architecture-and-levelling", "short": "Job architecture", "stage": "pay", "col": 2, "row": 3, "group": "org",
+      "site": "https://d0m3n1c0x.github.io/job-architecture-and-levelling/",
+      "question": {"en": "Which roles are work of equal value?", "it": "Quali ruoli sono lavoro di pari valore?"},
+      "figure": {"en": "36 roles in 7 grades on the EU guidelines' 14 subfactors; 3 too close to a break to call", "it": "36 ruoli in 7 gradi sui 14 sottofattori delle linee guida UE; 3 troppo vicini a un confine per decidere"},
+      "alone": {"en": "A job architecture on the EU guidelines' gender-neutral job evaluation: every role levelled on 14 subfactors, grades of equal value, bias tests on the plan itself and a live Excel model for the committee.",
+                "it": "Un'architettura dei ruoli sulla valutazione neutra rispetto al genere delle linee guida UE: ogni ruolo valutato su 14 sottofattori, gradi di pari valore, test di distorsione sul piano stesso e un modello Excel dal vivo per il comitato."},
+      "together": {"en": "It details the kit's four-factor evaluation into the grades of equal value that the Pay Transparency Directive asks pay ranges to rest on.",
+                   "it": "Porta la valutazione a quattro fattori del kit fino ai gradi di pari valore su cui la Direttiva sulla trasparenza retributiva chiede di basare le fasce."}
     },
     {
       "id": "controlli-cedolini", "short": "Payslip checks", "stage": "pay", "col": 2, "row": 2, "group": "own",
@@ -206,7 +226,16 @@
      "evidence": {"repo": "strategic-workforce-plan", "path": "src/config.py", "contains": "D0M3N1C0X/job-search-agent/"}},
     {"from": "job-search-agent", "to": "recruiting-funnel-analytics", "status": "live",
      "what": {"en": "a candidate's own funnel", "it": "il funnel di chi cerca lavoro"},
-     "evidence": {"repo": "recruiting-funnel-analytics", "path": "src/job_search.py", "contains": "job-search-agent"}}
+     "evidence": {"repo": "recruiting-funnel-analytics", "path": "src/job_search.py", "contains": "job-search-agent"}},
+    {"from": "hr-people-analytics", "to": "retention-uplift", "status": "live", "bundle": "org",
+     "what": {"en": "employee file", "it": "file dei dipendenti"},
+     "evidence": {"repo": "retention-uplift", "path": "data/README.md", "contains": "commit `e525ba3`"}},
+    {"from": "hr-people-analytics", "to": "job-architecture-and-levelling", "status": "live", "bundle": "org",
+     "what": {"en": "employee file", "it": "file dei dipendenti"},
+     "evidence": {"repo": "job-architecture-and-levelling", "path": "src/config.py", "contains": "SOURCE_COMMIT = \"201495b\""}},
+    {"from": "pay-transparency-readiness-kit", "to": "job-architecture-and-levelling", "status": "live",
+     "what": {"en": "four-factor scores", "it": "punteggi a quattro fattori"},
+     "evidence": {"repo": "job-architecture-and-levelling", "path": "src/config.py", "contains": "KIT_COMMIT = \"e0c7bef\""}}
   ],
   "engine": {
     "id": "excel-twin",
