@@ -142,11 +142,11 @@ SPECS = {
     "engagement-survey-analytics": {
         "eyebrow": "People analytics · engagement survey, turnover, action plans",
         "title": "What the survey says, and whether acting on it worked",
-        "sub": "A confidential survey set against resignations team by team, an action plan checked against a "
-               "comparison group, and a tool for your own export.",
-        "stats": [["16.8%", "resigned in a year in the lowest-scoring quarter of teams; 7.3% in the highest"],
-                  ["+14.0", "points from the action plan against its comparison group (truth +8.2)"],
-                  ["223", "figures reconciled between Python and Excel"]],
+        "sub": "Velatura's 3,483 people, team by team in its org chart: a confidential survey set against "
+               "resignations, an action plan checked against a comparison group, and a tool for your own export.",
+        "stats": [["15.2%", "resigned in a year in the lowest-scoring quarter of teams; 6.8% in the highest"],
+                  ["+6.8", "points from the action plan against its comparison group (truth +8.3)"],
+                  ["286", "figures reconciled between Python and Excel"]],
         "chips": ["Python, no dependencies", "Survey statistics", "Browser tool", "Two-wave evaluation"],
     },
     "job-search-agent": {

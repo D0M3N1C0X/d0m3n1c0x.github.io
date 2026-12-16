@@ -731,9 +731,10 @@ CASES = [
                               "intervals, what drives engagement, results by team."),
         "tag": "People analytics",
         "title": "What does the survey say, and did acting on it work?",
-        "as_of": "2 December 2026",
-        "client": "A services group of 3,800 employees in 149 teams across four countries (synthetic), whose HR team "
-                  "runs a yearly engagement survey and acts on it.",
+        "as_of": "16 December 2026",
+        "client": "Velatura, the portfolio's fictional services group: 3,483 people in post in 207 teams across four "
+                  "countries, the same people as in the other HR projects, whose HR team runs a yearly engagement "
+                  "survey and acts on it.",
         "question": "What does the survey say, does it tell us who will leave, and did the action plan work?",
         "did": [
             "Scored each dimension with intervals that resample whole teams, and ranked the drivers with relative "
@@ -745,15 +746,15 @@ CASES = [
             "Delivered a browser tool for the client's own survey, teams under five never shown, and a workbook "
             "reconciled with Python.",
         ],
-        "kpis": [("16.8%", "resigned in a year in the lowest-scoring quarter of teams; 7.3% in the highest"),
-                 ("+14.0", "points from the plan against its comparison group (+7.8 to +20.4)"),
-                 ("+8.2", "the true effect, inside the interval; before-and-after said +15.2"),
-                 ("40%", "of explained variance in engagement carried by Manager Support")],
+        "kpis": [("15.2%", "resigned in a year in the lowest-scoring quarter of teams; 6.8% in the highest"),
+                 ("+6.8", "points from the plan against its comparison group (+0.4 to +13.1)"),
+                 ("+8.3", "the true effect, inside the interval; before-and-after said +9.0"),
+                 ("33%", "of explained variance in engagement carried by Manager Support")],
         "found": [
-            "Recognition, Career Growth and Manager Support go with fewer resignations and cannot be told apart; Pay & "
-            "Benefits, the loudest theme in the comments, has the weakest link to who stays.",
-            "Against its comparison group the plan is worth +14.0 points; the truth is +8.2. With 23 teams a side, "
-            "the interval is the part to report.",
+            "Career Growth, Manager Support, Recognition and Workload & Wellbeing go with fewer resignations and "
+            "cannot be told apart; Pay & Benefits, the loudest theme in the comments, carries 3% of engagement.",
+            "Against its comparison group the plan is worth +6.8 points; the truth is +8.3. With 34 teams on the plan "
+            "and 35 waiting, the interval is the part to report.",
             "Building the tool's cross-check found a bug in the read-out: an eNPS of 0 was read as no answer.",
             "A briefing page per team calls a difference only when the data carry it: with teams shuffled at random, "
             "one page in seven still does, and the method notes say so.",
@@ -763,7 +764,7 @@ CASES = [
             "A plan piloted on part of the eligible teams, so the next survey can tell the plan from chance.",
         ],
         "checked": "Statistics written from scratch and tested against closed forms (Poisson rate ratios, relative "
-                   "weights); the tool agrees with Python on 3,111 values, the workbook on 223, and the read-out is "
+                   "weights); the tool agrees with Python on 3,852 values, the workbook on 286, and the read-out is "
                    "identical on every Python version tested.",
         "links": [("Try the tool", f"{SITE}/engagement-survey-analytics/tool/"),
                   ("Open the dashboard", f"{SITE}/engagement-survey-analytics/")],
@@ -779,9 +780,10 @@ CASES = [
                               "intervalli, cosa guida l'engagement, i risultati per team."),
         "tag": "People analytics",
         "title": "Cosa dice il sondaggio, e agire è servito?",
-        "as_of": "2 dicembre 2026",
-        "client": "Un gruppo di servizi con 3.800 dipendenti in 149 team e quattro paesi (dati sintetici), il cui HR "
-                  "fa un sondaggio di engagement ogni anno e agisce sui risultati.",
+        "as_of": "16 dicembre 2026",
+        "client": "Velatura, il gruppo di servizi fittizio del portfolio: 3.483 persone in forza in 207 team e quattro "
+                  "paesi, le stesse degli altri progetti HR, il cui HR fa un sondaggio di engagement ogni anno e agisce "
+                  "sui risultati.",
         "question": "Cosa dice il sondaggio, ci dice chi se ne andrà, e il piano d'azione ha funzionato?",
         "did": [
             "Ho dato a ogni dimensione un punteggio con intervalli che ricampionano team interi, e ordinato i fattori "
@@ -793,15 +795,15 @@ CASES = [
             "Ho consegnato uno strumento nel browser per il sondaggio del cliente, team sotto i cinque mai mostrati, "
             "e un file Excel riconciliato con Python.",
         ],
-        "kpis": [("16,8%", "dimessi in un anno nel quarto di team con l'engagement più basso; 7,3% nel più alto"),
-                 ("+14,0", "punti dal piano rispetto al gruppo di confronto (da +7,8 a +20,4)"),
-                 ("+8,2", "l'effetto vero, dentro l'intervallo; il prima-dopo diceva +15,2"),
-                 ("40%", "della variazione spiegata dell'engagement dovuta a Manager Support")],
+        "kpis": [("15,2%", "dimessi in un anno nel quarto di team con l'engagement più basso; 6,8% nel più alto"),
+                 ("+6,8", "punti dal piano rispetto al gruppo di confronto (da +0,4 a +13,1)"),
+                 ("+8,3", "l'effetto vero, dentro l'intervallo; il prima-dopo diceva +9,0"),
+                 ("33%", "della variazione spiegata dell'engagement dovuta a Manager Support")],
         "found": [
-            "Recognition, Career Growth e Manager Support vanno con meno dimissioni e non si distinguono tra loro; Pay & "
-            "Benefits, il tema più citato nei commenti, è il meno legato a chi resta.",
-            "Rispetto al gruppo di confronto il piano vale +14,0 punti; il vero è +8,2. Con 23 team per lato, "
-            "l'intervallo è la parte da riportare.",
+            "Career Growth, Manager Support, Recognition e Workload & Wellbeing vanno con meno dimissioni e non si "
+            "distinguono tra loro; Pay & Benefits, il tema più citato nei commenti, pesa il 3% dell'engagement.",
+            "Rispetto al gruppo di confronto il piano vale +6,8 punti; il vero è +8,3. Con 34 team nel piano e 35 in "
+            "attesa, l'intervallo è la parte da riportare.",
             "Costruendo la verifica dello strumento è emerso un bug nel rapporto: un eNPS di 0 era letto come non "
             "risposta.",
             "Una pagina per team segnala una differenza solo quando i dati la reggono: con i team rimescolati a caso "
@@ -812,7 +814,7 @@ CASES = [
             "Un piano provato su una parte dei team idonei, così il sondaggio seguente distingue il piano dal caso.",
         ],
         "checked": "Statistica scritta da zero e verificata su risultati noti (rapporti di tassi di Poisson, pesi "
-                   "relativi); lo strumento coincide con Python su 3.111 valori, l'Excel su 223, e il rapporto è "
+                   "relativi); lo strumento coincide con Python su 3.852 valori, l'Excel su 286, e il rapporto è "
                    "identico su ogni versione di Python provata.",
         "links": [("Prova lo strumento", f"{SITE}/engagement-survey-analytics/tool/?lang=it"),
                   ("Apri la dashboard (inglese)", f"{SITE}/engagement-survey-analytics/")],
