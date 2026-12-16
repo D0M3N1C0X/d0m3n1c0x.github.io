@@ -1,0 +1,356 @@
+{
+ "about": "The tools of the portfolio, one entry each: where it is published, what it does in English and Italian, and how tools/try_shots.py runs it on its example for the picture. tools/try.py builds try/index.html and try/it.html from this file and map/portfolio.json.",
+ "tools": [
+  {
+   "id": "retention",
+   "node": "hr-people-analytics",
+   "repo": "hr-people-analytics",
+   "url": "https://d0m3n1c0x.github.io/hr-people-analytics/tool/",
+   "en": {
+    "name": "Retention check",
+    "what": "Turnover by department, survival on tenure, what goes with resigning, warning signs by team and the pay gap, from an HRIS export.",
+    "example": "4,000 employees"
+   },
+   "it": {
+    "name": "Analisi della retention",
+    "what": "Uscite per reparto, permanenza per anzianità, cosa si accompagna alle dimissioni, segnali per team e divario retributivo, dall'export del gestionale HR.",
+    "example": "4.000 dipendenti"
+   },
+   "shot": {
+    "from": "web",
+    "copy": {
+     "data/employees.csv": "sample_employees.csv"
+    },
+    "click": [
+     "#esempio",
+     "#calcola"
+    ],
+    "wait": "#risultati",
+    "top": "#risultati"
+   }
+  },
+  {
+   "id": "survey",
+   "node": "engagement-survey-analytics",
+   "repo": "engagement-survey-analytics",
+   "url": "https://d0m3n1c0x.github.io/engagement-survey-analytics/tool/",
+   "en": {
+    "name": "Survey check",
+    "what": "Response rates, scores by team with groups under five hidden, and the drivers that move engagement, from a survey export.",
+    "example": "3,800 invitees"
+   },
+   "it": {
+    "name": "Analisi del sondaggio",
+    "what": "Tassi di risposta, punteggi per team con i gruppi sotto i cinque nascosti, e i fattori che muovono il coinvolgimento, dall'export del sondaggio.",
+    "example": "3.800 invitati"
+   },
+   "shot": {
+    "from": "web",
+    "copy": {
+     "data/survey_responses.csv": "sample_survey_responses.csv",
+     "data/survey_instrument.csv": "sample_survey_instrument.csv"
+    },
+    "click": [
+     "#esempio",
+     "#calcola"
+    ],
+    "wait": "#risultati",
+    "top": "#risultati"
+   }
+  },
+  {
+   "id": "keep",
+   "node": "retention-uplift",
+   "repo": "retention-uplift",
+   "url": "https://d0m3n1c0x.github.io/retention-uplift/tool/",
+   "en": {
+    "name": "Who to keep",
+    "what": "Which rule picks the people a stay plan actually changes, and what offering it to everyone would cost, from a randomised pilot.",
+    "example": "a simulated pilot of 3,443 people"
+   },
+   "it": {
+    "name": "Chi trattenere",
+    "what": "Quale regola sceglie le persone che un piano di permanenza cambia davvero, e quanto costerebbe offrirlo a tutti, da un pilota randomizzato.",
+    "example": "un pilota simulato di 3.443 persone"
+   },
+   "shot": {
+    "from": "web",
+    "click": [
+     "#esempio",
+     "#calcola"
+    ],
+    "wait": "#risultati",
+    "top": "#risultati"
+   }
+  },
+  {
+   "id": "explorer",
+   "node": "where-pay-transparency-bites",
+   "repo": "where-pay-transparency-bites",
+   "url": "https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/",
+   "en": {
+    "name": "Pay gap explorer",
+    "what": "The published gender pay gap and the gap inside sectors for every EU country, and how much of each workforce reports every year from 2027.",
+    "example": "27 Member States, Eurostat"
+   },
+   "it": {
+    "name": "Esplora il divario retributivo",
+    "what": "Il divario retributivo di genere pubblicato e quello dentro i settori per ogni paese UE, e quanta parte dei lavoratori fa la relazione annuale dal 2027.",
+    "example": "27 Stati membri, Eurostat"
+   },
+   "shot": {
+    "from": "dashboard",
+    "wait": "#tiles .tile",
+    "top": "#tiles"
+   }
+  },
+  {
+   "id": "gap",
+   "node": "pay-transparency-readiness-kit",
+   "repo": "pay-transparency-readiness-kit",
+   "url": "https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/",
+   "en": {
+    "name": "Pay gap assessment",
+    "what": "The seven indicators of Article 9, the gap by category of workers and the joint assessment trigger of Article 10, from a payroll extract.",
+    "example": "the sample employer"
+   },
+   "it": {
+    "name": "Verifica del divario retributivo",
+    "what": "I sette indicatori dell'articolo 9, il divario per categoria di lavoratori e la soglia della valutazione congiunta dell'articolo 10, da un estratto paghe.",
+    "example": "l'azienda di esempio"
+   },
+   "shot": {
+    "from": "web",
+    "copy": {
+     "data/payroll_extract.csv": "payroll_extract.csv",
+     "data/job_evaluation.csv": "job_evaluation.csv"
+    },
+    "click": [
+     "#esempio"
+    ],
+    "wait": "#risultati",
+    "top": "#risultati"
+   }
+  },
+  {
+   "id": "ranges",
+   "node": "equal-value-pay-ranges",
+   "repo": "equal-value-pay-ranges",
+   "url": "https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/",
+   "en": {
+    "name": "Pay range builder",
+    "what": "Grades from a job evaluation, pay ranges of equal value priced on the market, who falls outside and what closing it costs.",
+    "example": "the sample employer"
+   },
+   "it": {
+    "name": "Costruttore di fasce retributive",
+    "what": "Gradi da una valutazione delle posizioni, fasce di pari valore prezzate sul mercato, chi ne resta fuori e quanto costa rientrare.",
+    "example": "il datore di lavoro di esempio"
+   },
+   "shot": {
+    "from": "web",
+    "click": [
+     "#esempio"
+    ],
+    "wait": "#risultati",
+    "top": "#risultati"
+   }
+  },
+  {
+   "id": "leveller",
+   "node": "job-architecture-and-levelling",
+   "repo": "job-architecture-and-levelling",
+   "url": "https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/",
+   "en": {
+    "name": "Role leveller",
+    "what": "Level a role on the 14 subfactors of the EU guidelines and see its grade and peers, or grade a whole file of roles into a job architecture.",
+    "example": "36 roles"
+   },
+   "it": {
+    "name": "Valutatore dei ruoli",
+    "what": "Valuta un ruolo sui 14 sottofattori delle linee guida UE e vedi grado e ruoli di pari valore, o gradua un intero file di ruoli in un'architettura.",
+    "example": "36 ruoli"
+   },
+   "shot": {
+    "from": "web",
+    "click": [
+     "#esempio"
+    ],
+    "wait": "#risultati",
+    "top": "#risultati"
+   }
+  },
+  {
+   "id": "payslips",
+   "node": "controlli-cedolini",
+   "repo": "controlli-cedolini",
+   "url": "https://d0m3n1c0x.github.io/controlli-cedolini/strumento/",
+   "en": {
+    "name": "Payslip checks",
+    "what": "Every payslip of the month checked against four Italian collective agreements and the F24, before it goes to the client.",
+    "example": "the example payroll"
+   },
+   "it": {
+    "name": "Controlli cedolini",
+    "what": "Ogni cedolino del mese verificato su quattro CCNL e sull'F24, prima dell'invio al cliente.",
+    "example": "i dati di esempio"
+   },
+   "shot": {
+    "from": "web",
+    "copy": {
+     "data/cedolini.csv": "cedolini.csv",
+     "data/f24.csv": "f24.csv"
+    },
+    "click": [
+     "#esempio"
+    ],
+    "wait": "#risultati",
+    "top": "#risultati"
+   }
+  },
+  {
+   "id": "aiact",
+   "node": "ai-act-hr-readiness-kit",
+   "repo": "ai-act-hr-readiness-kit",
+   "url": "https://d0m3n1c0x.github.io/ai-act-hr-readiness-kit/tool/",
+   "en": {
+    "name": "AI Act check for HR",
+    "what": "Which of an HR team's AI systems are high-risk under the AI Act, what each obligation asks and by when.",
+    "example": "12 systems"
+   },
+   "it": {
+    "name": "Verifica AI Act per l'HR",
+    "what": "Quali sistemi di AI dell'HR sono ad alto rischio secondo l'AI Act, cosa chiede ogni obbligo ed entro quando.",
+    "example": "12 sistemi"
+   },
+   "shot": {
+    "from": "web",
+    "click": [
+     "#esempio"
+    ],
+    "wait": "#risultati",
+    "top": "#risultati"
+   }
+  },
+  {
+   "id": "cost",
+   "node": "workforce-cost-model",
+   "repo": "workforce-cost-model",
+   "url": "https://d0m3n1c0x.github.io/workforce-cost-model/simulator/",
+   "en": {
+    "name": "People cost simulator",
+    "what": "Next year's people cost month by month under leavers, hiring, pay review and currency, with the sentence for the CFO.",
+    "example": "the sample company"
+   },
+   "it": {
+    "name": "Simulatore del costo del personale",
+    "what": "Il costo del personale dell'anno prossimo mese per mese con uscite, assunzioni, aumenti e cambio, con la frase per il CFO.",
+    "example": "l'azienda di esempio"
+   },
+   "shot": {
+    "from": "web",
+    "wait": "#kpis .s-kpi",
+    "top": "#kpis"
+   }
+  },
+  {
+   "id": "plan",
+   "node": "strategic-workforce-plan",
+   "repo": "strategic-workforce-plan",
+   "url": "https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/",
+   "en": {
+    "name": "Workforce plan scenarios",
+    "what": "Who stays, who to hire and what it costs over three years, with the skills gap read against ESCO and Eurostat vacancies.",
+    "example": "the sample organisation"
+   },
+   "it": {
+    "name": "Scenari del piano del personale",
+    "what": "Chi resta, chi assumere e quanto costa in tre anni, con il fabbisogno di competenze letto su ESCO e sui posti vacanti Eurostat.",
+    "example": "l'organizzazione di esempio"
+   },
+   "shot": {
+    "from": "web",
+    "wait": "#kpis .s-kpi",
+    "top": "#kpis"
+   }
+  },
+  {
+   "id": "funnel",
+   "node": "recruiting-funnel-analytics",
+   "repo": "recruiting-funnel-analytics",
+   "url": "https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/",
+   "en": {
+    "name": "Recruiting funnel check",
+    "what": "Where candidates are lost, time to hire, and whether selection is fair at each stage, from an ATS export.",
+    "example": "34,819 applications"
+   },
+   "it": {
+    "name": "Analisi del funnel di selezione",
+    "what": "Dove si perdono i candidati, i tempi di assunzione e se la selezione è equa a ogni passaggio, dall'export dell'ATS.",
+    "example": "34.819 candidature"
+   },
+   "shot": {
+    "from": "web",
+    "copy": {
+     "data/applications.csv": "sample_applications.csv"
+    },
+    "click": [
+     "#esempio",
+     "#calcola"
+    ],
+    "wait": "#risultati",
+    "top": "#risultati"
+   }
+  },
+  {
+   "id": "jobsearch",
+   "node": "recruiting-funnel-analytics",
+   "repo": "recruiting-funnel-analytics",
+   "url": "https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/job-search.html",
+   "en": {
+    "name": "Job-search funnel check",
+    "what": "For someone looking for work: where applications stop and what brings an interview, tested for chance.",
+    "example": "200 applications"
+   },
+   "it": {
+    "name": "Funnel di chi cerca lavoro",
+    "what": "Per chi cerca lavoro: dove si fermano le candidature e cosa porta a un colloquio, al netto del caso.",
+    "example": "200 candidature"
+   },
+   "shot": {
+    "from": "web",
+    "page": "job-search.html",
+    "copy": {
+     "data/job_search_sample.csv": "sample_job_search.csv"
+    },
+    "click": [
+     "#esempio",
+     "#calcola"
+    ],
+    "wait": "#risultati",
+    "top": "#risultati"
+   }
+  },
+  {
+   "id": "upgrade",
+   "node": "vimeo-growth-case",
+   "repo": "vimeo-growth-case",
+   "url": "https://d0m3n1c0x.github.io/vimeo-growth-case/model/",
+   "en": {
+    "name": "Upgrade model",
+    "what": "A growth bet in numbers: move the assumptions and see its value, its break-even and which tests can detect it.",
+    "example": "Vimeo's public filings"
+   },
+   "it": {
+    "name": "Modello di upgrade",
+    "what": "Una scommessa di crescita in numeri: muovi le ipotesi e vedi valore, pareggio e quali test possono rilevarlo.",
+    "example": "i documenti pubblici di Vimeo"
+   },
+   "shot": {
+    "from": "web",
+    "wait": "#kpis .s-kpi",
+    "top": "#kpis"
+   }
+  }
+ ]
+}

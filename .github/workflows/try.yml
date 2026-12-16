@@ -1,0 +1,25 @@
+name: try
+
+# The tools page (try/) is built from try/tools.json by tools/try.py. This checks that every tool listed has its
+# text in both languages and its two pictures, and that the built pages are up to date.
+on:
+  push:
+    branches: [main]
+    paths: ["try/**", "map/portfolio.json", "tools/try.py", ".github/workflows/try.yml"]
+  pull_request:
+    paths: ["try/**", "map/portfolio.json", "tools/try.py", ".github/workflows/try.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: The built pages match tools.json
+        run: python tools/try.py --check
