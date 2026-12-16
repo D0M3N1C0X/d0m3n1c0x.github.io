@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova gli strumenti · Domenico Perroni</title>
+<meta name="description" content="Tutti gli strumenti del portfolio in un posto: aprili, carica l&#x27;esempio con un clic, poi provali sul tuo file. Niente da installare, niente esce dal browser.">
+<link rel="canonical" href="https://d0m3n1c0x.github.io/try/it.html">
+<link rel="alternate" hreflang="en" href="https://d0m3n1c0x.github.io/try/"><link rel="alternate" hreflang="it" href="https://d0m3n1c0x.github.io/try/it.html">
+<meta property="og:title" content="Prova gli strumenti · Domenico Perroni">
+<meta property="og:description" content="Tutti gli strumenti del portfolio in un posto: aprili, carica l&#x27;esempio con un clic, poi provali sul tuo file. Niente da installare, niente esce dal browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://d0m3n1c0x.github.io/try/it.html">
+<meta property="og:image" content="https://d0m3n1c0x.github.io/try/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#ffffff;--paper-2:#f5f5f7;--surface:#ffffff;--ink:#1d1d1f;--ink-soft:#424245;--muted:#6e6e73;--line:#e8e8ed;
+--line-strong:#d2d2d7;--accent:#0066cc;--accent-wash:#eef5fd;--glow:none;--shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.07);
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#000000;--paper-2:#0b0c0f;--surface:#15171c;--ink:#f5f5f7;
+--ink-soft:#c7c9d1;--muted:#8b8f9a;--line:#23262e;--line-strong:#343844;--accent:#4f8cff;--accent-wash:#101b33;--shadow:none;color-scheme:dark;
+--glow:radial-gradient(55% 70% at 90% 0%,rgba(79,140,255,.25),transparent 70%),radial-gradient(40% 60% at 100% 35%,rgba(139,92,246,.2),transparent 70%)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);background-image:var(--glow);background-repeat:no-repeat;color:var(--ink);
+font:400 17px/1.55 var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;gap:16px;padding:22px 0 0;font-size:14px;color:var(--muted)}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}.top a{color:var(--muted)}
+header{padding:56px 0 18px}
+.eyebrow{font:600 13px/1.4 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.05;letter-spacing:-.035em;margin:12px 0 18px;max-width:17em}
+.lede{font-size:20px;line-height:1.5;color:var(--ink-soft);max-width:46em;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:34px 0 0;padding:0;list-style:none}
+.facts li{background:var(--paper-2);border-radius:18px;padding:18px 20px}
+.facts b{display:block;font:700 34px/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme:dark){.facts b{background:linear-gradient(100deg,#fff 0%,#9cc0ff 60%,#b79cff 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent}}
+.facts span{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.4}
+section{padding:48px 0 0}
+h2{font-size:28px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;margin:0;padding:0;list-style:none}
+.tool{display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--line);border-radius:24px;overflow:hidden;
+box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.tool:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+.shot{display:block;aspect-ratio:16/10;background:var(--surface);border-bottom:1px solid var(--line);overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.q{font:600 13px/1.4 var(--font);color:var(--muted);margin:0}
+h3{font-size:21px;line-height:1.2}
+h3 a{color:var(--ink)}
+.what{color:var(--ink-soft);font-size:16px;line-height:1.5;margin:0}
+.foot-row{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:auto;padding-top:6px}
+.ex{font-size:14px;color:var(--muted)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--accent);color:#fff;
+font:600 15px var(--font)}
+@media (prefers-color-scheme:dark){.go{color:#00152b}}
+.go:hover{text-decoration:none;filter:brightness(1.08)}
+.proj{font-size:14px}
+footer{color:var(--muted);font-size:14px;padding:56px 0 48px}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.lede{font-size:18px}.facts{grid-template-columns:1fr 1fr;gap:10px}.facts li{padding:14px 16px}.facts b{font-size:28px}.facts span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- Visits counted with GoatCounter: no cookies, no personal data (https://www.goatcounter.com) -->
+<script data-goatcounter="https://domenicoperroni.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><nav><a href="../">Portfolio</a><a href="../cases/">Casi di studio</a><a href="../map/it.html">Il portfolio come un sistema</a></nav>
+<a href="index.html" hreflang="en">English</a></div>
+<header>
+<p class="eyebrow">Prova gli strumenti</p>
+<h1>Quattordici strumenti. Aprine uno, carica l&#x27;esempio, leggi la risposta.</h1>
+<p class="lede">Ogni strumento fa girare nel browser l&#x27;analisi di un progetto: gli stessi calcoli del suo repo, su un esempio che si carica con un clic, o sul tuo file Excel o CSV. Niente da installare, nessun account, e il tuo file non viene mai caricato online.</p>
+<ul class="facts"><li><b>14</b><span>strumenti, ognuno con un esempio a un clic</span></li><li><b>0</b><span>file caricati online: ogni calcolo avviene nella pagina</span></li><li><b>2</b><span>lingue, italiano e inglese, in ogni strumento</span></li><li><b>CI</b><span>verifica i numeri di ogni strumento contro il codice del suo repo</span></li></ul>
+</header>
+<section aria-labelledby="s-people">
+<h2 id="s-people">Capire le persone</h2>
+<ul class="grid">
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/hr-people-analytics/tool/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/retention-dark.webp">
+<img src="img/retention-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Analisi della retention, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Chi se ne va, e perché?</p>
+<h3><a href="https://d0m3n1c0x.github.io/hr-people-analytics/tool/?lang=it">Analisi della retention</a></h3>
+<p class="what">Uscite per reparto, permanenza per anzianità, cosa si accompagna alle dimissioni, segnali per team e divario retributivo, dall&#x27;export del gestionale HR.</p>
+<div class="foot-row"><span class="ex">Esempio: 4.000 dipendenti</span><a class="go" href="https://d0m3n1c0x.github.io/hr-people-analytics/tool/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/hr-people-analytics">Il progetto: hr-people-analytics</a>
+</div>
+</li>
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/engagement-survey-analytics/tool/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/survey-dark.webp">
+<img src="img/survey-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Analisi del sondaggio, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Cosa dicono le persone, e agire serve?</p>
+<h3><a href="https://d0m3n1c0x.github.io/engagement-survey-analytics/tool/?lang=it">Analisi del sondaggio</a></h3>
+<p class="what">Tassi di risposta, punteggi per team con i gruppi sotto i cinque nascosti, e i fattori che muovono il coinvolgimento, dall&#x27;export del sondaggio.</p>
+<div class="foot-row"><span class="ex">Esempio: 3.800 invitati</span><a class="go" href="https://d0m3n1c0x.github.io/engagement-survey-analytics/tool/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/engagement-survey-analytics">Il progetto: engagement-survey-analytics</a>
+</div>
+</li>
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/retention-uplift/tool/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/keep-dark.webp">
+<img src="img/keep-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Chi trattenere, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Chi trattiene davvero un piano di permanenza?</p>
+<h3><a href="https://d0m3n1c0x.github.io/retention-uplift/tool/?lang=it">Chi trattenere</a></h3>
+<p class="what">Quale regola sceglie le persone che un piano di permanenza cambia davvero, e quanto costerebbe offrirlo a tutti, da un pilota randomizzato.</p>
+<div class="foot-row"><span class="ex">Esempio: un pilota simulato di 3.443 persone</span><a class="go" href="https://d0m3n1c0x.github.io/retention-uplift/tool/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/retention-uplift">Il progetto: retention-uplift</a>
+</div>
+</li>
+</ul>
+</section>
+<section aria-labelledby="s-pay">
+<h2 id="s-pay">Pagare in modo equo, restare in regola</h2>
+<ul class="grid">
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/explorer-dark.webp">
+<img src="img/explorer-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Esplora il divario retributivo, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Quanto è grande il divario che le aziende troveranno?</p>
+<h3><a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/?lang=it">Esplora il divario retributivo</a></h3>
+<p class="what">Il divario retributivo di genere pubblicato e quello dentro i settori per ogni paese UE, e quanta parte dei lavoratori fa la relazione annuale dal 2027.</p>
+<div class="foot-row"><span class="ex">Esempio: 27 Stati membri, Eurostat</span><a class="go" href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/where-pay-transparency-bites">Il progetto: where-pay-transparency-bites</a>
+</div>
+</li>
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/gap-dark.webp">
+<img src="img/gap-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Verifica del divario retributivo, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">La paga è equa, e cosa dobbiamo comunicare?</p>
+<h3><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/?lang=it">Verifica del divario retributivo</a></h3>
+<p class="what">I sette indicatori dell&#x27;articolo 9, il divario per categoria di lavoratori e la soglia della valutazione congiunta dell&#x27;articolo 10, da un estratto paghe.</p>
+<div class="foot-row"><span class="ex">Esempio: l&#x27;azienda di esempio</span><a class="go" href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit">Il progetto: pay-transparency-readiness-kit</a>
+</div>
+</li>
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/ranges-dark.webp">
+<img src="img/ranges-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Costruttore di fasce retributive, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Quanto deve pagare ogni posizione, e che fascia pubblichiamo?</p>
+<h3><a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/?lang=it">Costruttore di fasce retributive</a></h3>
+<p class="what">Gradi da una valutazione delle posizioni, fasce di pari valore prezzate sul mercato, chi ne resta fuori e quanto costa rientrare.</p>
+<div class="foot-row"><span class="ex">Esempio: il datore di lavoro di esempio</span><a class="go" href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/tool/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/equal-value-pay-ranges">Il progetto: equal-value-pay-ranges</a>
+</div>
+</li>
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/leveller-dark.webp">
+<img src="img/leveller-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Valutatore dei ruoli, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Quali ruoli sono lavoro di pari valore?</p>
+<h3><a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/?lang=it">Valutatore dei ruoli</a></h3>
+<p class="what">Valuta un ruolo sui 14 sottofattori delle linee guida UE e vedi grado e ruoli di pari valore, o gradua un intero file di ruoli in un&#x27;architettura.</p>
+<div class="foot-row"><span class="ex">Esempio: 36 ruoli</span><a class="go" href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/job-architecture-and-levelling">Il progetto: job-architecture-and-levelling</a>
+</div>
+</li>
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/controlli-cedolini/strumento/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/payslips-dark.webp">
+<img src="img/payslips-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Controlli cedolini, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Ogni cedolino è giusto prima di uscire?</p>
+<h3><a href="https://d0m3n1c0x.github.io/controlli-cedolini/strumento/?lang=it">Controlli cedolini</a></h3>
+<p class="what">Ogni cedolino del mese verificato su quattro CCNL e sull&#x27;F24, prima dell&#x27;invio al cliente.</p>
+<div class="foot-row"><span class="ex">Esempio: i dati di esempio</span><a class="go" href="https://d0m3n1c0x.github.io/controlli-cedolini/strumento/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/controlli-cedolini">Il progetto: controlli-cedolini</a>
+</div>
+</li>
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/ai-act-hr-readiness-kit/tool/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/aiact-dark.webp">
+<img src="img/aiact-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Verifica AI Act per l&#x27;HR, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Un modello può dire chi se ne andrà, e cosa deve ogni sistema di IA?</p>
+<h3><a href="https://d0m3n1c0x.github.io/ai-act-hr-readiness-kit/tool/?lang=it">Verifica AI Act per l&#x27;HR</a></h3>
+<p class="what">Quali sistemi di AI dell&#x27;HR sono ad alto rischio secondo l&#x27;AI Act, cosa chiede ogni obbligo ed entro quando.</p>
+<div class="foot-row"><span class="ex">Esempio: 12 sistemi</span><a class="go" href="https://d0m3n1c0x.github.io/ai-act-hr-readiness-kit/tool/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/ai-act-hr-readiness-kit">Il progetto: ai-act-hr-readiness-kit</a>
+</div>
+</li>
+</ul>
+</section>
+<section aria-labelledby="s-plan">
+<h2 id="s-plan">Budget e piano</h2>
+<ul class="grid">
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/workforce-cost-model/simulator/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/cost-dark.webp">
+<img src="img/cost-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Simulatore del costo del personale, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Quanto costeranno le persone l&#x27;anno prossimo?</p>
+<h3><a href="https://d0m3n1c0x.github.io/workforce-cost-model/simulator/?lang=it">Simulatore del costo del personale</a></h3>
+<p class="what">Il costo del personale dell&#x27;anno prossimo mese per mese con uscite, assunzioni, aumenti e cambio, con la frase per il CFO.</p>
+<div class="foot-row"><span class="ex">Esempio: l&#x27;azienda di esempio</span><a class="go" href="https://d0m3n1c0x.github.io/workforce-cost-model/simulator/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/workforce-cost-model">Il progetto: workforce-cost-model</a>
+</div>
+</li>
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/plan-dark.webp">
+<img src="img/plan-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Scenari del piano del personale, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Chi resta, e chi assumiamo?</p>
+<h3><a href="https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/?lang=it">Scenari del piano del personale</a></h3>
+<p class="what">Chi resta, chi assumere e quanto costa in tre anni, con il fabbisogno di competenze letto su ESCO e sui posti vacanti Eurostat.</p>
+<div class="foot-row"><span class="ex">Esempio: l&#x27;organizzazione di esempio</span><a class="go" href="https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/strategic-workforce-plan">Il progetto: strategic-workforce-plan</a>
+</div>
+</li>
+</ul>
+</section>
+<section aria-labelledby="s-hire">
+<h2 id="s-hire">Assumere</h2>
+<ul class="grid">
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/funnel-dark.webp">
+<img src="img/funnel-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Analisi del funnel di selezione, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Dove si perdono i candidati, e la selezione è equa?</p>
+<h3><a href="https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/?lang=it">Analisi del funnel di selezione</a></h3>
+<p class="what">Dove si perdono i candidati, i tempi di assunzione e se la selezione è equa a ogni passaggio, dall&#x27;export dell&#x27;ATS.</p>
+<div class="foot-row"><span class="ex">Esempio: 34.819 candidature</span><a class="go" href="https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/recruiting-funnel-analytics">Il progetto: recruiting-funnel-analytics</a>
+</div>
+</li>
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/job-search.html?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/jobsearch-dark.webp">
+<img src="img/jobsearch-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Funnel di chi cerca lavoro, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Dove si perdono i candidati, e la selezione è equa?</p>
+<h3><a href="https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/job-search.html?lang=it">Funnel di chi cerca lavoro</a></h3>
+<p class="what">Per chi cerca lavoro: dove si fermano le candidature e cosa porta a un colloquio, al netto del caso.</p>
+<div class="foot-row"><span class="ex">Esempio: 200 candidature</span><a class="go" href="https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/job-search.html?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/recruiting-funnel-analytics">Il progetto: recruiting-funnel-analytics</a>
+</div>
+</li>
+</ul>
+</section>
+<section aria-labelledby="s-beyond">
+<h2 id="s-beyond">Oltre l&#x27;HR</h2>
+<ul class="grid">
+<li class="tool">
+<a class="shot" href="https://d0m3n1c0x.github.io/vimeo-growth-case/model/?lang=it" tabindex="-1" aria-hidden="true"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="img/upgrade-dark.webp">
+<img src="img/upgrade-light.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Modello di upgrade, sul suo esempio">
+</picture></a>
+<div class="body">
+<p class="q">Da dove viene il prossimo dollaro di un&#x27;azienda SaaS?</p>
+<h3><a href="https://d0m3n1c0x.github.io/vimeo-growth-case/model/?lang=it">Modello di upgrade</a></h3>
+<p class="what">Una scommessa di crescita in numeri: muovi le ipotesi e vedi valore, pareggio e quali test possono rilevarlo.</p>
+<div class="foot-row"><span class="ex">Esempio: i documenti pubblici di Vimeo</span><a class="go" href="https://d0m3n1c0x.github.io/vimeo-growth-case/model/?lang=it">Apri lo strumento</a></div>
+<a class="proj" href="https://github.com/D0M3N1C0X/vimeo-growth-case">Il progetto: vimeo-growth-case</a>
+</div>
+</li>
+</ul>
+</section>
+<footer>Organizzazione sintetica e dati pubblici, metodi reali. La pagina è costruita da <a href="https://github.com/D0M3N1C0X/d0m3n1c0x.github.io/blob/main/try/tools.json">tools.json</a> e dalla <a href="../map/it.html">mappa del portfolio</a>; ogni immagine è lo strumento al lavoro sul suo esempio.</footer>
+</div>
+</body>
+</html>

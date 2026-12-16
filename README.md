@@ -14,3 +14,15 @@ python3 -m venv .venv && .venv/bin/pip install playwright pillow
 
 Each loop also has a still (`media/*.png`), shown instead of the animation to anyone who asks their
 system for reduced motion.
+
+## The tools page
+
+`try/` ([live](https://d0m3n1c0x.github.io/try/), [italiano](https://d0m3n1c0x.github.io/try/it.html)) gathers
+every tool of the portfolio, grouped like the map, each with a picture of it running on its example. The list
+and the text in both languages live in `try/tools.json`; the pages are built from it, and CI checks they are current:
+
+```bash
+python3 tools/try.py            # build try/index.html and try/it.html
+python3 tools/try.py --check    # what CI runs
+.venv/bin/python tools/try_shots.py   # retake the pictures from the sibling clones (needs playwright)
+```
