@@ -168,7 +168,7 @@
     {
       "id": "excel-twin", "short": "excel-twin", "engine": true, "group": "engine",
       "question": {"en": "Does the spreadsheet say what the code says?", "it": "Il foglio di calcolo dice quello che dice il codice?"},
-      "figure": {"en": "9,761 figures reconciled between Python and Excel on every change", "it": "9.761 cifre riconciliate tra Python ed Excel a ogni modifica"},
+      "figure": {"en": "9,824 figures reconciled between Python and Excel on every change", "it": "9.824 cifre riconciliate tra Python ed Excel a ogni modifica"},
       "alone": {"en": "A small typed library that proves a spreadsheet's live formulas reproduce a Python model: LibreOffice recalculation, Excel-exact rounding, byte-stable files.",
                 "it": "Una piccola libreria tipizzata che prova che le formule vive di un foglio riproducono un modello Python: ricalcolo con LibreOffice, arrotondamenti come Excel, file stabili al byte."},
       "together": {"en": "The engine under the portfolio: every repository with an Excel model checks it with excel-twin in CI.",
