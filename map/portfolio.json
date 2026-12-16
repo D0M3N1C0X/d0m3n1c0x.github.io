@@ -112,8 +112,8 @@
       "figure": {"en": "69 of 69 planted errors found, no false alarms; 23 checks across four collective agreements", "it": "69 errori inseriti su 69 trovati, nessun falso allarme; 23 controlli su quattro CCNL"},
       "alone": {"en": "Pre-release checks on Italian payslips under four CCNLs, leavers included, in Python, a live-formula sheet and a browser tool that agree.",
                 "it": "Controlli sui cedolini italiani prima dell'invio, su quattro CCNL e cessazioni incluse, in Python, in un foglio con formule vive e in uno strumento nel browser che concordano."},
-      "together": {"en": "The Italian payroll in practice: its year of payslips becomes an extract the kit's own code reads, and its contributions are checked against the cost model's rules.",
-                   "it": "La paga italiana nella pratica: l'anno di cedolini diventa un estratto letto dal codice del kit, e i contributi si controllano sulle regole del modello dei costi."}
+      "together": {"en": "Velatura's payroll service in Milan, checking its clients' payslips: its year of payslips becomes an extract the kit's own code reads, and its contributions are checked against the cost model's rules.",
+                   "it": "Il servizio paghe di Velatura a Milano, che controlla i cedolini dei clienti: l'anno di cedolini diventa un estratto letto dal codice del kit, e i contributi si controllano sulle regole del modello dei costi."}
     },
     {
       "id": "ai-act-hr-readiness-kit", "short": "AI Act kit", "stage": "pay", "col": 1, "row": 2, "group": "org",
