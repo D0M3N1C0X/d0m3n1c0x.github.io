@@ -47,8 +47,8 @@ STEPS = {
          "have transposed the Directive; the filing pack prepares each entity's report on its own law's measure.",
          f"{REPO}/pay-transparency-readiness-kit"),
         ("Before January 2027", "Which roles are work of equal value?", "job-architecture-and-levelling",
-         "36 roles placed in 7 grades on the 14 subfactors of the EU guidelines; 3 sit too close to a grade break "
-         "to call, and the report says which.",
+         "36 roles placed in 7 grades on the EU guidelines' own plan; 6 sit within 12 points of a grade break and "
+         "one level either way can move 22, so the report says where the committee starts.",
          f"{REPO}/job-architecture-and-levelling"),
         ("24 October 2026", "May a model say who will leave?", "ai-act-hr-readiness-kit",
          "Tested on quarters it never saw, the attrition model keeps an AUC of 0.75; most people it flags stay, so "
@@ -103,8 +103,8 @@ STEPS = {
          "propria legge.",
          f"{REPO}/pay-transparency-readiness-kit"),
         ("Prima di gennaio 2027", "Quali ruoli sono lavoro di pari valore?", "job-architecture-and-levelling",
-         "36 ruoli in 7 gradi sui 14 sottofattori delle linee guida UE; 3 sono troppo vicini a un confine di grado "
-         "per deciderlo, e il rapporto dice quali.",
+         "36 ruoli in 7 gradi sul piano delle linee guida UE; 6 sono a meno di 12 punti da un confine di grado e "
+         "un livello in più o in meno ne sposta 22: il rapporto dice da dove parte il comitato.",
          f"{REPO}/job-architecture-and-levelling"),
         ("24 ottobre 2026", "Può un modello dire chi se ne andrà?", "ai-act-hr-readiness-kit",
          "Su trimestri mai visti il modello di attrition mantiene un AUC di 0,75; la maggior parte delle persone che "

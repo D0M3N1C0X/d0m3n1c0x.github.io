@@ -122,11 +122,11 @@ SPECS = {
     "job-architecture-and-levelling": {
         "eyebrow": "Reward · job evaluation, EU Pay Transparency Directive",
         "title": "Which roles are work of equal value?",
-        "sub": "36 roles levelled on the 14 subfactors of the EU guidelines' gender-neutral job evaluation, grouped "
-               "into grades of equal value, with bias tests on the plan itself and a live Excel model.",
+        "sub": "36 roles levelled on the EU guidelines' own plan and level descriptions, grouped into grades of equal "
+               "value, with bias tests, a one-level robustness test and a live Excel model.",
         "stats": [["36 → 7", "roles into grades of equal value"],
-                  ["3", "roles too close to a break to call, for the committee first"],
-                  ["25 of 36", "roles change grade with equal weights: agree them first"]],
+                  ["22 of 36", "roles a one-level disagreement can move: the committee's agenda"],
+                  ["24 of 36", "roles change grade with equal weights: agree them first"]],
         "chips": ["Python", "Excel model", "Browser tool", "EU guidelines"],
     },
     "hr-people-analytics": {
@@ -190,7 +190,7 @@ SPECS = {
         "title": "Domenico Perroni",
         "sub": "I build the analysis an HR function runs on: payroll checks, pay transparency reporting, workforce costs and "
                "business cases. Every figure computed twice or traced to its source.",
-        "stats": [["9,824", "figures reconciled between Python and Excel"], ["16", "projects to open live, nothing to install"],
+        "stats": [["11,020", "figures reconciled between Python and Excel"], ["16", "projects to open live, nothing to install"],
                   ["5", "languages: Italian, English, Spanish, French, Polish"]],
         "chips": ["Payroll", "Pay transparency", "Workforce planning", "Business analysis"],
     },
@@ -199,7 +199,7 @@ SPECS = {
         "title": "Prove the spreadsheet matches the model",
         "sub": "excel-twin checks that a workbook's live formulas reproduce a Python model, recalculates it with LibreOffice "
                "in CI and keeps .xlsx files byte-stable.",
-        "stats": [["11", "analysis repositories reconcile through it"], ["9,824", "figures checked between Python and Excel"],
+        "stats": [["11", "analysis repositories reconcile through it"], ["11,020", "figures checked between Python and Excel"],
                   ["34.25", "ROUND(34.245, 2) the way Excel computes it"]],
         "chips": ["Python 3.12+", "openpyxl", "LibreOffice", "Typed"],
     },
@@ -212,7 +212,7 @@ CASES_CARD = {
     "title": "Twelve client questions, one page each",
     "sub": "The question, what was done, what it found and what real data would change. Every page is also a PDF "
            "to attach to an application.",
-    "stats": [["12", "case studies, each also a PDF"], ["9,824", "values reconciled between Excel and Python"]],
+    "stats": [["12", "case studies, each also a PDF"], ["11,020", "values reconciled between Excel and Python"]],
     "chips": ["Pay transparency", "AI Act", "Payroll", "Automation"],
 }
 
