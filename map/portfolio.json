@@ -1,6 +1,22 @@
 {
   "about": "The portfolio as one system: one entry per public repository, one edge per thing a repository takes from another. tools/map.py builds the map pages, the per-repository images and the README blocks from this file; tools/map_check.py proves every live edge against the consumer's code. Figures are copied from each repository's README as published on as_of.",
-  "as_of": {"en": "15 December 2026", "it": "15 dicembre 2026"},
+  "as_of": {"en": "16 December 2026", "it": "16 dicembre 2026"},
+  "company": {
+    "about": "Velatura, the fictional company the HR projects share. Its register lives in hr-people-analytics (data/org/); tools/map_check.py proves every copy listed here byte for byte against the register's manifest.",
+    "name": "Velatura",
+    "register": {"repo": "hr-people-analytics", "manifest": "data/org/manifest.json"},
+    "copies": [
+      {"repo": "pay-transparency-readiness-kit", "path": "data/source/employees.csv", "of": "data/employees.csv"},
+      {"repo": "equal-value-pay-ranges", "path": "data/source/employees.csv", "of": "data/employees.csv"},
+      {"repo": "workforce-cost-model", "path": "data/source/employees.csv", "of": "data/employees.csv"},
+      {"repo": "strategic-workforce-plan", "path": "data/source/employees.csv", "of": "data/employees.csv"},
+      {"repo": "recruiting-funnel-analytics", "path": "data/source/employees.csv", "of": "data/employees.csv"},
+      {"repo": "job-architecture-and-levelling", "path": "data/source/employees.csv", "of": "data/employees.csv"},
+      {"repo": "engagement-survey-analytics", "path": "data/source/employees.csv", "of": "data/employees.csv"},
+      {"repo": "engagement-survey-analytics", "path": "data/source/teams.csv", "of": "data/org/teams.csv"},
+      {"repo": "engagement-survey-analytics", "path": "data/source/assignments.csv", "of": "data/org/assignments.csv"}
+    ]
+  },
   "stages": [
     {"id": "people", "col": 0, "en": "Understand the people", "it": "Capire le persone"},
     {"id": "pay", "col": 1, "en": "Pay fairly, stay compliant", "it": "Pagare in modo equo, restare in regola"},
@@ -8,9 +24,9 @@
     {"id": "hire", "col": 4, "en": "Hire", "it": "Assumere"}
   ],
   "groups": {
-    "org": {"en": "The shared organisation", "it": "L'organizzazione comune",
-            "note": {"en": "4,000 synthetic people in Milan, Kraków, Munich and Barcelona: one employee file, pinned by commit or checksum in every repository that uses it.",
-                     "it": "4.000 persone sintetiche a Milano, Cracovia, Monaco e Barcellona: un solo file dei dipendenti, fissato a commit o checksum in ogni repo che lo usa."}},
+    "org": {"en": "Velatura, the shared company", "it": "Velatura, l'azienda comune",
+            "note": {"en": "A fictional group of 4,000 people in Milan, Kraków, Munich and Barcelona: one employee file and one org chart, pinned by commit or checksum in every repository that uses them.",
+                     "it": "Un gruppo fittizio di 4.000 persone a Milano, Cracovia, Monaco e Barcellona: un solo file dei dipendenti e un solo organigramma, fissati a commit o checksum in ogni repo che li usa."}},
     "europe": {"en": "Real European data", "it": "Dati europei reali",
                "note": {"en": "Eurostat and ESCO, read at fixed versions, so the synthetic organisation is measured against the real labour market.",
                         "it": "Eurostat ed ESCO, letti a versioni fissate, per misurare l'organizzazione sintetica sul mercato del lavoro reale."}},
@@ -30,14 +46,14 @@
                    "it": "Crea l'organizzazione su cui lavora il resto del portfolio: il suo file dei dipendenti è il punto di partenza di altri sette repo."}
     },
     {
-      "id": "engagement-survey-analytics", "short": "Engagement survey", "stage": "people", "col": 0, "row": 2, "group": "own",
+      "id": "engagement-survey-analytics", "short": "Engagement survey", "stage": "people", "col": 0, "row": 2, "group": "org",
       "site": "https://d0m3n1c0x.github.io/engagement-survey-analytics/", "case": "cases/engagement-survey-analytics.html",
       "question": {"en": "What do people say, and does acting on it work?", "it": "Cosa dicono le persone, e agire serve?"},
-      "figure": {"en": "Teams in the lowest-scoring quarter lost 16.8% of their people in a year, the highest 7.3%", "it": "I team nel quarto più basso hanno perso il 16,8% delle persone in un anno, quelli nel più alto il 7,3%"},
+      "figure": {"en": "Teams in the lowest-scoring quarter lost 15.2% of their people in a year, the highest 6.8%", "it": "I team nel quarto più basso hanno perso il 15,2% delle persone in un anno, quelli nel più alto il 6,8%"},
       "alone": {"en": "A survey analysed end to end: non-response bias, key drivers with bootstrap stability, a text pipeline scored against labelled data, and a dashboard that hides groups under five respondents.",
                 "it": "Un questionario analizzato dall'inizio alla fine: distorsione da non risposta, fattori chiave con stabilità bootstrap, analisi dei testi misurata su dati etichettati, e una dashboard che nasconde i gruppi sotto i cinque rispondenti."},
-      "together": {"en": "It shares the engine and the look; within the shared organisation, the link it points to holds: low engagement goes with 1.77 times the odds of resigning.",
-                   "it": "Condivide il motore e lo stile; nell'organizzazione comune il legame che indica regge: un coinvolgimento basso va con probabilità di dimissioni 1,77 volte più alte."}
+      "together": {"en": "It surveys Velatura's own people, team by team in the org chart of hr-people-analytics, and the link it finds there holds in the employee file too: low engagement goes with 1.77 times the odds of resigning.",
+                   "it": "Interroga le persone di Velatura, team per team nell'organigramma di hr-people-analytics, e il legame che trova regge anche nel file dei dipendenti: un coinvolgimento basso va con probabilità di dimissioni 1,77 volte più alte."}
     },
     {
       "id": "retention-uplift", "short": "Retention uplift", "stage": "people", "col": 0, "row": 3, "group": "org",
@@ -96,8 +112,8 @@
       "figure": {"en": "69 of 69 planted errors found, no false alarms; 23 checks across four collective agreements", "it": "69 errori inseriti su 69 trovati, nessun falso allarme; 23 controlli su quattro CCNL"},
       "alone": {"en": "Pre-release checks on Italian payslips under four CCNLs, leavers included, in Python, a live-formula sheet and a browser tool that agree.",
                 "it": "Controlli sui cedolini italiani prima dell'invio, su quattro CCNL e cessazioni incluse, in Python, in un foglio con formule vive e in uno strumento nel browser che concordano."},
-      "together": {"en": "The Italian payroll in practice: its year of payslips becomes an extract the kit's own code reads, and its contributions are checked against the cost model's rules.",
-                   "it": "La paga italiana nella pratica: l'anno di cedolini diventa un estratto letto dal codice del kit, e i contributi si controllano sulle regole del modello dei costi."}
+      "together": {"en": "Velatura's payroll service in Milan, checking its clients' payslips: its year of payslips becomes an extract the kit's own code reads, and its contributions are checked against the cost model's rules.",
+                   "it": "Il servizio paghe di Velatura a Milano, che controlla i cedolini dei clienti: l'anno di cedolini diventa un estratto letto dal codice del kit, e i contributi si controllano sulle regole del modello dei costi."}
     },
     {
       "id": "ai-act-hr-readiness-kit", "short": "AI Act kit", "stage": "pay", "col": 1, "row": 2, "group": "org",
@@ -152,7 +168,7 @@
     {
       "id": "excel-twin", "short": "excel-twin", "engine": true, "group": "engine",
       "question": {"en": "Does the spreadsheet say what the code says?", "it": "Il foglio di calcolo dice quello che dice il codice?"},
-      "figure": {"en": "9,761 figures reconciled between Python and Excel on every change", "it": "9.761 cifre riconciliate tra Python ed Excel a ogni modifica"},
+      "figure": {"en": "9,824 figures reconciled between Python and Excel on every change", "it": "9.824 cifre riconciliate tra Python ed Excel a ogni modifica"},
       "alone": {"en": "A small typed library that proves a spreadsheet's live formulas reproduce a Python model: LibreOffice recalculation, Excel-exact rounding, byte-stable files.",
                 "it": "Una piccola libreria tipizzata che prova che le formule vive di un foglio riproducono un modello Python: ricalcolo con LibreOffice, arrotondamenti come Excel, file stabili al byte."},
       "together": {"en": "The engine under the portfolio: every repository with an Excel model checks it with excel-twin in CI.",
@@ -227,6 +243,9 @@
     {"from": "job-search-agent", "to": "recruiting-funnel-analytics", "status": "live",
      "what": {"en": "a candidate's own funnel", "it": "il funnel di chi cerca lavoro"},
      "evidence": {"repo": "recruiting-funnel-analytics", "path": "src/job_search.py", "contains": "job-search-agent"}},
+    {"from": "hr-people-analytics", "to": "engagement-survey-analytics", "status": "live", "bundle": "org",
+     "what": {"en": "employee file and org chart", "it": "file dei dipendenti e organigramma"},
+     "evidence": {"repo": "engagement-survey-analytics", "path": "tests/test_source.py", "contains": "372723241e92aa3d233c9298f8a0d2e713e72ff8f0c989e24a7bf743fc7da79c"}},
     {"from": "hr-people-analytics", "to": "retention-uplift", "status": "live", "bundle": "org",
      "what": {"en": "employee file", "it": "file dei dipendenti"},
      "evidence": {"repo": "retention-uplift", "path": "data/README.md", "contains": "commit `e525ba3`"}},

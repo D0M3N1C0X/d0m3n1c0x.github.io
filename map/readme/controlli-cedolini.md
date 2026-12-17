@@ -7,7 +7,7 @@
 </picture></a>
 
 **On its own:** Pre-release checks on Italian payslips under four CCNLs, leavers included, in Python, a live-formula sheet and a browser tool that agree.
-**In the system:** The Italian payroll in practice: its year of payslips becomes an extract the kit's own code reads, and its contributions are checked against the cost model's rules.
+**In the system:** Velatura's payroll service in Milan, checking its clients' payslips: its year of payslips becomes an extract the kit's own code reads, and its contributions are checked against the cost model's rules.
 
 | | |
 |---|---|

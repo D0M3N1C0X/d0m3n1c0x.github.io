@@ -142,11 +142,11 @@ SPECS = {
     "engagement-survey-analytics": {
         "eyebrow": "People analytics · engagement survey, turnover, action plans",
         "title": "What the survey says, and whether acting on it worked",
-        "sub": "A confidential survey set against resignations team by team, an action plan checked against a "
-               "comparison group, and a tool for your own export.",
-        "stats": [["16.8%", "resigned in a year in the lowest-scoring quarter of teams; 7.3% in the highest"],
-                  ["+14.0", "points from the action plan against its comparison group (truth +8.2)"],
-                  ["223", "figures reconciled between Python and Excel"]],
+        "sub": "Velatura's 3,483 people, team by team in its org chart: a confidential survey set against "
+               "resignations, an action plan checked against a comparison group, and a tool for your own export.",
+        "stats": [["15.2%", "resigned in a year in the lowest-scoring quarter of teams; 6.8% in the highest"],
+                  ["+6.8", "points from the action plan against its comparison group (truth +8.3)"],
+                  ["286", "figures reconciled between Python and Excel"]],
         "chips": ["Python, no dependencies", "Survey statistics", "Browser tool", "Two-wave evaluation"],
     },
     "job-search-agent": {
@@ -190,7 +190,7 @@ SPECS = {
         "title": "Domenico Perroni",
         "sub": "I build the analysis an HR function runs on: payroll checks, pay transparency reporting, workforce costs and "
                "business cases. Every figure computed twice or traced to its source.",
-        "stats": [["9,761", "figures reconciled between Python and Excel"], ["16", "projects to open live, nothing to install"],
+        "stats": [["9,824", "figures reconciled between Python and Excel"], ["16", "projects to open live, nothing to install"],
                   ["5", "languages: Italian, English, Spanish, French, Polish"]],
         "chips": ["Payroll", "Pay transparency", "Workforce planning", "Business analysis"],
     },
@@ -199,7 +199,7 @@ SPECS = {
         "title": "Prove the spreadsheet matches the model",
         "sub": "excel-twin checks that a workbook's live formulas reproduce a Python model, recalculates it with LibreOffice "
                "in CI and keeps .xlsx files byte-stable.",
-        "stats": [["11", "analysis repositories reconcile through it"], ["9,761", "figures checked between Python and Excel"],
+        "stats": [["11", "analysis repositories reconcile through it"], ["9,824", "figures checked between Python and Excel"],
                   ["34.25", "ROUND(34.245, 2) the way Excel computes it"]],
         "chips": ["Python 3.12+", "openpyxl", "LibreOffice", "Typed"],
     },
@@ -212,7 +212,7 @@ CASES_CARD = {
     "title": "Twelve client questions, one page each",
     "sub": "The question, what was done, what it found and what real data would change. Every page is also a PDF "
            "to attach to an application.",
-    "stats": [["12", "case studies, each also a PDF"], ["9,761", "values reconciled between Excel and Python"]],
+    "stats": [["12", "case studies, each also a PDF"], ["9,824", "values reconciled between Excel and Python"]],
     "chips": ["Pay transparency", "AI Act", "Payroll", "Automation"],
 }
 

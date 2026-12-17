@@ -7,10 +7,12 @@ Prove the map against the code: every arrow on map/index.html must be visible in
 For each live edge, the consumer's file named in portfolio.json must contain the quoted text (a pinned commit, a
 checksum constant, a source comment). For each repository the engine serves, excel-twin must appear in its
 requirements, pyproject or workflows. Each README's "Part of one system" block must match what tools/map.py would
-write today. An edge marked "coming" whose evidence has appeared is reported, so it can be switched to live.
+write today. Every copy of Velatura's register (portfolio.json "company") must have the checksum the register's
+manifest records. An edge marked "coming" whose evidence has appeared is reported, so it can be switched to live.
 A file that cannot be read is a failure, never a pass: an empty answer is not a proof.
 """
 import argparse
+import hashlib
 import json
 import sys
 import urllib.error
@@ -34,6 +36,19 @@ class Reader:
         if key not in self.cache:
             self.cache[key] = self._read(repo, path)
         return self.cache[key]
+
+    def read_bytes(self, repo, path):
+        """The file exactly as committed, for checksums: no decoding, no newline translation."""
+        if self.local:
+            f = self.local / repo / path
+            return f.read_bytes() if f.exists() else None
+        try:
+            with urllib.request.urlopen(RAW.format(repo=repo, path=path), timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            raise
 
     def _read(self, repo, path):
         if self.local:
@@ -80,6 +95,24 @@ def main():
             print(f"ok    excel-twin in {u} ({hit[0]})")
         else:
             failures.append(f"excel-twin: not found in {u} ({', '.join(ENGINE_FILES)})")
+
+    company = data.get("company")
+    if company:
+        reg = company["register"]
+        manifest = rd.read(reg["repo"], reg["manifest"])
+        if manifest is None:
+            failures.append(f"{company['name']}: {reg['repo']}/{reg['manifest']} could not be read")
+        else:
+            files = json.loads(manifest)["files"]
+            for c in company["copies"]:
+                raw = rd.read_bytes(c["repo"], c["path"])
+                label = f"{company['name']}: {c['repo']}/{c['path']} = {reg['repo']}/{c['of']}"
+                if raw is None:
+                    failures.append(f"{label}: could not be read")
+                elif hashlib.sha256(raw).hexdigest() != files.get(c["of"]):
+                    failures.append(f"{label}: checksum differs from the register's manifest")
+                else:
+                    print(f"ok    {label}")
 
     if not args.skip_readmes:
         for nid in nodes:
