@@ -274,7 +274,7 @@ CASES = [
         "kpis": [("2,418", "of today's 3,443 still here in June 2029, before any hiring"),
                  ("1,879", "hires in three years; 22% of hires leave within their first year"),
                  ("61", "extra FY2027 hires that uncertainty alone requires"),
-                 ("4.7 months", "to fill a customer service post in Munich, one in Spain")],
+                 ("4.7 months", "assumed to fill a customer service post in Munich, scaled from Eurostat vacancy rates; one in Spain")],
         "found": [
             "On one year of history, one exit rate for everyone, higher for new joiners, forecasts better than each "
             "team's own rate: 7.3% error by cell against 12.7%.",
@@ -326,7 +326,7 @@ CASES = [
         "kpis": [("2.418", "delle 3.443 persone di oggi ancora presenti a giugno 2029, prima di assumere"),
                  ("1.879", "assunzioni in tre anni; il 22% dei nuovi assunti esce entro il primo anno"),
                  ("61", "assunzioni in più nel FY2027 dovute solo all'incertezza"),
-                 ("4,7 mesi", "per coprire un posto nel customer service di Monaco, uno in Spagna")],
+                 ("4,7 mesi", "ipotizzati per coprire un posto nel customer service di Monaco, in proporzione ai tassi di posti vacanti Eurostat; uno in Spagna")],
         "found": [
             "Con un solo anno di storia, un unico tasso di uscita per tutti, più alto per i nuovi assunti, prevede "
             "meglio del tasso di ogni team: 7,3% di errore per cella contro 12,7%.",
@@ -471,7 +471,7 @@ CASES = [
             "Built a simulator for the budget meeting, with the cost of one employee in four countries.",
         ],
         "kpis": [("€9.9M", "over the FY2026 budget (5.6%), explained by volume"),
-                 ("€192.9M", "FY2027 in the base case; a fair 90% range is €184.4M to €207.0M"),
+                 ("€192.9M", "FY2027 in the base case; 90% range €184.4M to €207.0M, a floor on the uncertainty"),
                  ("4.4%", "off nine months ahead, run through FY2026; the budget 6.4%"),
                  ("1 of 9", "runs inside an interval that counts only leavers; 6 of 9 with hiring")],
         "found": [
@@ -520,7 +520,7 @@ CASES = [
             "Ho costruito un simulatore per la riunione di budget, con il costo di un dipendente in quattro paesi.",
         ],
         "kpis": [("€9,9M", "oltre il budget FY2026 (5,6%), spiegati dal volume"),
-                 ("€192,9M", "il FY2027 nello scenario base; un intervallo onesto al 90% va da €184,4M a €207,0M"),
+                 ("€192,9M", "il FY2027 nello scenario base; intervallo al 90% da €184,4M a €207,0M, un minimo per l'incertezza"),
                  ("4,4%", "di errore a nove mesi, provata sul FY2026; il budget sbaglia del 6,4%"),
                  ("1 su 9", "prove dentro un intervallo che conta solo le uscite; 6 su 9 con le assunzioni")],
         "found": [
@@ -572,6 +572,7 @@ CASES = [
             "tool in English and Italian; every dated source carries its expiry.",
         ],
         "kpis": [("69 of 69", "planted errors found, with no false alarms"),
+                 ("1,100", "random alterations of a correct payslip: every one above a cent found"),
                  ("6 of 6", "misconfigured rules flagged from their first month, every month after"),
                  ("0", "flags on 2,434 payslips of a clean year, pay rises and promotions included"),
                  ("€2,417.36", "a month to pay in November 2026, after absorption")],
@@ -625,6 +626,7 @@ CASES = [
             "fino a quando vale.",
         ],
         "kpis": [("69 su 69", "errori inseriti trovati, senza falsi allarmi"),
+                 ("1.100", "alterazioni casuali di un cedolino corretto: trovate tutte quelle sopra il centesimo"),
                  ("6 su 6", "regole configurate male segnalate dal primo mese, e ogni mese dopo"),
                  ("0", "segnalazioni su 2.434 cedolini di un anno pulito, tranche e passaggi di livello compresi"),
                  ("2.417,36 €", "al mese da pagare a novembre 2026, dopo l'assorbimento")],
@@ -670,7 +672,7 @@ CASES = [
         "kpis": [("−21%", "Self-Serve subscribers 2021-2024, while ARPU rose 9%"),
                  ("$23.2M → $83.2M", "Enterprise revenue in three years; bookings −2% in Q3 2025"),
                  ("0.68%", "upgrades a year per eligible account to break even"),
-                 ("$2.2M", "net present value at the 1% plan")],
+                 ("$2.2M", "net present value if the test finds the 1% the plan assumes")],
         "found": [
             "An Enterprise account pays about 120 times a Self-Serve one, and the filings say Enterprise is often an "
             "upgrade from Self-Serve: the lever sits between the two.",

@@ -40,7 +40,7 @@ STEPS = {
          f"{REPO}/retention-uplift"),
         ("September 2026", "Is every payslip right before it goes out?", "controlli-cedolini",
          "Velatura's payroll service in Milan checks its clients' payslips before they leave: 69 of 69 planted "
-         "errors found with no false alarms, 23 checks across four Italian collective agreements.",
+         "errors and all of 1,100 random alterations found with no false alarms, 23 checks across four Italian collective agreements.",
          f"{SITE}/controlli-cedolini/"),
         ("16 September 2026", "Is pay fair, and what must we report?", "pay-transparency-readiness-kit",
          "The hourly gender pay gap is 17.6%; 12 of 28 categories must be justified or remedied. Italy and Spain "
@@ -60,12 +60,12 @@ STEPS = {
          "reviews, and 144 ranges are ready to put in job ads.",
          f"{REPO}/equal-value-pay-ranges"),
         ("FY2027", "What will people cost next year?", "workforce-cost-model",
-         "€192.9M in the base case for FY2027, with a fair 90% range of €184.4M to €207.0M; FY2026 ran €9.9M over "
+         "€192.9M in the base case for FY2027, with a 90% range of €184.4M to €207.0M, a floor on the uncertainty; FY2026 ran €9.9M over "
          "budget, explained by headcount.",
          f"{SITE}/workforce-cost-model/"),
         ("FY2027 to June 2029", "Who stays, and whom do we hire?", "strategic-workforce-plan",
          "2,418 of today's 3,443 people are still here in June 2029 before any hiring; meeting the plan takes 1,879 "
-         "hires in three years, and a customer service post in Munich takes 4.7 months to fill.",
+         "hires in three years, and the plan assumes 4.7 months to fill a customer service post in Munich.",
          f"{SITE}/strategic-workforce-plan/"),
         ("FY2026, and FY2027 ahead", "Where are candidates lost, and is selection fair?", "recruiting-funnel-analytics",
          "The year's 859 hires, read from the applicant tracking system: the interview is the narrowest step (15.9% "
@@ -95,7 +95,7 @@ STEPS = {
          f"{REPO}/retention-uplift"),
         ("Settembre 2026", "Ogni cedolino è giusto prima di uscire?", "controlli-cedolini",
          "Il servizio paghe di Velatura a Milano controlla i cedolini dei clienti prima dell'invio: 69 errori "
-         "inseriti su 69 trovati senza falsi allarmi, 23 controlli su quattro CCNL.",
+         "inseriti su 69 e tutte le 1.100 alterazioni casuali trovati senza falsi allarmi, 23 controlli su quattro CCNL.",
          f"{SITE}/controlli-cedolini/"),
         ("16 settembre 2026", "La retribuzione è equa, e che cosa dobbiamo comunicare?", "pay-transparency-readiness-kit",
          "Il divario retributivo orario è del 17,6%; 12 categorie su 28 vanno giustificate o corrette. Italia e "
@@ -121,7 +121,7 @@ STEPS = {
          f"{SITE}/workforce-cost-model/"),
         ("FY2027 - giugno 2029", "Chi resta, e chi assumiamo?", "strategic-workforce-plan",
          "2.418 delle 3.443 persone di oggi sono ancora qui a giugno 2029 prima di assumere; per il piano servono "
-         "1.879 assunzioni in tre anni, e un posto in customer service a Monaco richiede 4,7 mesi.",
+         "1.879 assunzioni in tre anni, e il piano ipotizza 4,7 mesi per coprire un posto in customer service a Monaco.",
          f"{SITE}/strategic-workforce-plan/"),
         ("FY2026, e l'FY2027", "Dove si perdono i candidati, e la selezione è equa?", "recruiting-funnel-analytics",
          "Le 859 assunzioni dell'anno, lette dal sistema di gestione delle candidature: il colloquio è il passaggio "

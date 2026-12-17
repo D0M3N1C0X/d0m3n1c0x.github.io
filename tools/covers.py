@@ -48,8 +48,8 @@ SPECS = {
         "sub": "Twenty-three checks on Italian payslips before they go out, each client on its own collective agreement, "
                "then a whole year and nine misconfigured payroll engines: what the checks catch, and what they cannot.",
         "stats": [["69 of 69", "planted errors found, with no false alarms"],
-                  ["6 of 6", "rule errors flagged from their first month, across a whole year"],
-                  ["3 engines", "Python, a live spreadsheet and a browser tool, in agreement"]],
+                  ["1,100", "random alterations of a correct payslip: every one above a cent found"],
+                  ["6 of 6", "rule errors flagged from their first month, across a whole year"]],
         "chips": ["Python", "Excel and Google Sheets", "Browser tool", "Sourced rules"],
     },
     "strategic-workforce-plan": {
@@ -59,7 +59,7 @@ SPECS = {
                "demand from the cost model's plan, pension ages and labour markets from official sources, skills from ESCO.",
         "stats": [["2,418", "of today's 3,443 still here in June 2029, before any hiring"],
                   ["1,879", "hires in three years to meet the plan; 61 of them are the cost of uncertainty"],
-                  ["4.7 months", "to fill a customer service post in Munich, against one in Spain (Eurostat)"]],
+                  ["4.7 months", "assumed to fill a customer service post in Munich, scaled from Eurostat vacancy rates"]],
         "chips": ["Python", "Excel model", "Scenario tool", "Official sources"],
     },
     "recruiting-funnel-analytics": {
@@ -77,8 +77,8 @@ SPECS = {
         "title": "What will next year's people cost be?",
         "sub": "A four-country employer's people budget, built as HR and finance would build it: what an employee really "
                "costs, why last year overran, next year under your own scenarios, and how far the forecast can be trusted.",
-        "stats": [["€192.9M", "FY2027 in the base case; a fair 90% range is €184.4M to €207.0M"],
-                  ["4.4%", "off nine months ahead when the forecast is run through FY2026; the budget 6.4%"],
+        "stats": [["€192.9M", "FY2027 in the base case; 90% range €184.4M to €207.0M, a floor on the uncertainty"],
+                  ["4.4%", "off nine months ahead, run through FY2026; the budget 6.4%, last month carried forward 4.9%"],
                   ["€9.9M", "FY2026 over budget, explained by headcount"]],
         "chips": ["Python", "Excel model", "Scenario simulator", "CFO memo"],
     },
@@ -97,7 +97,7 @@ SPECS = {
         "sub": "An outside-in analysis from Vimeo's 10-K and 10-Q filings: what drives revenue, three growth bets, a business "
                "case for the best one and the experiment that would decide it.",
         "stats": [["120×", "what an Enterprise account pays against a Self-Serve one"], ["0.68%", "upgrades a year for the bet to break even"],
-                  ["$2.2M", "net present value at the 1% plan"]],
+                  ["$2.2M", "net present value if the test finds the 1% the plan assumes"]],
         "chips": ["Python", "Excel model", "Interactive model", "A/B test design"],
     },
     "where-pay-transparency-bites": {
@@ -153,7 +153,7 @@ SPECS = {
         "eyebrow": "Automation · a job search scored by rules, and measured",
         "title": "A job search that runs as a pipeline",
         "sub": "Postings from 307 company boards and two job feeds, scored with rules you can read, and the rules checked "
-               "against 160 hand-labelled postings: the held-out figures quoted, the misses listed. One-line install.",
+               "against 160 synthetic postings labelled by hand: the held-out figures quoted, the misses listed. One-line install.",
         "stats": [["21 of 30", "held-out postings scored as a person labelled them"],
                   ["0 of 12", "postings worth applying to thrown away"],
                   ["590", "offline tests, zero dependencies"]],
