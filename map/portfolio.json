@@ -99,7 +99,7 @@
       "id": "job-architecture-and-levelling", "short": "Job architecture", "stage": "pay", "col": 2, "row": 3, "group": "org",
       "site": "https://d0m3n1c0x.github.io/job-architecture-and-levelling/",
       "question": {"en": "Which roles are work of equal value?", "it": "Quali ruoli sono lavoro di pari valore?"},
-      "figure": {"en": "36 roles in 7 grades on the EU guidelines' 14 subfactors; 3 too close to a break to call", "it": "36 ruoli in 7 gradi sui 14 sottofattori delle linee guida UE; 3 troppo vicini a un confine per decidere"},
+      "figure": {"en": "36 roles in 7 grades on the EU guidelines' own plan; one level either way can move 22", "it": "36 ruoli in 7 gradi sul piano delle linee guida UE; un livello in più o in meno ne sposta 22"},
       "alone": {"en": "A job architecture on the EU guidelines' gender-neutral job evaluation: every role levelled on 14 subfactors, grades of equal value, bias tests on the plan itself and a live Excel model for the committee.",
                 "it": "Un'architettura dei ruoli sulla valutazione neutra rispetto al genere delle linee guida UE: ogni ruolo valutato su 14 sottofattori, gradi di pari valore, test di distorsione sul piano stesso e un modello Excel dal vivo per il comitato."},
       "together": {"en": "It details the kit's four-factor evaluation into the grades of equal value that the Pay Transparency Directive asks pay ranges to rest on.",
@@ -168,7 +168,7 @@
     {
       "id": "excel-twin", "short": "excel-twin", "engine": true, "group": "engine",
       "question": {"en": "Does the spreadsheet say what the code says?", "it": "Il foglio di calcolo dice quello che dice il codice?"},
-      "figure": {"en": "9,824 figures reconciled between Python and Excel on every change", "it": "9.824 cifre riconciliate tra Python ed Excel a ogni modifica"},
+      "figure": {"en": "11,020 figures reconciled between Python and Excel on every change", "it": "11.020 cifre riconciliate tra Python ed Excel a ogni modifica"},
       "alone": {"en": "A small typed library that proves a spreadsheet's live formulas reproduce a Python model: LibreOffice recalculation, Excel-exact rounding, byte-stable files.",
                 "it": "Una piccola libreria tipizzata che prova che le formule vive di un foglio riproducono un modello Python: ricalcolo con LibreOffice, arrotondamenti come Excel, file stabili al byte."},
       "together": {"en": "The engine under the portfolio: every repository with an Excel model checks it with excel-twin in CI.",
