@@ -23,6 +23,20 @@
     {"id": "plan", "col": 3, "en": "Budget and plan", "it": "Budget e piano"},
     {"id": "hire", "col": 4, "en": "Hire", "it": "Assumere"}
   ],
+  "statuses": {
+    "synthetic-demo": {"en": "synthetic demo", "it": "demo sintetica",
+      "means": {"en": "A complete, reproducible analysis on invented data. It shows the method, not findings about a real employer.",
+                "it": "Un'analisi completa e riproducibile su dati inventati. Mostra il metodo, non risultati su un'azienda reale."}},
+    "public-data": {"en": "public-data study", "it": "studio su dati pubblici",
+      "means": {"en": "An analysis of real published data, with its assumptions labelled. Not reviewed by outside experts.",
+                "it": "Un'analisi di dati pubblici reali, con le ipotesi dichiarate. Non rivista da esperti esterni."}},
+    "prototype": {"en": "prototype", "it": "prototipo",
+      "means": {"en": "A tool you can run on your own file. Tested against itself, not yet on a real organisation's data.",
+                "it": "Uno strumento che puoi usare sui tuoi file. Verificato su se stesso, non ancora sui dati di un'organizzazione reale."}},
+    "validated": {"en": "validated", "it": "validato",
+      "means": {"en": "Tested on a real organisation's data or reviewed by outside experts, with the evidence linked.",
+                "it": "Provato sui dati di un'organizzazione reale o rivisto da esperti esterni, con le prove collegate."}}
+  },
   "groups": {
     "org": {"en": "Velatura, the shared company", "it": "Velatura, l'azienda comune",
             "note": {"en": "A fictional group of 4,000 people in Milan, Kraków, Munich and Barcelona: one employee file and one org chart, pinned by commit or checksum in every repository that uses them.",
@@ -38,6 +52,9 @@
     {
       "id": "hr-people-analytics", "short": "People analytics", "stage": "people", "col": 0, "row": 1, "group": "org", "root": true,
       "site": "https://d0m3n1c0x.github.io/hr-people-analytics/", "case": "cases/hr-people-analytics.html",
+      "status": {"level": "synthetic-demo", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "The pipeline rebuilds from its seed and 121 workbook figures match Python. Its results describe a generated workforce, not a real employer.",
+                 "it": "La pipeline si ricostruisce dal suo seme e 121 cifre del foglio coincidono con Python. I risultati descrivono una forza lavoro generata, non un'azienda reale."},
       "question": {"en": "Who leaves, and why?", "it": "Chi se ne va, e perché?"},
       "figure": {"en": "13.6% voluntary turnover; pay below band triples the odds of resigning", "it": "13,6% di uscite volontarie; la paga sotto fascia triplica le probabilità di dimettersi"},
       "alone": {"en": "A complete people analytics study: attrition drivers, a model tested on quarters it never saw (AUC 0.75), a retention programme evaluated with difference in differences, and a SQL layer.",
@@ -48,6 +65,9 @@
     {
       "id": "engagement-survey-analytics", "short": "Engagement survey", "stage": "people", "col": 0, "row": 2, "group": "org",
       "site": "https://d0m3n1c0x.github.io/engagement-survey-analytics/", "case": "cases/engagement-survey-analytics.html",
+      "status": {"level": "synthetic-demo", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "The pipeline rebuilds from its seed and 286 workbook figures match Python. The answers are generated, so the effects it finds are not evidence about real teams.",
+                 "it": "La pipeline si ricostruisce dal suo seme e 286 cifre del foglio coincidono con Python. Le risposte sono generate: gli effetti trovati non sono prove su team reali."},
       "question": {"en": "What do people say, and does acting on it work?", "it": "Cosa dicono le persone, e agire serve?"},
       "figure": {"en": "Teams in the lowest-scoring quarter lost 15.2% of their people in a year, the highest 6.8%", "it": "I team nel quarto più basso hanno perso il 15,2% delle persone in un anno, quelli nel più alto il 6,8%"},
       "alone": {"en": "A survey analysed end to end: non-response bias, key drivers with bootstrap stability, a text pipeline scored against labelled data, and a dashboard that hides groups under five respondents.",
@@ -58,6 +78,9 @@
     {
       "id": "retention-uplift", "short": "Retention uplift", "stage": "people", "col": 0, "row": 3, "group": "org",
       "site": "https://d0m3n1c0x.github.io/retention-uplift/",
+      "status": {"level": "synthetic-demo", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "Every model is scored against an effect known only because it is simulated. It has not been run on a real pilot, and it is not meant to decide about one person.",
+                 "it": "Ogni modello è misurato contro un effetto noto solo perché simulato. Non è stato provato su un pilota reale e non serve a decidere su una singola persona."},
       "question": {"en": "Whom will a stay plan actually keep?", "it": "Chi trattiene davvero un piano di permanenza?"},
       "figure": {"en": "Only 115 of 3,443 people are persuadable; offering the plan to everyone loses about €1.2M", "it": "Solo 115 persone su 3.443 sono persuadibili; offrire il piano a tutti costa circa 1,2 milioni di euro"},
       "alone": {"en": "Uplift modelling on a simulated randomised pilot, checked against a truth only a simulation holds: which rule picks the people a stay plan changes, what one pilot overstates, and how large the confirmatory wave must be.",
@@ -68,6 +91,9 @@
     {
       "id": "where-pay-transparency-bites", "short": "Pay gaps across the EU", "stage": "pay", "col": 1, "row": 0, "group": "europe",
       "site": "https://d0m3n1c0x.github.io/where-pay-transparency-bites/",
+      "status": {"level": "public-data", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "Real Eurostat data; the sector cells rebuild the published gap within 0.5 points in all 27 countries. The method has had no outside review.",
+                 "it": "Dati Eurostat reali; le celle per settore ricostruiscono il divario pubblicato entro 0,5 punti in tutti i 27 paesi. Il metodo non ha avuto una revisione esterna."},
       "question": {"en": "How large is the pay gap employers will find?", "it": "Quanto è grande il divario che le aziende troveranno?"},
       "figure": {"en": "14.6% inside the same sector, against 12.2% published for the EU", "it": "14,6% nello stesso settore, contro il 12,2% pubblicato per l'UE"},
       "alone": {"en": "A reproducible decomposition of Eurostat data for all 27 Member States, in R and Quarto, with an article, a working paper and a dashboard.",
@@ -78,6 +104,9 @@
     {
       "id": "pay-transparency-readiness-kit", "short": "Pay transparency kit", "stage": "pay", "col": 1, "row": 1, "group": "org",
       "site": "https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/", "case": "cases/pay-transparency-readiness.html",
+      "status": {"level": "prototype", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "The rules are read at the source and dated, and the tool accepts your own payroll. It has not been tried on a real employer's payroll or reviewed by a lawyer.",
+                 "it": "Le regole sono lette alla fonte e datate, e lo strumento accetta il tuo file paghe. Non è stato provato sulle paghe di un'azienda reale né rivisto da un legale."},
       "question": {"en": "Is pay fair, and what must we report?", "it": "La paga è equa, e cosa dobbiamo comunicare?"},
       "figure": {"en": "A 17.6% hourly gender pay gap; 12 of 28 categories must be justified or remedied", "it": "Divario orario di genere del 17,6%; 12 categorie su 28 da giustificare o correggere"},
       "alone": {"en": "The EU Pay Transparency Directive run end to end for a four-country employer: the seven reporting items, the 5% screen, the cost and the deadlines, in Python, a live Excel model and a browser tool.",
@@ -88,6 +117,9 @@
     {
       "id": "equal-value-pay-ranges", "short": "Equal-value pay ranges", "stage": "pay", "col": 2, "row": 0, "group": "org",
       "site": "https://d0m3n1c0x.github.io/equal-value-pay-ranges/", "case": "cases/equal-value-pay-ranges.html",
+      "status": {"level": "prototype", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "The workbook matches Python and the tool accepts your own payroll. The market levels are public averages, and no real employer has used the ranges.",
+                 "it": "Il foglio coincide con Python e lo strumento accetta il tuo file paghe. I livelli di mercato sono medie pubbliche e nessuna azienda reale ha usato le fasce."},
       "question": {"en": "What should each job pay, and what range do we publish?", "it": "Quanto deve pagare ogni posizione, e che fascia pubblichiamo?"},
       "figure": {"en": "€3.02M a year to bring 824 people to the new minimum; 144 ranges ready to advertise", "it": "3,02 M€ l'anno per portare 824 persone al nuovo minimo; 144 fasce pronte da pubblicare"},
       "alone": {"en": "Pay ranges of equal value by grade and country, priced on Eurostat data, with a range finder for job ads.",
@@ -98,6 +130,9 @@
     {
       "id": "job-architecture-and-levelling", "short": "Job architecture", "stage": "pay", "col": 2, "row": 3, "group": "org",
       "site": "https://d0m3n1c0x.github.io/job-architecture-and-levelling/",
+      "status": {"level": "prototype", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "The point plan and level descriptions are the EU guidelines' own. The levels are one analyst's dry run: no committee has scored the roles.",
+                 "it": "Il piano a punti e le descrizioni dei livelli sono quelli delle linee guida UE. I livelli sono la prova di un solo analista: nessun comitato ha valutato i ruoli."},
       "question": {"en": "Which roles are work of equal value?", "it": "Quali ruoli sono lavoro di pari valore?"},
       "figure": {"en": "36 roles in 7 grades on the EU guidelines' own plan; one level either way can move 22", "it": "36 ruoli in 7 gradi sul piano delle linee guida UE; un livello in più o in meno ne sposta 22"},
       "alone": {"en": "A job architecture on the EU guidelines' gender-neutral job evaluation: every role levelled on 14 subfactors, grades of equal value, bias tests on the plan itself and a live Excel model for the committee.",
@@ -108,6 +143,9 @@
     {
       "id": "controlli-cedolini", "short": "Payslip checks", "stage": "pay", "col": 2, "row": 2, "group": "own",
       "site": "https://d0m3n1c0x.github.io/controlli-cedolini/", "case": "cases/controlli-cedolini.html",
+      "status": {"level": "prototype", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "The rules are read at the source and dated, and every planted error is found. It has not been tried on real payslips or reviewed by a payroll consultant.",
+                 "it": "Le regole sono lette alla fonte e datate, e ogni errore inserito è trovato. Non è stato provato su cedolini veri né rivisto da un consulente del lavoro."},
       "question": {"en": "Is every payslip right before it goes out?", "it": "Ogni cedolino è giusto prima di uscire?"},
       "figure": {"en": "69 of 69 planted errors and 1,100 of 1,100 random alterations found, no false alarms; 23 checks across four collective agreements", "it": "69 errori inseriti su 69 e 1.100 alterazioni casuali su 1.100 trovati, nessun falso allarme; 23 controlli su quattro CCNL"},
       "alone": {"en": "Pre-release checks on Italian payslips under four CCNLs, leavers included, in Python, a live-formula sheet and a browser tool that agree.",
@@ -118,6 +156,9 @@
     {
       "id": "ai-act-hr-readiness-kit", "short": "AI Act kit", "stage": "pay", "col": 1, "row": 2, "group": "org",
       "site": "https://d0m3n1c0x.github.io/ai-act-hr-readiness-kit/", "case": "cases/ai-act-hr-readiness.html",
+      "status": {"level": "prototype", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "The rules are read at the source and dated, and the tool classifies your own systems. No lawyer has reviewed the classifications.",
+                 "it": "Le regole sono lette alla fonte e datate, e lo strumento classifica i tuoi sistemi. Nessun legale ha rivisto le classificazioni."},
       "question": {"en": "May a model say who will leave, and what does each AI system owe?", "it": "Un modello può dire chi se ne andrà, e cosa deve ogni sistema di IA?"},
       "figure": {"en": "The in-house attrition model meets 3 of 21 provider duties", "it": "Il modello interno sulle uscite rispetta 3 obblighi del fornitore su 21"},
       "alone": {"en": "The EU AI Act for an HR function in four countries: every AI system classified, what each owes and from when, and whom to tell under national labour law.",
@@ -128,6 +169,9 @@
     {
       "id": "workforce-cost-model", "short": "Workforce cost model", "stage": "plan", "col": 3, "row": 1, "group": "org",
       "site": "https://d0m3n1c0x.github.io/workforce-cost-model/",
+      "status": {"level": "synthetic-demo", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "The employer-cost rules are real and the workbook matches pandas. The payroll is invented, and one year of history is a short test for a forecast.",
+                 "it": "Le regole sul costo del lavoro sono reali e il foglio coincide con pandas. Le paghe sono inventate e un anno di storia è una prova breve per una previsione."},
       "question": {"en": "What will people cost next year?", "it": "Quanto costeranno le persone l'anno prossimo?"},
       "figure": {"en": "€192.9M for FY2027 in the base case, 90% range €184.4M to €207.0M", "it": "192,9 M€ per l'FY2027 nel caso base, intervallo al 90% da 184,4 a 207,0 M€"},
       "alone": {"en": "A people budget for Italy, Poland, Germany and Spain: what an employee really costs, last year's variance and next year's scenarios, with a CFO memo and a simulator.",
@@ -138,6 +182,9 @@
     {
       "id": "strategic-workforce-plan", "short": "Strategic workforce plan", "stage": "plan", "col": 3, "row": 2, "group": "org",
       "site": "https://d0m3n1c0x.github.io/strategic-workforce-plan/", "case": "cases/strategic-workforce-plan.html",
+      "status": {"level": "synthetic-demo", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "The forecasts are scored on months they never saw. The people are invented, and time to hire is an assumption, not a measurement.",
+                 "it": "Le previsioni sono misurate su mesi mai visti. Le persone sono inventate e il tempo di assunzione è un'ipotesi, non una misura."},
       "question": {"en": "Who stays, and whom do we hire?", "it": "Chi resta, e chi assumiamo?"},
       "figure": {"en": "1,879 hires in three years to meet the plan", "it": "1.879 assunzioni in tre anni per rispettare il piano"},
       "alone": {"en": "A three-year workforce plan: forecasts scored out of time, Eurostat time to fill, ESCO skills for internal moves, an Excel model and a scenario tool.",
@@ -148,6 +195,9 @@
     {
       "id": "recruiting-funnel-analytics", "short": "Recruiting funnel", "stage": "hire", "col": 4, "row": 1, "group": "org",
       "site": "https://d0m3n1c0x.github.io/recruiting-funnel-analytics/", "case": "cases/recruiting-funnel-analytics.html",
+      "status": {"level": "synthetic-demo", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "Python, Excel and the browser tool give the same figures. The applicants are generated, so the gaps it finds say nothing about a real selection process.",
+                 "it": "Python, Excel e lo strumento nel browser danno le stesse cifre. I candidati sono generati: i divari trovati non dicono nulla su una selezione reale."},
       "question": {"en": "Where are candidates lost, and is selection fair?", "it": "Dove si perdono i candidati, e la selezione è equa?"},
       "figure": {"en": "859 hires; candidates aged 50+ pass the CV screen at 0.52 times the rate of those under 30", "it": "859 assunzioni; gli over 50 superano lo screening del CV a 0,52 volte il tasso degli under 30"},
       "alone": {"en": "A year of recruiting read from the applicant tracking system: drop-off at every stage, adverse impact, channel yield and cost per hire, in three engines that agree.",
@@ -158,6 +208,9 @@
     {
       "id": "job-search-agent", "short": "Job search agent", "stage": "hire", "col": 4, "row": 2, "group": "europe", "flagship": true,
       "site": "https://d0m3n1c0x.github.io/job-search-agent/", "case": "cases/job-search-agent.html",
+      "status": {"level": "prototype", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "It works on real job postings, with offline tests on every change. Its matching has been scored only on a small set of synthetic postings.",
+                 "it": "Lavora su annunci di lavoro reali, con test offline a ogni modifica. L'abbinamento è stato misurato solo su un piccolo insieme di annunci sintetici."},
       "question": {"en": "Which real jobs fit this CV, and why?", "it": "Quali offerte reali vanno bene per questo CV, e perché?"},
       "figure": {"en": "21 of 30 held-out postings scored as a person labelled them; 590 offline tests", "it": "21 offerte su 30 mai viste valutate come una persona; 590 test offline"},
       "alone": {"en": "The other side of the hiring table: live postings from European employers' public job boards, scored against a CV with rules anyone can read, in the browser, free.",
@@ -167,6 +220,9 @@
     },
     {
       "id": "excel-twin", "short": "excel-twin", "engine": true, "group": "engine",
+      "status": {"level": "prototype", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "It checks the workbooks of eleven repositories here on every change. It has not been tested by users outside this portfolio.",
+                 "it": "Controlla i fogli di undici repo di questo portfolio a ogni modifica. Non è stato provato da utenti esterni."},
       "question": {"en": "Does the spreadsheet say what the code says?", "it": "Il foglio di calcolo dice quello che dice il codice?"},
       "figure": {"en": "11,020 figures reconciled between Python and Excel on every change", "it": "11.020 cifre riconciliate tra Python ed Excel a ogni modifica"},
       "alone": {"en": "A small typed library that proves a spreadsheet's live formulas reproduce a Python model: LibreOffice recalculation, Excel-exact rounding, byte-stable files.",
@@ -177,6 +233,9 @@
     {
       "id": "vimeo-growth-case", "short": "Vimeo growth case", "col": 4, "row": 3, "group": "beyond",
       "site": "https://d0m3n1c0x.github.io/vimeo-growth-case/",
+      "status": {"level": "public-data", "checked": {"en": "21 December 2026", "it": "21 dicembre 2026"},
+                 "en": "The inputs are SEC filings and the workbook matches Python. The business case rests on labelled assumptions that no Vimeo data has tested.",
+                 "it": "I dati di partenza sono i documenti SEC e il foglio coincide con Python. Il business case poggia su ipotesi dichiarate, mai provate su dati di Vimeo."},
       "question": {"en": "Where does a SaaS company's next dollar come from?", "it": "Da dove viene il prossimo dollaro di un'azienda SaaS?"},
       "figure": {"en": "The upgrade bet breaks even at 0.68% a year; $2.2M net present value if the test finds 1%", "it": "La scommessa sugli upgrade va in pari allo 0,68% l'anno; 2,2 M$ di valore attuale netto se il test trova l'1%"},
       "alone": {"en": "Outside-in business analysis of Vimeo from SEC filings: revenue drivers, a business case and the A/B test that would decide it.",
