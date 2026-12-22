@@ -5,9 +5,9 @@ name: metro
 on:
   push:
     branches: [main]
-    paths: ["brand/metro/**", "index.html", "site-assets/map.svg", "tools/metro_*.py", ".github/workflows/metro.yml"]
+    paths: ["brand/metro/**", "index.html", "site-assets/map.svg", "map/portfolio.json", "tools/metro_*.py", ".github/workflows/metro.yml"]
   pull_request:
-    paths: ["brand/metro/**", "index.html", "site-assets/map.svg", "tools/metro_*.py", ".github/workflows/metro.yml"]
+    paths: ["brand/metro/**", "index.html", "site-assets/map.svg", "map/portfolio.json", "tools/metro_*.py", ".github/workflows/metro.yml"]
   schedule:
     - cron: "37 6 * * 1"
   workflow_dispatch:

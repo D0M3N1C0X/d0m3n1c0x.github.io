@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232440c8'/%3E%3Ctext x='16' y='21.5' font-family='-apple-system,Helvetica,Arial,sans-serif' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3EDP%3C/text%3E%3C/svg%3E">
 <style>
 /* The metro network of brand/metro: Cabin for the words, one colour per line, the map at night on top. */
-@font-face { font-family:Cabin; src:url(brand/metro/fonts/cabin.woff2) format("woff2"); font-weight:400 700; font-display:swap; }
+@font-face { font-family:Cabin; src:url(brand/metro/fonts/cabin-web.woff2) format("woff2"); font-weight:400 700; font-display:swap; }
 @font-face { font-family:Archivo; src:url(brand/metro/fonts/archivo.woff2) format("woff2"); font-weight:700 800; font-stretch:75% 82%; font-display:swap; }
 :root {
   --paper:#ffffff; --surface:#ffffff; --ink:#14181d; --ink-soft:#3c444d; --muted:#5d6670; --line:#e2e5e9; --line-strong:#b9c0c8;
@@ -101,6 +101,10 @@ section h2 { font-size: clamp(30px, 4vw, 42px); margin-bottom: 8px; }
 .stop h4 { font-size: 21px; margin: 14px 0 6px; }
 .stop h4 a { color: var(--ink); }
 .stop h4 a:hover { color: var(--accent); }
+.stop .status, .labels dt { display: inline-block; margin: 0 0 8px; border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 0 10px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.labels { display: grid; grid-template-columns: max-content 1fr; gap: 10px 18px; margin: 0 0 40px; align-items: baseline; }
+.labels dt { margin: 0; justify-self: start; }
+.labels dd { margin: 0; color: var(--ink-soft); }
 .stop p { margin: 0; color: var(--ink-soft); font-size: 16.5px; line-height: 1.5; }
 .stop .more { margin-top: 10px; font-weight: 600; }
 .stop:target .cover img { outline: 5px solid var(--c); outline-offset: 4px; }
@@ -121,6 +125,8 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 }
 /* On a phone the map would be too small to read: the page shows the name on its colour, and the lines below. */
 @media (max-width: 640px) {
+  .labels { grid-template-columns: 1fr; gap: 6px; }
+  .labels dd { margin-bottom: 10px; }
   .hero .metro { display: none; }
   .hero .title { position: static; padding: 40px 20px 34px; }
   .hero h1 { font-size: 44px; }
@@ -309,25 +315,36 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 
 <section class="wrap" aria-labelledby="lines">
   <h2 id="lines">All eighteen projects, line by line</h2>
-  <p class="sub">Each project is a stop on the map. A few sit on more than one line, and are listed once.</p>
+  <p class="sub">Each project is a stop on the map. A few sit on more than one line, and are listed once. The label says how far each one has been tested.</p>
+  <dl class="labels">
+    <dt>synthetic demo</dt>
+    <dd>A complete, reproducible analysis on invented data. It shows the method, not findings about a real employer.</dd>
+    <dt>public-data study</dt>
+    <dd>An analysis of real published data, with its assumptions labelled. Not reviewed by outside experts.</dd>
+    <dt>prototype</dt>
+    <dd>It works and you can try it. Checked by its own tests, not yet by outside experts or on a real organisation's data.</dd>
+  </dl>
   <div class="line people">
     <h3>People</h3>
     <div class="stops">
       <article class="stop" id="hr-people-analytics">
         <a class="cover" href="https://github.com/D0M3N1C0X/hr-people-analytics" tabindex="-1" aria-hidden="true"><img src="media/covers/hr-people-analytics.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/hr-people-analytics">Who leaves, and may a model say who?</a></h4>
+        <p class="status">synthetic demo</p>
         <p>An attrition model tested on quarters it never saw (AUC 0.75), its fairness audit and AI Act model card, survival on tenure, the pay gap, and a tool for an HR team's own export.</p>
         <p class="more"><a href="cases/hr-people-analytics.html">One-page case</a> · <a href="https://d0m3n1c0x.github.io/hr-people-analytics/tool/">Tool</a> · <a href="https://d0m3n1c0x.github.io/hr-people-analytics/">Report</a></p>
       </article>
       <article class="stop" id="engagement-survey-analytics">
         <a class="cover" href="https://github.com/D0M3N1C0X/engagement-survey-analytics" tabindex="-1" aria-hidden="true"><img src="media/covers/engagement-survey-analytics.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/engagement-survey-analytics">What the survey says, and whether acting on it worked</a></h4>
+        <p class="status">synthetic demo</p>
         <p>A confidential survey set against resignations team by team (15.2% lost in the lowest quarter of teams, 6.8% in the highest), an action plan checked against a comparison group, and a tool for your own survey.</p>
         <p class="more"><a href="cases/engagement-survey-analytics.html">One-page case</a> · <a href="https://d0m3n1c0x.github.io/engagement-survey-analytics/tool/">Tool</a> · <a href="https://d0m3n1c0x.github.io/engagement-survey-analytics/">Dashboard</a></p>
       </article>
       <article class="stop" id="retention-uplift">
         <a class="cover" href="https://github.com/D0M3N1C0X/retention-uplift" tabindex="-1" aria-hidden="true"><img src="media/covers/retention-uplift.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/retention-uplift">Whom will a stay plan actually keep?</a></h4>
+        <p class="status">synthetic demo</p>
         <p>Uplift models on a simulated randomised pilot, checked against the hidden truth: only 115 of 3,443 people are persuadable, offering the plan to everyone loses about €1.2 million, and one pilot overstates its own picks.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/retention-uplift/">One-page brief</a> · <a href="https://d0m3n1c0x.github.io/retention-uplift/tool/">Tool</a> · <a href="https://github.com/D0M3N1C0X/retention-uplift/blob/HEAD/reports/findings.md">Report</a></p>
       </article>
@@ -339,24 +356,28 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <article class="stop" id="pay-transparency-readiness-kit">
         <a class="cover" href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit" tabindex="-1" aria-hidden="true"><img src="media/covers/pay-transparency-readiness-kit.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit">Ready for the EU Pay Transparency Directive?</a></h4>
+        <p class="status">prototype</p>
         <p>A dry run of Directive (EU) 2023/970 for an employer in four countries: the seven reporting items, the 5% screen checked against a known ground truth, a full year of pay, and a tool for a client's own payroll.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/">Report</a> · <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/">Try the tool</a> · <a href="cases/pay-transparency-readiness.html">One-page case</a></p>
       </article>
       <article class="stop" id="equal-value-pay-ranges">
         <a class="cover" href="https://github.com/D0M3N1C0X/equal-value-pay-ranges" tabindex="-1" aria-hidden="true"><img src="media/covers/equal-value-pay-ranges.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/equal-value-pay-ranges">Equal-value pay ranges</a></h4>
+        <p class="status">prototype</p>
         <p>One pay range per grade and country, priced on Eurostat market data, every employee placed against it, and the range to publish with each vacancy.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/">Report</a> · <a href="https://d0m3n1c0x.github.io/equal-value-pay-ranges/ads.html">Pay range finder</a> · <a href="cases/equal-value-pay-ranges.html">One-page case</a></p>
       </article>
       <article class="stop" id="where-pay-transparency-bites">
         <a class="cover" href="https://github.com/D0M3N1C0X/where-pay-transparency-bites" tabindex="-1" aria-hidden="true"><img src="media/covers/where-pay-transparency-bites.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/where-pay-transparency-bites">Where pay transparency bites</a></h4>
+        <p class="status">public-data study</p>
         <p>Eurostat data for 27 Member States: inside sectors the gender pay gap is wider than the published one in 22 countries.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/">Article</a> · <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/dashboard/">Dashboard</a> · <a href="https://d0m3n1c0x.github.io/where-pay-transparency-bites/paper.pdf">Paper</a> · <a href="cases/where-pay-transparency-bites.html">One-page case</a></p>
       </article>
       <article class="stop" id="controlli-cedolini">
         <a class="cover" href="https://github.com/D0M3N1C0X/controlli-cedolini" tabindex="-1" aria-hidden="true"><img src="media/covers/controlli-cedolini.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/controlli-cedolini">Payroll checks before the payslips go out</a></h4>
+        <p class="status">prototype</p>
         <p>Twenty-three checks on Italian payslips under four collective agreements: all 69 planted errors found with no false alarms, and a whole year against nine misconfigured payroll engines.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/controlli-cedolini/strumento/">Try the tool</a> · <a href="https://d0m3n1c0x.github.io/controlli-cedolini/">Report</a> · <a href="cases/controlli-cedolini.html">One-page case</a></p>
       </article>
@@ -368,12 +389,14 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <article class="stop" id="ai-act-hr-readiness-kit">
         <a class="cover" href="https://github.com/D0M3N1C0X/ai-act-hr-readiness-kit" tabindex="-1" aria-hidden="true"><img src="media/covers/ai-act-hr-readiness-kit.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/ai-act-hr-readiness-kit">AI Act readiness for HR</a></h4>
+        <p class="status">prototype</p>
         <p>Twelve HR AI systems classified under the AI Act: one to stop now, seven high-risk, whom to tell in nine countries, what to ask suppliers and a draft impact assessment, with a tool for a client's own list. Tested against the Commission's own examples, with the in-house model's provider file and who supervises in each country.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/ai-act-hr-readiness-kit/">Report</a> · <a href="https://d0m3n1c0x.github.io/ai-act-hr-readiness-kit/tool/">Try the tool</a> · <a href="https://github.com/D0M3N1C0X/ai-act-hr-readiness-kit/raw/main/deliverables/ai_act_hr_register.xlsx">Excel register</a> · <a href="cases/ai-act-hr-readiness.html">One-page case</a></p>
       </article>
       <article class="stop" id="job-architecture-and-levelling">
         <a class="cover" href="https://github.com/D0M3N1C0X/job-architecture-and-levelling" tabindex="-1" aria-hidden="true"><img src="media/covers/job-architecture-and-levelling.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/job-architecture-and-levelling">Which roles are work of equal value?</a></h4>
+        <p class="status">prototype</p>
         <p>36 roles levelled on the EU guidelines' own plan and level descriptions into 7 grades of equal value; one level either way can move 22 of them, so the committee knows where to start. Bias tests on the plan itself and a live Excel model.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/brief.pdf">One-page brief</a> · <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/">Level a role</a> · <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/">Report</a></p>
       </article>
@@ -385,12 +408,14 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <article class="stop" id="workforce-cost-model">
         <a class="cover" href="https://github.com/D0M3N1C0X/workforce-cost-model" tabindex="-1" aria-hidden="true"><img src="media/covers/workforce-cost-model.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/workforce-cost-model">Workforce cost model</a></h4>
+        <p class="status">synthetic demo</p>
         <p>Employer costs for 2026 in Italy, Poland, Germany and Spain, a budget variance that adds up exactly, next year under five scenarios, the outlook after October and the hires a headcount plan takes, and the forecast run through last year to show how far it can be trusted.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/workforce-cost-model/">Memo</a> · <a href="https://d0m3n1c0x.github.io/workforce-cost-model/simulator/">Scenario simulator</a> · <a href="cases/workforce-cost-model.html">One-page case</a></p>
       </article>
       <article class="stop" id="strategic-workforce-plan">
         <a class="cover" href="https://github.com/D0M3N1C0X/strategic-workforce-plan" tabindex="-1" aria-hidden="true"><img src="media/covers/strategic-workforce-plan.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/strategic-workforce-plan">Who stays, who to hire, what it costs</a></h4>
+        <p class="status">synthetic demo</p>
         <p>A three-year workforce plan for the same employer: 2,418 of today's 3,443 people still here in June 2029 before any hiring, 1,879 hires to meet the plan, the forecast scored on a half-year it never saw, and a scenario tool.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/strategic-workforce-plan/">Report</a> · <a href="https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/">Scenario tool</a> · <a href="cases/strategic-workforce-plan.html">One-page case</a></p>
       </article>
@@ -402,12 +427,14 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <article class="stop" id="job-search-agent">
         <a class="cover" href="https://github.com/D0M3N1C0X/job-search-agent" tabindex="-1" aria-hidden="true"><img src="media/covers/job-search-agent.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/job-search-agent">Abroadway, the job search engine</a></h4>
+        <p class="status">prototype</p>
         <p>Real jobs from the boards of 307 European employers, scored against a CV with rules you can read, in the browser: no account, and the CV never leaves the page. Checked on 160 synthetic postings labelled by hand: 21 of 30 held-out right, nothing worth applying to thrown away; 590 offline tests.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/job-search-agent/app/">Open the app</a> · <a href="cases/job-search-agent.html">One-page case</a> · <a href="https://d0m3n1c0x.github.io/job-search-agent/demo/">Dashboard</a></p>
       </article>
       <article class="stop" id="recruiting-funnel-analytics">
         <a class="cover" href="https://github.com/D0M3N1C0X/recruiting-funnel-analytics" tabindex="-1" aria-hidden="true"><img src="media/covers/recruiting-funnel-analytics.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/recruiting-funnel-analytics">Where candidates are lost, and is selection fair?</a></h4>
+        <p class="status">synthetic demo</p>
         <p>A year of the applicant tracking system: the funnel stage by stage, adverse impact at every stage with the four-fifths rule and a test for chance (one gap, 50+ at the CV screen), which channels bring people who stay, and a tool for your own ATS export.</p>
         <p class="more"><a href="cases/recruiting-funnel-analytics.html">One-page case</a> · <a href="https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/">Tool</a> · <a href="https://d0m3n1c0x.github.io/recruiting-funnel-analytics/">Report</a></p>
       </article>
@@ -419,18 +446,21 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <article class="stop" id="excel-twin">
         <a class="cover" href="https://github.com/D0M3N1C0X/excel-twin" tabindex="-1" aria-hidden="true"><img src="media/covers/excel-twin.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/excel-twin">excel-twin</a></h4>
+        <p class="status">prototype</p>
         <p>The library behind the reconciliations: proves a spreadsheet's live formulas give the same numbers as the Python model, in CI.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/excel-twin/tool/">Try it in the browser</a> · <a href="https://github.com/D0M3N1C0X/excel-twin#readme">Read me</a></p>
       </article>
       <article class="stop" id="vimeo-growth-case">
         <a class="cover" href="https://github.com/D0M3N1C0X/vimeo-growth-case" tabindex="-1" aria-hidden="true"><img src="media/covers/vimeo-growth-case.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/vimeo-growth-case">Vimeo: where the next dollar comes from</a></h4>
+        <p class="status">public-data study</p>
         <p>An outside-in case from Vimeo's SEC filings: what drives revenue, a business case for the best bet, and the A/B test that would decide it.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/vimeo-growth-case/model/">Open the model</a> · <a href="https://d0m3n1c0x.github.io/vimeo-growth-case/">Memo</a> · <a href="cases/vimeo-growth-case.html">One-page case</a></p>
       </article>
       <article class="stop" id="spinwall">
         <a class="cover" href="https://github.com/D0M3N1C0X/spinwall" tabindex="-1" aria-hidden="true"><img src="media/covers/spinwall.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/spinwall">Spinwall</a></h4>
+        <p class="status">prototype</p>
         <p>Your albums on a Cover Flow wall you can flip through: one web app for iPhone, iPad and Mac, with no account and no server.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/spinwall/">Open Spinwall</a></p>
       </article>
@@ -442,12 +472,14 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <article class="stop" id="pompei-stratificata">
         <a class="cover" href="https://github.com/D0M3N1C0X/pompei-stratificata" tabindex="-1" aria-hidden="true"><img src="media/covers/pompei-stratificata.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/pompei-stratificata">Pompeii after AD 79</a></h4>
+        <p class="status">prototype</p>
         <p>Pompeii and Herculaneum from the eruption to today as a model you walk through, in six languages, with a source next to every statement.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/pompei-stratificata/">Open the model</a></p>
       </article>
       <article class="stop" id="firenze-1216-citta">
         <a class="cover" href="https://github.com/D0M3N1C0X/firenze-1216-citta" tabindex="-1" aria-hidden="true"><img src="media/covers/firenze-1216-citta.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/firenze-1216-citta">Florence, 1216</a></h4>
+        <p class="status">prototype</p>
         <p>Florence on Easter morning 1216, to walk through: the city of the Buondelmonte murder, the setting of a serious game for schools still in development, where the class writes the chronicle as a young notary.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/firenze-1216-citta/">Walk the city</a></p>
       </article>

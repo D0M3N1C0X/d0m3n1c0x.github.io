@@ -9,9 +9,11 @@ updated later; when a project changes its headline numbers, change them here too
     .venv/bin/python tools/cases.py          # pages, index and PDFs
 """
 import html
+import os
 import re
 from pathlib import Path
 
+import look
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1028,55 +1030,52 @@ LABELS = {
            "role": "consulenza HR, people analytics, retribuzioni"},
 }
 
-CSS = """
-:root{--paper:#ffffff;--paper-2:#f5f5f7;--surface:#ffffff;--ink:#1d1d1f;--ink-soft:#424245;--muted:#6e6e73;
---line:#e8e8ed;--accent:#0066cc;--accent-wash:#eef5fd;--glow:none;
---font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
---display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#000000;--paper-2:#0b0c0f;--surface:#15171c;
---ink:#f5f5f7;--ink-soft:#c7c9d1;--muted:#8b8f9a;--line:#23262e;--accent:#4f8cff;--accent-wash:#101b33;color-scheme:dark;
---glow:radial-gradient(55% 70% at 90% 0%,rgba(79,140,255,.22),transparent 70%)}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);background-image:var(--glow);background-repeat:no-repeat;color:var(--ink);
-font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.page{max-width:820px;margin:0 auto;padding:40px 24px 56px}
-.top{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted)}
-.top a{color:var(--muted)}
-.tag{display:inline-block;margin-top:28px;padding:4px 12px;border-radius:999px;background:var(--accent-wash);
-color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
-h1{font:700 34px/1.12 var(--display);letter-spacing:-.02em;margin:12px 0 10px}
-.client{color:var(--ink-soft);margin:0 0 18px;font-size:15px}
-.q{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 22px;font-size:17px;font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 22px}
-.kpi{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px}
-.kpi b{display:block;font:700 21px/1.15 var(--display);letter-spacing:-.01em;margin-bottom:4px}
-.kpi span{display:block;font-size:12px;line-height:1.35;color:var(--ink-soft)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-h2{font:650 13px/1.3 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-ul{margin:0 0 18px;padding-left:18px}li{margin:0 0 6px}
-.check{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 18px;font-size:14px}
-.skills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
-.skills span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--ink-soft)}
-.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:600}
-.foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-.list{display:grid;gap:12px;margin-top:24px}
-.item{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);
-border-radius:16px;padding:16px 18px}
-.item:hover{border-color:var(--accent)}
-.shot{margin:0 0 22px}.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
-.item small{color:var(--accent);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
-.item strong{display:block;font:650 19px/1.25 var(--display);margin:4px 0}
-.item span{color:var(--ink-soft);font-size:14px}
-@media (max-width:680px){.kpis{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr;gap:0}h1{font-size:28px}}
+CSS = look.BASE + """
+body{font-size:16.5px;line-height:1.5}
+.page{max-width:900px;margin:0 auto;padding:0 24px}
+main.page{padding-bottom:56px}
+.band .page{padding-bottom:34px}
+.kind{font-weight:600}
+.tag{margin:30px 0 0;font-weight:600}
+.band h1{font-size:clamp(30px,4.6vw,42px);margin:6px 0 14px;max-width:none}
+.band .q{margin:0;font-size:20px;line-height:1.4;font-weight:600}
+.band .lede{color:inherit;font-size:18px}
+.client{color:var(--ink-soft);margin:24px 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 0 26px}
+.kpi{border-top:6px solid var(--c);padding-top:10px}
+.kpi b{display:block;font-size:26px;line-height:1.15;margin-bottom:4px}
+.kpi span{display:block;font-size:15px;line-height:1.35;color:var(--ink-soft)}
+.shot{margin:0 0 26px}.shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+h2{font-size:21px;margin:0 0 8px}
+ul{margin:0 0 20px;padding-left:18px}li{margin:0 0 6px}li::marker{color:var(--c)}
+.check{background:var(--paper-2);border-radius:8px;padding:14px 16px;margin:4px 0 18px}
+.skills{margin:0 0 16px;color:var(--ink-soft)}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600}
+.foot{margin:24px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.list{display:grid;gap:30px;margin-top:32px}
+.item{display:grid;grid-template-columns:260px 1fr;gap:4px 24px;align-items:start;color:var(--ink)}
+.item:hover{text-decoration:none}.item:hover strong{color:var(--accent)}
+.item img{display:block;width:100%;height:auto;border-radius:6px}
+.item strong{display:block;font-size:22px;line-height:1.2;margin:2px 0 6px}
+.item small{font-size:15.5px;color:var(--muted);font-weight:600}
+.item span span{color:var(--ink-soft)}
+.year{list-style:none;margin:36px 0 26px;padding:0}
+.year li{margin:0;position:relative;padding:0 0 30px 50px}
+.year li::before{content:"";position:absolute;left:10px;top:12px;bottom:-12px;width:12px;background:var(--c)}
+.year li:last-child::before{display:none}
+.year li::after{content:"";position:absolute;left:1px;top:1px;width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:var(--paper);border:8px solid var(--c)}
+.year a{display:block;color:var(--ink)}.year a:hover{text-decoration:none}.year a:hover strong{color:var(--accent)}
+.year strong{display:block;font-size:22px;line-height:1.2;margin:2px 0 4px}
+.year small{font-size:15.5px;color:var(--muted);font-weight:600}.year a>span{color:var(--ink-soft)}
+@media (max-width:680px){.kpis{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr;gap:0}.item{grid-template-columns:1fr;gap:12px}}
 @page{size:A4;margin:12mm 13mm}
-@media print{:root{--paper:#fff;--paper-2:#f5f5f7;--ink:#1d1d1f;--ink-soft:#424245;--muted:#6e6e73;--line:#e8e8ed;
---accent:#0066cc;--accent-wash:#eef5fd;--glow:none}body{font-size:12.4px}.page{padding:0;max-width:none}
-.top .web,.shot{display:none}h1{font-size:26px;margin-top:8px}.tag{margin-top:12px}.q{font-size:14.5px;margin-bottom:14px}
-.client{font-size:12.6px;margin-bottom:12px}.kpis{margin-bottom:14px}.kpi b{font-size:17px}.kpi span{font-size:10.5px}
-li{margin-bottom:4px}ul{margin-bottom:12px}.check{font-size:11.6px;margin-bottom:12px}.skills{margin-bottom:12px}
-.foot{margin-top:12px;padding-top:8px}.links a::after{content:" " attr(href);
-font-weight:400;color:#6e6e73}}
+@media print{body{font-size:12.4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.page,main.page{padding:0;max-width:none}
+.band{border-radius:6px}.band .page{padding:12px 16px 14px}.band .top{padding-top:0;font-size:12px}.top a,.top nav{min-height:0}
+.top .web,.shot{display:none}.tag{margin-top:8px;font-size:12px}.band h1{font-size:25px;margin:2px 0 6px}.band .q{font-size:14.5px}
+.client{font-size:12.6px;margin:12px 0}.kpis{margin-bottom:14px;gap:14px}.kpi{border-top-width:4px;padding-top:6px}.kpi b{font-size:18px}.kpi span{font-size:11px}
+h2{font-size:14.5px;margin-bottom:5px}li{margin-bottom:4px}ul{margin-bottom:12px}.check{font-size:11.8px;margin-bottom:12px;padding:10px 12px}.skills{margin-bottom:10px}
+.foot{margin-top:12px;padding-top:8px;font-size:11px}.links a::after{content:" " attr(href);font-weight:400;color:#5d6670}}
 """
 
 
@@ -1107,21 +1106,25 @@ def page(c: dict) -> str:
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(c['title'])} · {L['kind']}</title>
 <meta name="description" content="{esc(c['question'])}">
+{look.ICON}
 <style>{CSS}</style></head>
-<body><main class="page">
-<div class="top"><span>{L['kind']} · Domenico Perroni</span>
-<span class="web"><a href="./">{L['all']}</a> · <a href="{c['slug']}.pdf">PDF</a>{other}</span></div>
-<span class="tag">{esc(c['tag'])}</span>
+<body class="l-{look.line_of(c['repo'])}">
+<header class="band" style="{look.band_style(c['repo'])}"><div class="page">
+<div class="top"><span class="kind">{L['kind']} · Domenico Perroni</span>
+<span class="web"><a href="../">Portfolio</a> · <a href="./">{L['all']}</a> · <a href="{c['slug']}.pdf">PDF</a>{other}</span></div>
+<p class="tag">{esc(c['tag'])}</p>
 <h1>{esc(c['title'])}</h1>
-<p class="client"><b>{L['client']}:</b> {esc(c['client'])}</p>
 <p class="q">{esc(c['question'])}</p>
+</div></header>
+<main class="page">
+<p class="client"><b>{L['client']}:</b> {esc(c['client'])}</p>
 <div class="kpis">{kpis}</div>
 {shot(c)}<div class="cols">
 <section><h2>{L['did']}</h2>{ul(c['did'])}</section>
 <section><h2>{L['found']}</h2>{ul(c['found'])}<h2>{L['real']}</h2>{ul(c['real'])}</section>
 </div>
 <p class="check"><b>{L['checked']}</b> {esc(c['checked'])}</p>
-<div class="skills">{"".join(f"<span>{esc(s)}</span>" for s in c['skills'])}</div>
+<p class="skills">{esc(", ".join(c['skills']))}</p>
 <div class="links">{links}</div>
 <p class="foot">{L['foot']}
 {c.get('as_of', AS_OF)}. Domenico Perroni · {L['role']} · Kraków ·
@@ -1136,8 +1139,8 @@ NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".
 def index() -> str:
     shown = [c for c in CASES if c.get("lang", "en") == "en"]
     count = NUMBERS[len(shown)] if len(shown) < len(NUMBERS) else str(len(shown))
-    items = "".join(f'<a class="item" href="{c["slug"]}.html"><small>{esc(c["tag"])}</small>'
-                    f'<strong>{esc(c["title"])}</strong><span>{esc(c["question"])}</span></a>' for c in shown)
+    items = "".join(f'<a class="item" href="{c["slug"]}.html">{look.cover(c["repo"])}<span><small>{esc(c["tag"])}</small>'
+                    f'<strong>{esc(c["title"])}</strong><span>{esc(c["question"])}</span></span></a>' for c in shown)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Case studies · Domenico Perroni</title>
@@ -1146,18 +1149,19 @@ def index() -> str:
 <meta property="og:title" content="Case studies · Domenico Perroni">
 <meta property="og:description" content="{count.capitalize()} client questions, one page each: what was done, what it found and what real data would change.">
 <meta property="og:url" content="https://d0m3n1c0x.github.io/cases/">
-<meta property="og:image" content="https://d0m3n1c0x.github.io/media/og-cases.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="{count.capitalize()} client questions, one page each; 11,020 values reconciled between Excel and Python.">
+{look.og("og-cases")}
 <meta name="twitter:card" content="summary_large_image">
+{look.ICON}
 <style>{CSS}</style></head>
-<body><main class="page">
-<div class="top"><span>Domenico Perroni</span><span class="web"><a href="../">Portfolio</a></span></div>
-<h1 style="margin-top:28px">Case studies</h1>
-<p class="client">One page each, in the shape a consulting firm uses: the client's question, what was done, what it
+<body>
+<header class="band"><div class="page">
+<div class="top"><nav><a href="../">Portfolio</a><a href="../try/">Try the tools</a><a href="../map/">How the projects connect</a></nav></div>
+<h1 style="margin-top:36px">Case studies</h1>
+<p class="lede">One page each, in the shape a consulting firm uses: the client's question, what was done, what it
 found, and what real data would change. Every page is also a PDF to attach to an application.</p>
-<p class="check"><b>Read them as one story:</b> <a href="one-organisation.html">one organisation, the questions an HR
+</div></header>
+<main class="page">
+<p class="check" style="margin-top:28px"><b>Read them as one story:</b> <a href="one-organisation.html">one organisation, the questions an HR
 year asks</a>, from who leaves to who to hire, and which project answers each.</p>
 <div class="list">{items}</div>
 </main></body></html>
@@ -1193,11 +1197,12 @@ def main() -> None:
         html_path.write_text(text, encoding="utf-8")
     # PDFs only for pages that changed: Chrome stamps every PDF with a new date, so an unchanged case keeps its bytes
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome")
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM"), channel=None if os.environ.get("CHROMIUM") else "chrome")
         pg = browser.new_page()
         for c in changed:
             pg.goto((OUT / f"{c['slug']}.html").as_uri())
             pg.emulate_media(media="print", color_scheme="light")
+            pg.evaluate("document.fonts.ready")
             scale = print_pdf(pg, OUT / f"{c['slug']}.pdf")
             print(f"{c['slug']}: html + pdf" + (f" (printed at {scale:.0%} to fit one page)" if scale < 1 else ""))
         browser.close()

@@ -10,6 +10,7 @@ brand/metro/network.json still say what the data says. Needs node, only to read 
 import collections
 import csv
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -112,6 +113,12 @@ def main():
     for repo, figures in quoted(data).items():
         text = " ".join(stations[repo]["text"])
         problems += [f"{repo}: the data says “{f}”, the cover says “{text}”" for f in figures if f not in text]
+    page = (SITE / "index.html").read_text(encoding="utf-8")
+    for repo in stations:  # the label on the home page is the one at the top of the project's README
+        said = re.search(r"\*\*Status: ([^*]+?)\.\*\*", (HOME / repo / "README.md").read_text(encoding="utf-8"))
+        card = page.split(f'<article class="stop" id="{repo}">', 1)[-1].split("</article>", 1)[0]
+        if said and f'<p class="status">{said[1]}</p>' not in card:
+            problems.append(f"{repo}: its README says “{said[1]}”, the home page does not")
     print("\n".join(problems) or "covers and data agree")
     return 1 if problems else 0
 

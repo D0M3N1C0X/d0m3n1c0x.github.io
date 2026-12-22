@@ -10,11 +10,14 @@ that can be seen. tools/map_check.py proves those edges against the code; this s
 library only, so it runs anywhere the site is built.
 """
 import argparse
+import base64
 import html
 import json
 import re
 import sys
 from pathlib import Path
+
+import look
 
 ROOT = Path(__file__).resolve().parent.parent
 MAP = ROOT / "map"
@@ -33,22 +36,19 @@ Y0, ROWH = 84, 92
 BEYOND_Y = Y0 + 3 * ROWH + 26
 ENGINE_Y = BEYOND_Y + NODE_H + 46
 H = ENGINE_Y + 56 + 24
-FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+FONT = look.FONT
 
 THEMES = {
-    "light": {"bg": "#ffffff", "surface": "#ffffff", "surface2": "#f5f5f7", "ink": "#1d1d1f", "muted": "#6e6e73",
-              "line": "#d2d2d7", "edge": "#86868b", "org": "#0071e3", "europe": "#5e5ce6", "own": "#8e8e93",
-              "engine": "#0071e3", "wash": "#e8f1fb"},
-    "dark": {"bg": "#000000", "surface": "#15171c", "surface2": "#0b0c0f", "ink": "#f5f5f7", "muted": "#8b8f9a",
-             "line": "#2a2d35", "edge": "#6b7080", "org": "#4f8cff", "europe": "#8b5cf6", "own": "#8b8f9a",
-             "engine": "#4f8cff", "wash": "#101b33"},
+    "light": {"bg": "#ffffff", "surface": "#ffffff", "ink": "#14181d", "muted": "#5d6670", "line": "#b9c0c8",
+              "edge": "#7d8791", "accent": "#2440c8"},
+    "dark": {"bg": "#0b0e24", "surface": "#151a3c", "ink": "#f4f5fb", "muted": "#a2a9cc", "line": "#4a5288",
+             "edge": "#7f88b8", "accent": "#9db0ff"},
 }
 
 T = {
     "en": {
         "title": "One portfolio, one system · Domenico Perroni",
         "desc": "How each repository stands on its own and what it gives the others: one synthetic organisation, real European data, one engine that checks every spreadsheet.",
-        "eyebrow": "The portfolio as one system",
         "h1": "Every project stands alone. Together they run an HR year.",
         "lede": "Each repository answers one question a team would ask, and can be opened, run and checked on its own. "
                 "Most of them also work on the same organisation and hand their results to the next, the way an HR "
@@ -56,7 +56,7 @@ T = {
         "facts": ["projects in the system", "data links, each checked against the code", "repositories whose Excel model the same engine checks", "organisation of 4,000 people, shared by"],
         "facts_tail": "repositories",
         "how": "How to read the map",
-        "how_items": ["Columns follow the HR year, left to right.", "An arrow is a file one repository copies from another, at a fixed commit or checksum.", "A dashed arrow is a link being added now.", "Select a project to see what it takes and what it gives."],
+        "how_items": ["Columns follow the HR year, left to right. Colours are the lines of the metro map.", "An arrow is a file one repository copies from another, at a fixed commit or checksum."],
         "stage_engine": "Underneath everything",
         "engine_line": "the engine under {n} repositories: every Excel model reconciled with Python on every change",
         "beyond": "Same method, outside HR",
@@ -84,7 +84,6 @@ T = {
     "it": {
         "title": "Un portfolio, un sistema · Domenico Perroni",
         "desc": "Come ogni repo sta in piedi da solo e cosa dà agli altri: un'organizzazione sintetica, dati europei reali, un solo motore che controlla ogni foglio di calcolo.",
-        "eyebrow": "Il portfolio come un sistema",
         "h1": "Ogni progetto sta in piedi da solo. Insieme fanno un anno di HR.",
         "lede": "Ogni repo risponde a una domanda che un team si farebbe, e si può aprire, eseguire e verificare da solo. "
                 "Quasi tutti lavorano anche sulla stessa organizzazione e passano i loro risultati al successivo, come "
@@ -93,7 +92,7 @@ T = {
         "facts": ["progetti nel sistema", "collegamenti di dati, ognuno verificato sul codice", "repo il cui Excel è controllato dallo stesso motore", "organizzazione di 4.000 persone, condivisa da"],
         "facts_tail": "repo",
         "how": "Come leggere la mappa",
-        "how_items": ["Le colonne seguono l'anno HR, da sinistra a destra.", "Una freccia è un file che un repo copia da un altro, a un commit o checksum fissato.", "Una freccia tratteggiata è un collegamento in arrivo.", "Seleziona un progetto per vedere cosa prende e cosa dà."],
+        "how_items": ["Le colonne seguono l'anno HR, da sinistra a destra. I colori sono le linee della mappa.", "Una freccia è un file che un repo copia da un altro, a un commit o checksum fissato."],
         "stage_engine": "Sotto tutto",
         "engine_line": "il motore sotto {n} repo: ogni modello Excel riconciliato con Python a ogni modifica",
         "beyond": "Stesso metodo, fuori dall'HR",
@@ -131,6 +130,30 @@ def load():
         if n.get("status", {}).get("level") not in data["statuses"]:
             sys.exit(f"{nid}: status level missing or not one of {', '.join(data['statuses'])}")
     return data, nodes
+
+
+def font_data():
+    """An SVG used as an image cannot load files, so it carries the covers' own subset of Cabin."""
+    return base64.b64encode((ROOT / "brand/metro/fonts/cabin.woff2").read_bytes()).decode()
+
+
+# The stop in front of a name: its colour is the metro line, its shape says whose data the project runs on.
+STOP_CSS = ".stopm .disc{fill:var(--c)}"
+
+
+def stop(x, y, group):
+    """Full: the shared company. A ring: data of its own. A ring with a centre: real European data."""
+    body = f'<circle class="disc" cx="{x}" cy="{y}" r="8"/>'
+    if group not in ("org", "engine"):
+        body += f'<circle class="hole" cx="{x}" cy="{y}" r="5"/>'
+    if group == "europe":
+        body += f'<circle class="disc" cx="{x}" cy="{y}" r="2.6"/>'
+    return f'<g class="stopm">{body}</g>'
+
+
+def key(group, colour="var(--muted)"):
+    return (f'<svg class="key" viewBox="-10 -10 20 20" width="18" height="18" aria-hidden="true" style="--c:{colour}">'
+            f'{stop(0, 0, group)}</svg>')
 
 
 def box(n):
@@ -221,17 +244,19 @@ def svg(data, nodes, lang, focus=None, theme=None):
     style = ""
     if theme:
         c = THEMES[theme]
-        style = (f"<style>.bg{{fill:{c['bg']}}}.node rect.card{{fill:{c['surface']};stroke:{c['line']}}}"
-                 f".node.on rect.card{{stroke:{c['org']}}}.t1{{fill:{c['ink']}}}.t2,.stage{{fill:{c['muted']}}}"
-                 f".edge path{{stroke:{c['edge']}}}.edge.on path{{stroke:{c['org']}}}.lbl rect{{fill:{c['bg']}}}"
-                 f".lbl text{{fill:{c['ink']}}}.g-org{{fill:{c['org']}}}.g-europe{{fill:{c['europe']}}}"
-                 f".g-own,.g-beyond{{fill:{c['own']}}}.g-engine{{fill:{c['engine']}}}.dot{{fill:{c['engine']}}}"
-                 f"#ah path{{fill:{c['edge']}}}#ah-on path{{fill:{c['org']}}}.eng rect.card{{fill:{c['surface2']}}}"
+        colours = "".join(f".l-{k}{{--c:{v}}}" for k, v in look.line_colours(theme).items())
+        style = (f"<style>@font-face{{font-family:Cabin;src:url(data:font/woff2;base64,{font_data()}) format('woff2');"
+                 f"font-weight:400 700}}{colours}"
+                 f".bg{{fill:{c['bg']}}}.node rect.card{{fill:{c['surface']};stroke:{c['line']}}}"
+                 f".node.on rect.card{{stroke:var(--c);stroke-width:4}}.t1{{fill:{c['ink']}}}.t2,.stage{{fill:{c['muted']}}}"
+                 f".edge path{{stroke:{c['edge']}}}.edge.on path{{stroke:{c['accent']};stroke-width:2.4}}.lbl rect{{fill:{c['bg']}}}"
+                 f".lbl text{{fill:{c['ink']}}}#ah path{{fill:{c['edge']}}}#ah-on path{{fill:{c['accent']}}}{STOP_CSS}"
+                 f".stopm .hole{{fill:{c['surface']}}}.dot{{fill:{c['muted']}}}"
                  f".dim{{opacity:.22}}.lbl{{display:none}}.edge.on .lbl{{display:inline}}.bundle{{display:none}}"
                  f".bundle.on{{display:inline}}</style>")
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
                f'font-family=\'{FONT}\' role="img" class="map{" focused" if focus else ""}" '
-               f'aria-labelledby="map-title"><title id="map-title">{html.escape(t["eyebrow"])}</title>{style}')
+               f'aria-labelledby="map-title"><title id="map-title">{html.escape(t["title"].split(" · ")[0])}</title>{style}')
     out.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" '
                'orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z"/></marker>'
                '<marker id="ah-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" '
@@ -240,13 +265,13 @@ def svg(data, nodes, lang, focus=None, theme=None):
         out.append(f'<rect class="bg" width="{W}" height="{H}" rx="24"/>')
     for s in data["stages"]:
         x = X0 + s["col"] * COLW
-        out.append(f'<text class="stage" x="{x + 2}" y="{Y0 - 30}" font-size="12" font-weight="600" '
-                   f'letter-spacing="1.1">{html.escape(s[lang].upper())}</text>')
-    out.append(f'<text class="stage" x="{X0 + 2}" y="{ENGINE_Y - 12}" font-size="12" font-weight="600" '
-               f'letter-spacing="1.1">{html.escape(t["stage_engine"].upper())}</text>')
+        out.append(f'<text class="stage" x="{x + 2}" y="{Y0 - 30}" font-size="15" font-weight="700">'
+                   f'{html.escape(s[lang])}</text>')
+    out.append(f'<text class="stage" x="{X0 + 2}" y="{ENGINE_Y - 12}" font-size="15" font-weight="700">'
+               f'{html.escape(t["stage_engine"])}</text>')
     bx, by, _, _ = box(nodes["vimeo-growth-case"])
-    out.append(f'<text class="stage" x="{bx + 2}" y="{by - 10}" font-size="12" font-weight="600" '
-               f'letter-spacing="1.1">{html.escape(t["beyond"].upper())}</text>')
+    out.append(f'<text class="stage" x="{bx + 2}" y="{by - 10}" font-size="15" font-weight="700">'
+               f'{html.escape(t["beyond"])}</text>')
     # edges first, so the boxes sit on top
     labels = []
     for i, e in enumerate(data["edges"]):
@@ -257,40 +282,40 @@ def svg(data, nodes, lang, focus=None, theme=None):
         dash = ' stroke-dasharray="5 5"' if e["status"] != "live" else ""
         marker = "ah-on" if on else "ah"
         what = e["what"][lang]
-        lw = len(what) * 6.3 + 14
+        lw = len(what) * 6.6 + 16
         if room == "side":  # a short vertical arrow: the label sits beside it
             lx = mid[0] + 8
             lbl = (f'<g class="lbl"><rect x="{lx:.1f}" y="{mid[1] - 10:.1f}" width="{lw:.1f}" height="20" rx="10"/>'
-                   f'<text x="{lx + lw / 2:.1f}" y="{mid[1] + 4:.1f}" text-anchor="middle" font-size="11.5" '
+                   f'<text x="{lx + lw / 2:.1f}" y="{mid[1] + 4:.1f}" text-anchor="middle" font-size="13" '
                    f'font-weight="600">{html.escape(what)}</text></g>')
         elif room < lw + 8:  # no room between the boxes: the panel and the cards name it instead
             lbl = ""
         else:
             lbl = (f'<g class="lbl"><rect x="{mid[0] - lw / 2:.1f}" y="{mid[1] - 10:.1f}" width="{lw:.1f}" '
                    f'height="20" rx="10"/><text x="{mid[0]:.1f}" y="{mid[1] + 4:.1f}" text-anchor="middle" '
-                   f'font-size="11.5" font-weight="600">{html.escape(what)}</text></g>')
+                   f'font-size="13" font-weight="600">{html.escape(what)}</text></g>')
         out.append(f'<g class="{cls}" data-from="{e["from"]}" data-to="{e["to"]}" data-status="{e["status"]}">'
                    f'<path d="{d}" fill="none" stroke-width="1.6"{dash} marker-end="url(#{marker})"/></g>')
         labels.append((cls, e, lbl))
     for nid, n in nodes.items():
         x, y, w, h = box(n)
         on = focus and nid in near
-        cls = "node" + (" eng" if n.get("engine") else "") + (" on" if focus == nid else "") + \
+        cls = f"node l-{look.line_of(nid)}" + (" eng" if n.get("engine") else "") + (" on" if focus == nid else "") + \
             (" dim" if focus and not on else "")
         g = n.get("group", "own")
         name = html.escape(n["short"])
         if n.get("engine"):
             line = html.escape(t["engine_line"].format(n=len(users)))
-            body = (f'<rect class="card" x="{x}" y="{y}" width="{w}" height="{h}" rx="16" stroke-width="1"/>'
-                    f'<rect class="g-engine" x="{x}" y="{y + 12}" width="4" height="{h - 24}" rx="2"/>'
-                    f'<text class="t1" x="{x + 20}" y="{y + 34}" font-size="15" font-weight="650">{name}</text>'
-                    f'<text class="t2" x="{x + 112}" y="{y + 34}" font-size="13.5">{line}</text>')
+            body = (f'<rect class="card" x="{x}" y="{y}" width="{w}" height="{h}" rx="8" stroke-width="1.5"/>'
+                    f'{stop(x + 22, y + h / 2, "engine")}'
+                    f'<text class="t1" x="{x + 40}" y="{y + 34}" font-size="17" font-weight="700">{name}</text>'
+                    f'<text class="t2" x="{x + 134}" y="{y + 34}" font-size="15">{line}</text>')
         else:
-            body = (f'<rect class="card" x="{x}" y="{y}" width="{w}" height="{h}" rx="14" stroke-width="1"'
+            body = (f'<rect class="card" x="{x}" y="{y}" width="{w}" height="{h}" rx="8" stroke-width="1.5"'
                     f'{DASH if g == "beyond" else ""}/>'
-                    f'<rect class="g-{g}" x="{x}" y="{y + 12}" width="4" height="{h - 24}" rx="2"/>'
-                    f'<text class="t1" x="{x + 18}" y="{y + 27}" font-size="14.5" font-weight="650">{name}</text>'
-                    f'<text class="t2" x="{x + 18}" y="{y + 46}" font-size="11.5">{html.escape(nid)}</text>')
+                    f'{stop(x + 19, y + 22, g)}'
+                    f'<text class="t1" x="{x + 34}" y="{y + 27}" font-size="15" font-weight="700">{name}</text>'
+                    f'<text class="t2" x="{x + 12}" y="{y + 49}" font-size="13">{html.escape(nid)}</text>')
             if nid in users:
                 body += (f'<circle class="dot" cx="{x + w - 14}" cy="{y + h - 13}" r="3.5">'
                          f'<title>excel-twin</title></circle>')
@@ -334,7 +359,7 @@ def card(data, nodes, n, lang):
         stage = t["stage_engine"]
     elif n.get("group") == "beyond":
         stage = t["beyond"]
-    g = n.get("group", "own")
+    status = data["statuses"][n["status"]["level"]][lang]
     links = [f'<a href="{REPO}/{nid}">{t["repo"]}</a>']
     if n.get("site"):
         links.append(f'<a href="{n["site"]}">{t["live"]}</a>')
@@ -343,9 +368,9 @@ def card(data, nodes, n, lang):
         if lang == "it" and (ROOT / c.replace(".html", "-it.html")).exists():
             c = c.replace(".html", "-it.html")
         links.append(f'<a href="../{c}">{t["case"]}</a>')
-    return (f'<article class="card g-{g}" id="{nid}" data-id="{nid}">'
-            f'<p class="tag">{html.escape(stage)}</p>'
-            f'<h3>{html.escape(n["short"])} <span class="rid">{html.escape(nid)}</span></h3>'
+    return (f'<article class="card l-{look.line_of(nid)}" id="{nid}" data-id="{nid}">{look.cover(nid)}'
+            f'<h3>{html.escape(n["short"])}</h3>'
+            f'<p class="tag">{html.escape(stage)}<span class="status" title="{html.escape(n["status"][lang])}">{html.escape(status)}</span></p>'
             f'<p class="q">{html.escape(n["question"][lang])}</p>'
             f'<p class="fig">{html.escape(n["figure"][lang])}</p>'
             f'<div class="two"><div><h4>{t["alone"]}</h4><p>{html.escape(n["alone"][lang])}</p></div>'
@@ -355,91 +380,62 @@ def card(data, nodes, n, lang):
             f'<p class="links">{" · ".join(links)}</p></article>')
 
 
-CSS = """
-:root{--paper:#ffffff;--paper-2:#f5f5f7;--surface:#ffffff;--ink:#1d1d1f;--ink-soft:#424245;--muted:#6e6e73;--line:#e8e8ed;
---line-strong:#d2d2d7;--edge:#86868b;--accent:#0066cc;--org:#0071e3;--europe:#5e5ce6;--own:#8e8e93;--accent-wash:#eef5fd;
---glow:none;--shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.07);
---font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
---display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#000000;--paper-2:#0b0c0f;--surface:#15171c;--ink:#f5f5f7;
---ink-soft:#c7c9d1;--muted:#8b8f9a;--line:#23262e;--line-strong:#343844;--edge:#6b7080;--accent:#4f8cff;--org:#4f8cff;--europe:#8b5cf6;
---own:#8b8f9a;--accent-wash:#101b33;--shadow:none;color-scheme:dark;
---glow:radial-gradient(55% 70% at 90% 0%,rgba(79,140,255,.25),transparent 70%),radial-gradient(40% 60% at 100% 35%,rgba(139,92,246,.2),transparent 70%)}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);background-image:var(--glow);background-repeat:no-repeat;color:var(--ink);
-font:400 17px/1.55 var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
-a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.top{display:flex;justify-content:space-between;gap:16px;padding:22px 0 0;font-size:14px;color:var(--muted)}
-.top nav{display:flex;gap:18px;flex-wrap:wrap}.top a{color:var(--muted)}
-header{padding:56px 0 18px}
-.eyebrow{font:600 13px/1.4 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:0}
-h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(34px,5.6vw,58px);line-height:1.05;letter-spacing:-.035em;margin:12px 0 18px;max-width:17em}
-.lede{font-size:20px;line-height:1.5;color:var(--ink-soft);max-width:46em;margin:0}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:34px 0 0;padding:0;list-style:none}
-.facts li{background:var(--paper-2);border-radius:18px;padding:18px 20px}
-.facts b{display:block;font:700 34px/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .facts b{background:linear-gradient(100deg,#fff 0%,#9cc0ff 60%,#b79cff 100%);
--webkit-background-clip:text;background-clip:text;color:transparent}}
-.facts span{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.4}
-section{padding:40px 0 0}
-h2{font-size:28px;margin:0 0 16px}
-.board{background:var(--paper-2);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--shadow)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 10px;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
-.legend li{display:flex;align-items:center;gap:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px}
-.legend .dash{width:22px;height:0;border-top:2px dashed var(--edge);border-radius:0}
-.legend .dotk{width:8px;height:8px;border-radius:50%;background:var(--org)}
+CSS = look.BASE + """
+section{padding:56px 0 0}
+h2{font-size:32px;margin:0 0 18px}
+.key{flex:none;vertical-align:-3px}.key .hole{fill:var(--paper)}
+"""+ STOP_CSS + """
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px;padding:0;list-style:none;color:var(--ink-soft)}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend .dotk{width:9px;height:9px;border-radius:50%;background:var(--muted)}
 svg.map{display:block;width:100%;height:auto}
 svg.map .stage{fill:var(--muted)}
 svg.map .node rect.card{fill:var(--surface);stroke:var(--line-strong);transition:stroke .15s}
-svg.map .eng rect.card{fill:var(--paper)}
-svg.map .t1{fill:var(--ink)}svg.map .t2{fill:var(--muted)}
-svg.map .g-org,svg.map .dot,svg.map .g-engine{fill:var(--org)}svg.map .g-europe{fill:var(--europe)}
-svg.map .g-own,svg.map .g-beyond{fill:var(--own)}
-svg.map .edge path{stroke:var(--edge);transition:opacity .15s}
-svg.map #ah path{fill:var(--edge)}svg.map #ah-on path{fill:var(--org)}
+svg.map .hole{fill:var(--surface)}
+svg.map .t1{fill:var(--ink)}svg.map .t2,svg.map .dot{fill:var(--muted)}
+svg.map .edge path{stroke:var(--muted);transition:opacity .15s}
+svg.map #ah path{fill:var(--muted)}svg.map #ah-on path{fill:var(--accent)}
 svg.map .bundle{display:none}svg.map .bundle.on{display:inline}svg.map .lbl{display:none}svg.map .lbl rect{fill:var(--paper)}svg.map .lbl text{fill:var(--ink)}
-svg.map .node{cursor:pointer;transition:opacity .15s}svg.map .node:hover rect.card,svg.map .node:focus rect.card{stroke:var(--org)}
-svg.map .node:focus{outline:none}svg.map .node:focus-visible rect.card{stroke-width:2.5}
+svg.map .node{cursor:pointer;transition:opacity .15s}
+svg.map .node:hover rect.card,svg.map .node:focus rect.card,svg.map .node.sel rect.card{stroke:var(--c);stroke-width:4}
+svg.map .node:focus{outline:none}svg.map .node:focus-visible rect.card{stroke:var(--accent)}
 svg.map.focused .node:not(.near){opacity:.25}svg.map.focused .edge:not(.on){opacity:.1}
-svg.map .edge.on path{stroke:var(--org);stroke-width:2.2}svg.map .edge.on .lbl{display:inline}
-svg.map .node.sel rect.card{stroke:var(--org);stroke-width:2.2}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 22px;margin:14px 2px 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
-.how li::before{content:"·";color:var(--accent);font-weight:700;margin-right:8px}
-#panel{margin-top:18px}#panel .hint{color:var(--muted);margin:6px 2px}
-.mobile{display:none;color:var(--muted);font-size:15px}
-@media (max-width:760px){.board svg.map,.board .legend,.board .how{display:none}.mobile{display:block;margin:0}#panel{display:none}}
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.why div{background:var(--paper-2);border-radius:18px;padding:18px 20px}.why b{display:block;font:650 19px/1.25 var(--display);margin-bottom:6px}
-.why p{margin:0;color:var(--ink-soft);font-size:15.5px}
-@media (max-width:760px){.why{grid-template-columns:1fr}}
-.groups{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:15px;color:var(--ink-soft)}
-.groups li{display:block;padding-left:22px;position:relative}.groups b{color:var(--ink)}
-.groups i{position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:4px}
-.stage-h{font:650 13px/1.3 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
-.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px 16px;scroll-margin-top:20px}
-.card::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:4px;border-radius:0 3px 3px 0;background:var(--own)}
-.card.g-org::before,.card.g-engine::before{background:var(--org)}.card.g-europe::before{background:var(--europe)}
-.card:target,.card.sel{border-color:var(--org);box-shadow:0 0 0 1px var(--org)}
-.card .tag{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
-.card h3{font-size:21px;line-height:1.2}.card .rid{display:block;margin-top:2px;font:500 12.5px/1.3 ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);letter-spacing:0}
-.card .q{margin:12px 0 4px;font-weight:600;font-size:16.5px}
-.card .fig{margin:0 0 12px;color:var(--ink-soft);font-size:15px}
-.card h4{margin:0 0 4px;font:650 12px/1.3 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.card .two,.card .flows{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}
-.card .two p{margin:0;font-size:14.5px;color:var(--ink-soft)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:12px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--ink);line-height:1.3}
-.chip small{font-weight:400;color:var(--muted);font-size:11.5px}.chip.coming{border-style:dashed}
-.chip:hover{border-color:var(--org);text-decoration:none}
-.none{font-size:13.5px;color:var(--muted)}
-.card .links{margin:4px 0 0;font-size:14.5px;font-weight:600}
-@media (max-width:520px){.cards{grid-template-columns:1fr}.card .two,.card .flows{grid-template-columns:1fr;gap:10px}}
-footer{margin:56px 0 0;padding:20px 0 48px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
-@media print{.board{box-shadow:none}#panel{display:none}}
+svg.map .edge.on path{stroke:var(--accent);stroke-width:2.4}svg.map .edge.on .lbl{display:inline}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 28px;margin:18px 0 0;padding:0;list-style:none;font-size:16px;color:var(--muted)}
+#panel{margin-top:24px}#panel .hint{color:var(--ink-soft);font-weight:600;margin:0}
+#panel .card{max-width:760px}#panel .card>img{display:none}
+.mobile{display:none;margin:0;color:var(--ink-soft)}
+@media (max-width:760px){.board svg.map,.board .legend,.board .how,#panel{display:none}.mobile{display:block}}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.why b{display:block;font-size:21px;margin-bottom:6px}
+.why p{margin:0;color:var(--ink-soft)}
+@media (max-width:760px){.why{grid-template-columns:1fr;gap:18px}}
+.groups{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;color:var(--ink-soft)}
+.groups li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start}.groups .key{margin-top:4px}.groups b{color:var(--ink)}
+.statuses{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;align-items:baseline}
+.statuses dd{margin:0;color:var(--ink-soft)}
+@media (max-width:760px){.statuses{grid-template-columns:1fr;gap:4px}.statuses dd{margin-bottom:12px}}
+.status{display:inline-block;border:1.5px solid var(--line-strong);border-radius:999px;padding:1px 10px;font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
+.stage-h{font-size:24px;margin:36px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:40px 28px}
+.card{scroll-margin-top:20px}
+.card>img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:14px}
+.card:target>img{outline:5px solid var(--c);outline-offset:4px}
+.card h3{font-size:23px;position:relative;padding-left:30px}
+.card h3::before{content:"";position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:50%;border:5px solid var(--c)}
+.card .tag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:8px 0 0;color:var(--muted);font-size:16px}
+.card .q{margin:12px 0 4px;font-weight:600;font-size:18px;line-height:1.35}
+.card .fig{margin:0 0 14px;color:var(--ink-soft)}
+.card h4{margin:0 0 4px;font-size:16px}
+.card .two,.card .flows{display:grid;gap:12px;margin-bottom:14px}
+.card .two p{margin:0;font-size:16px;color:var(--ink-soft)}
+#panel .card .two,#panel .card .flows{grid-template-columns:1fr 1fr;gap:24px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 14px}
+.chip{font-weight:600;font-size:16px}.chip small{font-weight:400;color:var(--muted);font-size:15px;margin-left:5px}
+.none{font-size:16px;color:var(--muted)}
+.card .links{margin:4px 0 0;font-weight:600}
+@media (max-width:400px){.cards{grid-template-columns:1fr}}
+@media print{#panel{display:none}}
 """
 
 JS = """
@@ -493,15 +489,16 @@ def page(data, nodes, lang):
     fact_labels[3] = f'{fact_labels[3]} {len(org_users) + 1} {t["facts_tail"]}'
     facts_html = "".join(f"<li><b>{v}</b><span>{html.escape(lbl)}</span></li>" for v, lbl in zip(facts, fact_labels))
     g = data["groups"]
-    legend = (f'<li><i style="background:var(--org)"></i>{t["legend"]["org"]}</li>'
-              f'<li><i style="background:var(--europe)"></i>{t["legend"]["europe"]}</li>'
-              f'<li><i style="background:var(--own)"></i>{t["legend"]["own"]}</li>'
-              f'<li><i class="dash"></i>{t["legend"]["coming"]}</li>'
-              f'<li><i class="dotk"></i>excel-twin</li>')
+    legend = "".join(f'<li>{key(k)}{html.escape(t["legend"][k])}</li>' for k in ("org", "europe", "own"))
+    if len(live) < len(data["edges"]):
+        legend += f'<li>{html.escape(t["legend"]["coming"])}</li>'
+    legend += '<li><i class="dotk"></i>excel-twin</li>'
     how = "".join(f"<li>{html.escape(x)}</li>" for x in t["how_items"])
     why = "".join(f"<div><b>{html.escape(a)}</b><p>{html.escape(b)}</p></div>" for a, b in t["why_items"])
-    groups_note = "".join(f'<li><i style="background:var(--{k if k != "own" else "own"})"></i>'
-                          f'<b>{html.escape(v[lang])}.</b> {html.escape(v["note"][lang])}</li>' for k, v in g.items())
+    groups_note = "".join(f'<li>{key(k)}<span><b>{html.escape(v[lang])}.</b> {html.escape(v["note"][lang])}</span></li>' for k, v in g.items())
+    used = {n["status"]["level"] for n in nodes.values()}
+    statuses = "".join(f'<dt><span class="status">{html.escape(v[lang])}</span></dt><dd>{html.escape(v["means"][lang])}</dd>'
+                       for k, v in data["statuses"].items() if k in used)
     lists = []
     order = [(s[lang], [n for n in nodes.values() if n.get("stage") == s["id"]]) for s in data["stages"]]
     order.append((t["stage_engine"], [n for n in nodes.values() if n.get("engine")]))
@@ -526,24 +523,22 @@ def page(data, nodes, lang):
 <meta property="og:description" content="{html.escape(t["desc"])}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/map/img/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+{look.og()}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3C/svg%3E">
+{look.ICON}
 <style>{CSS}</style>
 </head>
 <body>
-<div class="wrap">
+<header class="band"><div class="wrap">
 <div class="top"><nav><a href="../">{t["home"]}</a><a href="../cases/">{t["cases"]}</a>
 <a href="../cases/one-organisation{"" if lang == "en" else "-it"}.html">{t["story"]}</a></nav>
 <a href="{other}" hreflang="{"it" if lang == "en" else "en"}">{t["lang"]}</a></div>
-<header>
-<p class="eyebrow">{html.escape(t["eyebrow"])}</p>
 <h1>{html.escape(t["h1"])}</h1>
 <p class="lede">{html.escape(t["lede"])}</p>
 <ul class="facts">{facts_html}</ul>
-</header>
-<section aria-label="{html.escape(t["eyebrow"])}">
+</div></header>
+<main class="wrap">
+<section aria-label="{html.escape(t["title"].split(" · ")[0])}">
 <div class="board">
 <ul class="legend">{legend}</ul>
 {svg(data, nodes, lang)}
@@ -559,12 +554,13 @@ def page(data, nodes, lang):
 </section>
 <section>
 <h2>{html.escape(t["list"])}</h2>
+<dl class="statuses">{statuses}</dl>
 {"".join(lists)}
 </section>
 <footer>{html.escape(t["foot"].format(d=data["as_of"][lang]))}
 <a href="https://github.com/D0M3N1C0X/d0m3n1c0x.github.io/blob/main/map/portfolio.json">portfolio.json</a>
 {html.escape(t["foot2"])}</footer>
-</div>
+</main>
 <script type="application/json" id="portfolio">{json.dumps(slim, ensure_ascii=False)}</script>
 <script>{JS}</script>
 </body>

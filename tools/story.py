@@ -12,6 +12,7 @@ is copied from that repository's README or report as published on AS_OF.
 import html
 from pathlib import Path
 
+import look
 from cases import CSS, REPO, SITE
 
 AS_OF = {"en": "16 December 2026", "it": "16 dicembre 2026"}
@@ -171,19 +172,24 @@ def page(lang: str) -> str:
     e = lambda s: html.escape(s, quote=True)  # noqa: E731
     other = "one-organisation-it.html" if lang == "en" else "one-organisation.html"
     steps = "".join(
-        f'<a class="item" href="{e(url)}"><small>{i}. {e(when)} · {e(repo)}</small><strong>{e(q)}</strong>'
-        f"<span>{e(a)}</span></a>" for i, (when, q, repo, a, url) in enumerate(STEPS[lang], 1))
+        f'<li class="l-{look.line_of(repo)}"><a href="{e(url)}"><small>{e(when)}, {e(repo)}</small><strong>{e(q)}</strong>'
+        f"<span>{e(a)}</span></a></li>" for when, q, repo, a, url in STEPS[lang])
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(t['title'])} · Domenico Perroni</title>
 <meta name="description" content="{e(t['lede'])}">
+{look.og()}
+{look.ICON}
 <style>{CSS}</style></head>
-<body><main class="page">
-<div class="top"><span>{e(t['kind'])} · Domenico Perroni</span>
-<span class="web"><a href="./">{e(t['all'])}</a> · <a href="{other}" hreflang="{'it' if lang == 'en' else 'en'}">{t['other']}</a></span></div>
-<h1>{e(t['title'])}</h1>
-<p class="client">{e(t['lede'])}</p>
-<div class="list">{steps}</div>
+<body>
+<header class="band"><div class="page">
+<div class="top"><span class="kind">{e(t['kind'])} · Domenico Perroni</span>
+<span class="web"><a href="../">Portfolio</a> · <a href="./">{e(t['all'])}</a> · <a href="{other}" hreflang="{'it' if lang == 'en' else 'en'}">{t['other']}</a></span></div>
+<h1 style="margin-top:36px">{e(t['title'])}</h1>
+<p class="lede">{e(t['lede'])}</p>
+</div></header>
+<main class="page">
+<ol class="year">{steps}</ol>
 <p class="check">{e(t['note'])} <a href="{REGISTER}">{e(t['register'])}</a>.</p>
 <p class="foot">{t['foot']} {AS_OF[lang]}. <a href="{SITE}/">d0m3n1c0x.github.io</a></p>
 </main></body></html>

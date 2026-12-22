@@ -38,6 +38,10 @@ less motion gets a still picture. Type is [Cabin](https://github.com/impallari/C
 [Archivo](https://github.com/Omnibus-Type/Archivo), both under the SIL Open Font License, cut down to the characters
 in use. Florence's streets and river are © OpenStreetMap contributors (ODbL).
 
+The pages built here (`map/`, `try/`, `cases/`) share the same look through `tools/look.py`: each project keeps the
+colour of its line. Each card on the home page also carries a label, *synthetic demo*, *public-data study* or
+*prototype*, which has to match the status in `map/portfolio.json` and at the top of the project's README.
+
 ## The tools page
 
 `try/` ([live](https://d0m3n1c0x.github.io/try/), [italiano](https://d0m3n1c0x.github.io/try/it.html)) gathers
