@@ -5,7 +5,6 @@ the screenshots into an animated WebP, and the strongest frame is saved as a sti
 
     .venv/bin/python tools/record.py            # all scenes
     .venv/bin/python tools/record.py vimeo      # one scene
-    .venv/bin/python tools/record.py og         # the link preview only
 """
 import io
 import sys
@@ -189,20 +188,9 @@ def record(name: str, browser) -> None:
     print(f"{name}: {len(frames)} frames, {(OUT / f'{name}.webp').stat().st_size / 1024:.0f} KB")
 
 
-def social_card(browser) -> None:
-    """The link preview: the top of this page at 1200 x 630, in light mode."""
-    page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1, color_scheme="light")
-    page.goto((OUT.parent / "index.html").as_uri(), wait_until="networkidle")
-    page.add_style_tag(content="main, footer, .links { display: none; } body { height: 630px; display: flex; align-items: center; }"
-                       " header { padding: 0 48px; } .lede { font-size: 21px; }")
-    page.screenshot(path=OUT / "og.png")
-    page.close()
-    print("og: 1200 x 630")
-
-
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome")
-        for name in sys.argv[1:] or [*SCENES, "og"]:
-            social_card(browser) if name == "og" else record(name, browser)
+        for name in sys.argv[1:] or SCENES:
+            record(name, browser)
         browser.close()

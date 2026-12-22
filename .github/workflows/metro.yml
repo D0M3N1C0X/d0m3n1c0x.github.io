@@ -1,0 +1,38 @@
+name: metro
+
+# The map in index.html and site-assets/map.svg are drawn by brand/metro. This checks that they are up to date and,
+# every Monday, that the words and the drawings still match the data in the repositories.
+on:
+  push:
+    branches: [main]
+    paths: ["brand/metro/**", "index.html", "site-assets/map.svg", "tools/metro_*.py", ".github/workflows/metro.yml"]
+  pull_request:
+    paths: ["brand/metro/**", "index.html", "site-assets/map.svg", "tools/metro_*.py", ".github/workflows/metro.yml"]
+  schedule:
+    - cron: "37 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: site
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: The map on the page is the one brand/metro draws
+        run: python site/tools/metro_check.py
+      - name: The numbers are the ones in the repositories
+        run: |
+          for repo in $(python site/tools/metro_check.py --repositories); do
+            git clone --quiet --depth 1 "https://github.com/D0M3N1C0X/$repo" "$repo"
+          done
+          python site/tools/metro_data.py --check

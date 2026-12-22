@@ -1,0 +1,210 @@
+{
+  "owner": "Domenico Perroni",
+  "tagline": "I build the analysis that HR decisions run on",
+  "lines": {
+    "people": {
+      "name": "People",
+      "background": "#2440C8",
+      "ink": "#fff",
+      "tint": "#A9BCFF",
+      "track": "#5B7CFF",
+      "stops": ["engagement-survey-analytics", "hr-people-analytics", "retention-uplift"]
+    },
+    "eu-rules": {
+      "name": "EU rules",
+      "background": "#6A3192",
+      "ink": "#fff",
+      "tint": "#DDBDF5",
+      "track": "#B06BE8",
+      "stops": ["hr-people-analytics", "ai-act-hr-readiness-kit", "pay-transparency-readiness-kit", "job-architecture-and-levelling"]
+    },
+    "pay": {
+      "name": "Pay",
+      "background": "#0B5D4B",
+      "ink": "#fff",
+      "tint": "#7FE0BE",
+      "track": "#1FC48F",
+      "stops": ["where-pay-transparency-bites", "pay-transparency-readiness-kit", "equal-value-pay-ranges", "controlli-cedolini"]
+    },
+    "budget": {
+      "name": "Budget and planning",
+      "background": "#F2B41B",
+      "ink": "#14181d",
+      "tint": "#fff3cf",
+      "track": "#FFC22E",
+      "stops": ["controlli-cedolini", "workforce-cost-model", "strategic-workforce-plan", "recruiting-funnel-analytics"]
+    },
+    "hiring": {
+      "name": "Hiring",
+      "background": "#D7261E",
+      "ink": "#fff",
+      "tint": "#FFC9C2",
+      "track": "#FF4B3E",
+      "stops": ["recruiting-funnel-analytics", "job-search-agent"]
+    },
+    "tools": {
+      "name": "Tools and business",
+      "background": "#14181d",
+      "ink": "#fff",
+      "tint": "#8b97a5",
+      "track": "#ffffff",
+      "stops": ["vimeo-growth-case", "excel-twin", "hr-people-analytics"]
+    },
+    "history": {
+      "name": "History",
+      "background": "#D9C7A8",
+      "ink": "#14181d",
+      "tint": "#6B5238",
+      "track": "#E3C79B",
+      "stops": ["pompei-stratificata", "firenze-1216-citta"]
+    }
+  },
+  "stations": {
+    "engagement-survey-analytics": {
+      "name": "Engagement",
+      "line": "people",
+      "at": [280, 480],
+      "result": "7% to 15% quit",
+      "title": ["Do unhappy", "teams lose", "more people?"],
+      "text": ["15 of 100 people quit the", "lowest-scoring teams in a", "year, 7 of 100 the highest"]
+    },
+    "hr-people-analytics": {
+      "name": "People analytics",
+      "line": "people",
+      "at": [460, 480],
+      "result": "77 of 100 stay",
+      "title": ["Why people", "leave,", "and when"],
+      "text": ["77 of 100 hires are still here", "after a year, 65 after three"]
+    },
+    "retention-uplift": {
+      "name": "Retention",
+      "line": "people",
+      "at": [640, 670],
+      "result": "115 can be kept",
+      "title": ["Whom would", "a stay plan", "keep?"],
+      "text": ["115 of 3,443 people leave", "without it and stay with it"]
+    },
+    "ai-act-hr-readiness-kit": {
+      "name": "AI Act",
+      "titleSize": 69,
+      "line": "eu-rules",
+      "at": [640, 290],
+      "result": "7 of 12 high-risk",
+      "title": ["Which HR tools", "fall under", "the AI Act?"],
+      "text": ["Of 12 systems, one has to", "stop now and seven are", "high-risk"]
+    },
+    "pay-transparency-readiness-kit": {
+      "name": "Pay transparency",
+      "line": "pay",
+      "at": [820, 100],
+      "result": "12 of 28 to fix",
+      "title": ["Is your pay", "ready for the", "EU directive?"],
+      "text": ["12 of 28 pay categories have", "to be justified or put right"]
+    },
+    "job-architecture-and-levelling": {
+      "name": "Job levels",
+      "line": "eu-rules",
+      "at": [1000, 100],
+      "result": "36 roles, 7 grades",
+      "title": ["Which jobs", "are worth", "the same?"],
+      "text": ["36 roles fall into 7 grades", "of equal value"]
+    },
+    "where-pay-transparency-bites": {
+      "name": "Pay gaps in Europe",
+      "line": "pay",
+      "at": [640, 100],
+      "result": "22 of 27 wider",
+      "title": ["Pay gaps are", "wider than", "they look"],
+      "text": ["In 22 of 27 countries the gap", "inside sectors is wider", "than the headline"]
+    },
+    "equal-value-pay-ranges": {
+      "name": "Pay ranges",
+      "line": "pay",
+      "at": [1000, 290],
+      "result": "824 below range",
+      "title": ["One pay range", "for work of", "equal value"],
+      "text": ["Seven grades in Italy, priced", "on Eurostat data, with every", "person placed"]
+    },
+    "controlli-cedolini": {
+      "name": "Payslips",
+      "line": "pay",
+      "at": [820, 480],
+      "result": "69 of 69 found",
+      "title": ["Catch payslip", "errors before", "payday"],
+      "text": ["69 planted errors in 182", "payslips and their tax forms:", "all found, no false alarms"]
+    },
+    "workforce-cost-model": {
+      "name": "People budget",
+      "line": "budget",
+      "at": [1000, 480],
+      "result": "€192.9M",
+      "title": ["What will", "people cost", "next year?"],
+      "text": ["€192.9M in the base case,", "somewhere from €184.4M", "to €207.0M"]
+    },
+    "strategic-workforce-plan": {
+      "name": "Workforce plan",
+      "line": "budget",
+      "at": [1180, 480],
+      "result": "2,418 stay",
+      "title": ["Who stays,", "and who", "to hire"],
+      "text": ["Without hiring, 3,443 people", "today become 2,418", "in three years"]
+    },
+    "recruiting-funnel-analytics": {
+      "name": "Recruiting funnel",
+      "line": "hiring",
+      "at": [1000, 670],
+      "result": "859 of 34,819",
+      "title": ["Where", "candidates", "are lost"],
+      "text": ["34,819 applications,", "859 people hired"]
+    },
+    "job-search-agent": {
+      "name": "Abroadway",
+      "line": "hiring",
+      "at": [820, 670],
+      "result": "307 employers",
+      "title": ["Abroadway", "finds you a", "job abroad"],
+      "text": ["Real jobs from 307 European", "employers, and what each", "salary is really worth"]
+    },
+    "excel-twin": {
+      "name": "excel-twin",
+      "line": "tools",
+      "at": [280, 670],
+      "result": "34.24 or 34.25",
+      "title": ["Same", "number,", "two answers"],
+      "text": ["excel-twin proves a", "spreadsheet matches the", "Python model behind it"]
+    },
+    "vimeo-growth-case": {
+      "name": "Vimeo",
+      "line": "tools",
+      "at": [100, 670],
+      "result": "120× per account",
+      "title": ["Where Vimeo’s", "next dollar", "comes from"],
+      "text": ["An Enterprise account pays", "about 120 times a", "Self-Serve one"]
+    },
+    "pompei-stratificata": {
+      "name": "Pompeii",
+      "line": "history",
+      "at": [100, 290],
+      "result": "5 m of deposit",
+      "title": ["Pompeii never", "vanished"],
+      "text": ["About 5 metres of pumice and", "ash left the upper floors", "showing. Herculaneum got 20."]
+    },
+    "firenze-1216-citta": {
+      "name": "Florence 1216",
+      "credit": "Streets and river © OpenStreetMap contributors",
+      "line": "history",
+      "at": [280, 290],
+      "result": "Easter morning",
+      "title": ["Walk Florence", "on Easter", "morning, 1216"],
+      "text": ["The city inside the walls", "of 1172–75, on the day of", "the Buondelmonte murder"]
+    },
+    "spinwall": {
+      "name": "Spinwall",
+      "line": "tools",
+      "at": [100, 480],
+      "result": "on your device",
+      "title": ["Flip through", "the albums", "you love"],
+      "text": ["No account and no server:", "everything stays on", "your device"]
+    }
+  }
+}
