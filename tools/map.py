@@ -23,6 +23,8 @@ REPO = "https://github.com/D0M3N1C0X"
 START = "<!-- portfolio-map:start"
 DASH = ' stroke-dasharray="4 4"'
 END = "<!-- portfolio-map:end -->"
+STATUS_START = "<!-- portfolio-status:start"
+STATUS_END = "<!-- portfolio-status:end -->"
 
 # Layout of the drawing, in SVG units: five columns (pay takes two), three rows, the engine underneath.
 X0, COLW, NODE_W, NODE_H = 28, 240, 208, 62
@@ -125,6 +127,9 @@ def load():
     for u in data["engine"]["users"]:
         if u not in nodes:
             sys.exit(f"engine user is not on the map: {u}")
+    for nid, n in nodes.items():
+        if n.get("status", {}).get("level") not in data["statuses"]:
+            sys.exit(f"{nid}: status level missing or not one of {', '.join(data['statuses'])}")
     return data, nodes
 
 
@@ -610,6 +615,29 @@ def readme_block(data, nodes, nid):
 {END}"""
 
 
+def status_block(data, nodes, nid):
+    """How far the project has been tested, in one line above the README's first section."""
+    s = nodes[nid]["status"]
+    return (f"{STATUS_START} · generated from d0m3n1c0x.github.io/map/portfolio.json by tools/map.py; edit there, not here -->\n"
+            f"> **Status: {data['statuses'][s['level']]['en']}.** {s['en']} Last checked: {s['checked']['en']}.\n"
+            f"{STATUS_END}")
+
+
+def apply_status(readme: Path, block: str) -> str:
+    text = readme.read_text(encoding="utf-8")
+    if STATUS_START in text:
+        new = re.sub(re.escape(STATUS_START) + r".*?" + re.escape(STATUS_END), lambda _: block, text, flags=re.S)
+    else:
+        first = re.search(r"^## ", text, flags=re.M)
+        if not first:
+            return "no section to put it above"
+        new = text[:first.start()] + block + "\n\n" + text[first.start():]
+    if new == text:
+        return "unchanged"
+    readme.write_text(new, encoding="utf-8")
+    return "written"
+
+
 def apply_block(readme: Path, block: str) -> str:
     """Put the block in place of the old one, or of the hand-written 'More from the same portfolio' list."""
     text = readme.read_text(encoding="utf-8")
@@ -659,7 +687,8 @@ def main():
             if not readme.exists():
                 print(f"  {nid}: no clone at {readme.parent}")
                 continue
-            print(f"  {nid}: {apply_block(readme, readme_block(data, nodes, nid))}")
+            print(f"  {nid}: {apply_block(readme, readme_block(data, nodes, nid))}, "
+                  f"status {apply_status(readme, status_block(data, nodes, nid))}")
 
 
 if __name__ == "__main__":
