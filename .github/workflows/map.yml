@@ -5,9 +5,9 @@ name: map
 on:
   push:
     branches: [main]
-    paths: ["map/**", "tools/map.py", "tools/map_check.py", ".github/workflows/map.yml"]
+    paths: ["map/**", "tools/map.py", "tools/look.py", "brand/metro/**", "tools/map_check.py", ".github/workflows/map.yml"]
   pull_request:
-    paths: ["map/**", "tools/map.py", "tools/map_check.py", ".github/workflows/map.yml"]
+    paths: ["map/**", "tools/map.py", "tools/look.py", "brand/metro/**", "tools/map_check.py", ".github/workflows/map.yml"]
   schedule:
     - cron: "17 6 * * 1"   # every Monday: another repository may have moved a pin
   workflow_dispatch:

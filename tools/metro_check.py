@@ -32,7 +32,13 @@ def main():
             problems.append(f"index.html has no card for {repo}, and the map links to it")
         if not (SITE / f"media/covers/{repo}.png").exists():
             problems.append(f"media/covers/{repo}.png is missing")
-    print("\n".join([*problems, "run .venv/bin/python tools/covers.py site"] if problems else ["the map is up to date"]))
+    portfolio = json.loads((SITE / "map/portfolio.json").read_text(encoding="utf-8"))
+    for node in portfolio["nodes"]:
+        label = portfolio["statuses"][node["status"]["level"]]["en"]
+        card = page.split(f'<article class="stop" id="{node["id"]}">', 1)[-1].split("</article>", 1)[0]
+        if f'<p class="status">{label}</p>' not in card:
+            problems.append(f"index.html: the label of {node['id']} is not “{label}”, as in map/portfolio.json")
+    print("\n".join([*problems, "run .venv/bin/python tools/covers.py site for a drawing; labels and cards are edited by hand"] if problems else ["the map and the labels are up to date"]))
     return 1 if problems else 0
 
 

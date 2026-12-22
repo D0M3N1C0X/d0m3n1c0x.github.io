@@ -5,9 +5,9 @@ name: try
 on:
   push:
     branches: [main]
-    paths: ["try/**", "map/portfolio.json", "tools/try.py", ".github/workflows/try.yml"]
+    paths: ["try/**", "map/portfolio.json", "tools/try.py", "tools/look.py", "brand/metro/**", ".github/workflows/try.yml"]
   pull_request:
-    paths: ["try/**", "map/portfolio.json", "tools/try.py", ".github/workflows/try.yml"]
+    paths: ["try/**", "map/portfolio.json", "tools/try.py", "tools/look.py", "brand/metro/**", ".github/workflows/try.yml"]
   workflow_dispatch:
 
 permissions:
