@@ -238,19 +238,23 @@
    "repo": "workforce-cost-model",
    "url": "https://d0m3n1c0x.github.io/workforce-cost-model/simulator/",
    "en": {
-    "name": "People cost simulator",
-    "what": "Next year's people cost month by month under leavers, hiring, pay review and currency, with the sentence for the CFO.",
+    "name": "People budget",
+    "what": "From your staff list to the year's budget, month by month and by department: raises, hires, leavers, scenarios, then actuals against the approved budget, with a Word note and an Excel workbook.",
     "example": "the sample company"
    },
    "it": {
-    "name": "Simulatore del costo del personale",
-    "what": "Il costo del personale dell'anno prossimo mese per mese con uscite, assunzioni, aumenti e cambio, con la frase per il CFO.",
+    "name": "Budget del personale",
+    "what": "Dall'elenco del personale al budget dell'anno, mese per mese e per reparto: aumenti, assunzioni, uscite, scenari, poi i consuntivi contro il budget approvato, con nota in Word e cartella Excel.",
     "example": "l'azienda di esempio"
    },
    "shot": {
     "from": "web",
-    "wait": "#kpis .s-kpi",
-    "top": "#kpis"
+    "click": [
+     "#sample",
+     "#line [data-v='budget']"
+    ],
+    "wait": "#view-budget .s-kpi",
+    "top": "#view-budget"
    }
   },
   {

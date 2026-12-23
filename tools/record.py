@@ -90,14 +90,15 @@ SCENES = {
         (lambda p: (p.click("#preset button[data-p='pTight']"), scroll_to("#h-ris", -20)(p)), 2400),
         (scroll_to("#tab-anni", -120), 2600),
     ], 2),
-    # the people-cost simulator: a hiring freeze against the base case, then the outlook and plan, then one employee
+    # the people budget tool on the sample company: the budget, the plan, the scenarios, the actuals
     "wcm-sim": ("https://d0m3n1c0x.github.io/workforce-cost-model/simulator/?lang=en", [
-        (nothing, 1200),
-        (lambda p: (p.click("#preset button[data-p='1']"), scroll_to("#kpis", -20)(p)), 2400),
-        (scroll_to("#h-mesi", -20), 2200),
-        (lambda p: (p.click("#viste button[data-v='piano']"), scroll_to("#h-piano", -20)(p)), 2600),
-        (lambda p: (p.click("#viste button[data-v='costo']"), scroll_to("#h-costo", -20)(p)), 2600),
-    ], 3),
+        (lambda p: p.wait_for_selector("#sample:enabled"), 1200),
+        (lambda p: (p.click("#sample"), p.wait_for_selector("#say", state="visible"),
+                    p.click("#line [data-v='budget']")), 3000),
+        (lambda p: p.click("#line [data-v='plan']"), 2400),
+        (lambda p: p.click("#line [data-v='scenarios']"), 2600),
+        (lambda p: p.click("#line [data-v='actuals']"), 2600),
+    ], 1),
     # the pay range finder: one role after another
     "ads": ("https://d0m3n1c0x.github.io/equal-value-pay-ranges/ads.html", [
         (nothing, 1600),

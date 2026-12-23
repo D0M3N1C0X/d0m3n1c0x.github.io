@@ -453,12 +453,12 @@ CASES = [
         "slug": "workforce-cost-model",
         "repo": "workforce-cost-model",
         "translation": "workforce-cost-model-it",
-        "media": ("wcm-sim", "The simulator: a hiring freeze against the base case, FY2027 month by month, the outlook "
-                             "after October with the hires the plan takes, and what one employee costs in four "
-                             "countries."),
+        "media": ("wcm-sim", "The people budget tool on the sample company: the year's budget month by month, the plan "
+                             "behind it, the four scenarios side by side and the actuals against the approved "
+                             "budget."),
         "tag": "HR & finance",
         "title": "What will next year's people cost be?",
-        "as_of": "25 November 2026",
+        "as_of": "23 December 2026",
         "client": "An employer in Milan, Kraków, Munich and Barcelona, four months into FY2027.",
         "question": "What does one person really cost in each country, why did last year overrun, what will next year "
                     "cost, and how far can that forecast be trusted?",
@@ -470,7 +470,8 @@ CASES = [
             "Put the forecast to the test: its rules run at every FY2026 month-end with only what was known then, "
             "against what happened, the last month carried forward and the budget; then an interval checked on the "
             "same runs before it was used.",
-            "Built a simulator for the budget meeting, with the cost of one employee in four countries.",
+            "Built a browser tool an employer runs on its own staff list: raises, hires and leavers become the year's "
+            "budget, then the actuals are read against it. No data leaves the computer.",
         ],
         "kpis": [("€9.9M", "over the FY2026 budget (5.6%), explained by volume"),
                  ("€192.9M", "FY2027 in the base case; 90% range €184.4M to €207.0M, a floor on the uncertainty"),
@@ -489,11 +490,11 @@ CASES = [
             "Hiring plans by team from the business, so the forecast models hiring rather than only replacing leavers.",
             "The pay-gap remediation from the client's own Article 10 screen.",
         ],
-        "checked": "1,696 figures reconciled between the Excel formulas and pandas, recalculated by LibreOffice in "
-                   "CI; the simulator checked against the model on 43,152 values; every rate and ceiling in a "
+        "checked": "1,704 figures reconciled between the Excel formulas and pandas, recalculated by LibreOffice in "
+                   "CI; the budget tool checked against its Python reference on 38,835 values, with a sample plan of its own, so its total is not the memo's; every rate and ceiling in a "
                    "register with its source; the closed months of FY2027 are synthetic and say so.",
         "links": [("Read the CFO memo", f"{SITE}/workforce-cost-model/"),
-                  ("Try the simulator", f"{SITE}/workforce-cost-model/simulator/")],
+                  ("Try the tool", f"{SITE}/workforce-cost-model/simulator/")],
         "skills": ["Workforce planning", "Forecast validation", "Employer costs IT/PL/DE/ES", "Excel modelling",
                    "Python"],
     },
@@ -502,12 +503,12 @@ CASES = [
         "repo": "workforce-cost-model",
         "lang": "it",
         "translation": "workforce-cost-model",
-        "media": ("wcm-sim", "Il simulatore: un blocco delle assunzioni contro lo scenario base, il FY2027 mese per "
-                             "mese, la previsione dopo ottobre con le assunzioni che il piano richiede, e quanto costa "
-                             "un dipendente in quattro paesi."),
+        "media": ("wcm-sim", "Lo strumento Budget del personale sull'azienda di esempio: il budget dell'anno mese per "
+                             "mese, il piano che lo genera, i quattro scenari a confronto e i consuntivi contro il "
+                             "budget approvato."),
         "tag": "HR e finanza",
         "title": "Quanto costerà il personale l'anno prossimo?",
-        "as_of": "25 novembre 2026",
+        "as_of": "23 dicembre 2026",
         "client": "Un datore di lavoro a Milano, Cracovia, Monaco e Barcellona, a quattro mesi dall'inizio del FY2027.",
         "question": "Quanto costa davvero una persona in ogni paese, perché l'anno scorso il budget è stato superato, "
                     "quanto costerà il prossimo anno e quanto ci si può fidare di quella previsione?",
@@ -519,7 +520,9 @@ CASES = [
             "Ho messo alla prova la previsione: le sue regole applicate alla fine di ogni mese del FY2026 con i soli "
             "dati di quel giorno, contro la realtà, l'ultimo mese ripetuto e il budget; poi un intervallo verificato "
             "sulle stesse prove prima di usarlo.",
-            "Ho costruito un simulatore per la riunione di budget, con il costo di un dipendente in quattro paesi.",
+            "Ho costruito uno strumento nel browser che l'azienda usa sul proprio elenco del personale: aumenti, "
+            "assunzioni e uscite diventano il budget dell'anno, poi confrontato con i consuntivi. Nessun dato lascia "
+            "il computer.",
         ],
         "kpis": [("€9,9M", "oltre il budget FY2026 (5,6%), spiegati dal volume"),
                  ("€192,9M", "il FY2027 nello scenario base; intervallo al 90% da €184,4M a €207,0M, un minimo per l'incertezza"),
@@ -539,11 +542,11 @@ CASES = [
             "sostituzioni.",
             "Il costo per chiudere i divari retributivi dalla verifica dell'articolo 10 del cliente.",
         ],
-        "checked": "1.696 cifre riconciliate tra le formule Excel e pandas, ricalcolate da LibreOffice nella CI; il "
-                   "simulatore verificato sul modello su 43.152 valori; ogni aliquota e massimale in un registro con "
+        "checked": "1.704 cifre riconciliate tra le formule Excel e pandas, ricalcolate da LibreOffice nella CI; lo "
+                   "strumento verificato sul suo riferimento in Python su 38.835 valori, con un piano di esempio suo, quindi il totale non è quello del memo; ogni aliquota e massimale in un registro con "
                    "la sua fonte; i mesi chiusi del FY2027 sono sintetici e lo dichiarano.",
         "links": [("Leggi il memo per il CFO (inglese)", f"{SITE}/workforce-cost-model/"),
-                  ("Prova il simulatore", f"{SITE}/workforce-cost-model/simulator/?lang=it")],
+                  ("Prova lo strumento", f"{SITE}/workforce-cost-model/simulator/?lang=it")],
         "skills": ["Pianificazione del personale", "Validazione delle previsioni", "Costo del lavoro IT/PL/DE/ES",
                    "Modelli Excel", "Python"],
     },
