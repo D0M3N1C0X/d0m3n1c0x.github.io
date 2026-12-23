@@ -759,7 +759,7 @@ CASES = [
                  ("33%", "of explained variance in engagement carried by Manager Support")],
         "found": [
             "Career Growth, Manager Support, Recognition and Workload & Wellbeing go with fewer resignations and "
-            "cannot be told apart; Pay & Benefits, the loudest theme in the comments, carries 3% of engagement.",
+            "cannot be told apart; Pay & Benefits, one of the lowest scores (42% favourable), carries 3% of engagement.",
             "Against its comparison group the plan is worth +6.8 points; the truth is +8.3. With 34 teams on the plan "
             "and 35 waiting, the interval is the part to report.",
             "Building the tool's cross-check found a bug in the read-out: an eNPS of 0 was read as no answer.",
@@ -808,7 +808,8 @@ CASES = [
                  ("33%", "della variazione spiegata dell'engagement dovuta a Manager Support")],
         "found": [
             "Career Growth, Manager Support, Recognition e Workload & Wellbeing vanno con meno dimissioni e non si "
-            "distinguono tra loro; Pay & Benefits, il tema più citato nei commenti, pesa il 3% dell'engagement.",
+            "distinguono tra loro; Pay & Benefits, tra i punteggi più bassi (42% di risposte "
+            "positive), pesa il 3% dell'engagement.",
             "Rispetto al gruppo di confronto il piano vale +6,8 punti; il vero è +8,3. Con 34 team nel piano e 35 in "
             "attesa, l'intervallo è la parte da riportare.",
             "Costruendo la verifica dello strumento è emerso un bug nel rapporto: un eNPS di 0 era letto come non "
