@@ -212,7 +212,7 @@
                  "en": "It works on real job postings, with offline tests on every change. Its matching has been scored only on a small set of synthetic postings.",
                  "it": "Lavora su annunci di lavoro reali, con test offline a ogni modifica. L'abbinamento è stato misurato solo su un piccolo insieme di annunci sintetici."},
       "question": {"en": "Which real jobs fit this CV, and why?", "it": "Quali offerte reali vanno bene per questo CV, e perché?"},
-      "figure": {"en": "21 of 30 held-out postings scored as a person labelled them; 590 offline tests", "it": "21 offerte su 30 mai viste valutate come una persona; 590 test offline"},
+      "figure": {"en": "21 of 30 held-out postings scored as a person labelled them; over 700 offline tests", "it": "21 offerte su 30 mai viste valutate come una persona; oltre 700 test offline"},
       "alone": {"en": "The other side of the hiring table: live postings from European employers' public job boards, scored against a CV with rules anyone can read, in the browser, free.",
                 "it": "L'altro lato del tavolo: offerte reali dalle bacheche pubbliche delle aziende europee, valutate su un CV con regole leggibili, nel browser, gratis."},
       "together": {"en": "Its ESCO skills base is the one the workforce plan uses, and its export reads as a candidate's own recruiting funnel.",
