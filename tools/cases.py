@@ -31,7 +31,7 @@ CASES = [
                               "rows reconciled to the cent, then Milan's results and the category screen."),
         "tag": "Reward & HR consulting",
         "title": "Is a four-country employer ready for the EU Pay Transparency Directive?",
-        "as_of": "2 December 2026",
+        "as_of": "23 December 2026",
         "client": "A synthetic employer with 3,443 workers in Italy, Poland, Germany and Spain, about to file its first "
                   "pay gap reports under Directive (EU) 2023/970.",
         "question": "When do we report, what will the numbers say, how far can we trust them, and how will they look "
@@ -62,8 +62,8 @@ CASES = [
             "In Italy, the collective agreement's levels as the starting categories (D.lgs. 96/2026, art. 4).",
             "A justification workshop per register row, before the cost is budgeted.",
         ],
-        "checked": "547 figures reconciled between the Excel formulas and pandas, recalculated by LibreOffice in CI; "
-                   "the browser tool checked on 5,009 values; every legal and statistical statement in a "
+        "checked": "582 figures reconciled between the Excel formulas and pandas, recalculated by LibreOffice in CI; "
+                   "the browser tool checked on 11,213 values; every legal and statistical statement in a "
                    "verification register with its source.",
         "links": [("Read the report", f"{SITE}/pay-transparency-readiness-kit/"),
                   ("Try the tool", f"{SITE}/pay-transparency-readiness-kit/tool/")],
@@ -79,7 +79,7 @@ CASES = [
                               "e le categorie."),
         "tag": "Reward e consulenza HR",
         "title": "Un datore di lavoro in quattro paesi è pronto per la direttiva sulla trasparenza retributiva?",
-        "as_of": "2 dicembre 2026",
+        "as_of": "23 dicembre 2026",
         "client": "Un datore di lavoro sintetico con 3.443 lavoratori in Italia, Polonia, Germania e Spagna, alla vigilia "
                   "del primo rapporto sul divario retributivo previsto dalla Direttiva (UE) 2023/970.",
         "question": "Quando dobbiamo riferire, cosa diranno i numeri, quanto possiamo fidarci e come appariranno accanto "
@@ -111,8 +111,8 @@ CASES = [
             "In Italia, i livelli del contratto collettivo come categorie di partenza (D.lgs. 96/2026, art. 4).",
             "Un incontro di giustificazione per ogni riga del registro, prima di mettere a budget il costo.",
         ],
-        "checked": "547 cifre riconciliate tra le formule Excel e pandas, ricalcolate da LibreOffice nella CI; lo "
-                   "strumento verificato su 5.009 valori; ogni affermazione legale e statistica in un registro con la "
+        "checked": "582 cifre riconciliate tra le formule Excel e pandas, ricalcolate da LibreOffice nella CI; lo "
+                   "strumento verificato su 11.213 valori; ogni affermazione legale e statistica in un registro con la "
                    "sua fonte.",
         "links": [("Leggi il rapporto (inglese)", f"{SITE}/pay-transparency-readiness-kit/"),
                   ("Prova lo strumento", f"{SITE}/pay-transparency-readiness-kit/tool/?lang=it")],
@@ -556,7 +556,7 @@ CASES = [
                                   "2026 pay rise per client."),
         "tag": "Payroll operations",
         "title": "Catching payroll errors before the client does",
-        "as_of": "25 November 2026",
+        "as_of": "23 December 2026",
         "client": "An Italian payroll provider sending payslips for six clients and 182 employees under four collective "
                   "agreements (retail and services, engineering industry, bars and restaurants, logistics), with errors "
                   "planted on purpose.",
@@ -592,7 +592,7 @@ CASES = [
             "Blue-collar staff and drivers, whose sick pay base and notice follow other rules.",
         ],
         "checked": "The sheet checked against Python on 1,789 values and recalculated by LibreOffice in CI; the "
-                   "browser tool on 3,991 values; the pay-transparency kit re-runs the Article 9 gaps on the extract "
+                   "browser tool on 4,889 values; the pay-transparency kit re-runs the Article 9 gaps on the extract "
                    "in CI; ISTAT's index series and the INPS 2026 band read at source on 25 November 2026.",
         "links": [("Try the tool", f"{SITE}/controlli-cedolini/strumento/?lang=en"),
                   ("Read the report (Italian)", f"{SITE}/controlli-cedolini/")],
@@ -608,7 +608,7 @@ CASES = [
                                "tranche di novembre 2026 per cliente."),
         "tag": "Paghe",
         "title": "Trovare gli errori in busta paga prima del cliente",
-        "as_of": "25 novembre 2026",
+        "as_of": "23 dicembre 2026",
         "client": "Uno studio paghe che elabora i cedolini di sei clienti e 182 dipendenti con quattro CCNL "
                   "(Terziario, Metalmeccanico industria, Turismo e pubblici esercizi, Logistica), con errori inseriti "
                   "apposta.",
@@ -648,7 +648,7 @@ CASES = [
             "Operai e personale viaggiante, con altre regole per malattia e preavviso.",
         ],
         "checked": "Il foglio verificato su Python su 1.789 valori e ricalcolato da LibreOffice nella CI; lo "
-                   "strumento nel browser su 3.991 valori; il kit della trasparenza ricalcola nella CI i divari "
+                   "strumento nel browser su 4.889 valori; il kit della trasparenza ricalcola nella CI i divari "
                    "dell'articolo 9 sull'estratto; la serie FOI dell'ISTAT e la prima fascia INPS 2026 lette alla "
                    "fonte il 25 novembre 2026.",
         "links": [("Prova lo strumento", f"{SITE}/controlli-cedolini/strumento/"),
@@ -927,7 +927,7 @@ CASES = [
                          "and the funnel."),
         "tag": "Automation · Recruitment",
         "title": "Which postings deserve an application?",
-        "as_of": "15 December 2026",
+        "as_of": "23 December 2026",
         "client": "A job seeker in HR applying across Europe, with more postings than evenings. The figures are "
                   "measured on an invented candidate, so they can be published.",
         "question": "Which of this week's postings deserve an application, and how far can a scorer that decides it be "
@@ -944,7 +944,7 @@ CASES = [
         "kpis": [("21 of 30", "held-out postings scored as labelled, up from 15 with the first rules"),
                  ("0 of 12", "postings worth applying to thrown away; all kept at least for review"),
                  ("15 of 15", "postings worth sending matched to the right positioning"),
-                 ("307", "company boards, through 8 ATS APIs and 2 job feeds")],
+                 ("800+", "company boards, through 8 ATS APIs and 2 job feeds")],
         "found": [
             "The first rules scored half the held-out postings as a person would: 15 of 30. Rules written against "
             "labelled postings raised that to 20.",
@@ -959,7 +959,7 @@ CASES = [
             "decisions on.",
             "A week of real postings labelled blind, to measure the market instead of written cases.",
         ],
-        "checked": "590 offline tests; the benchmark runs at every change with a floor on the tuning set, so a rule "
+        "checked": "Over 700 offline tests; the benchmark runs at every change with a floor on the tuning set, so a rule "
                    "that makes the scorer worse fails the build; the held-out set is replaced before the next figures "
                    "are published.",
         "links": [("Try the dashboard", f"{SITE}/job-search-agent/demo/"),
@@ -975,7 +975,7 @@ CASES = [
                          "e il funnel delle candidature."),
         "tag": "Automazione · Selezione",
         "title": "Quali annunci meritano una candidatura?",
-        "as_of": "15 dicembre 2026",
+        "as_of": "23 dicembre 2026",
         "client": "Chi cerca lavoro nelle risorse umane in Europa, con più annunci che sere. Le cifre sono misurate "
                   "su un candidato inventato, così si possono pubblicare.",
         "question": "Quali annunci di questa settimana meritano una candidatura, e quanto ci si può fidare di un "
@@ -994,7 +994,7 @@ CASES = [
         "kpis": [("21 su 30", "annunci di verifica valutati come da etichetta, erano 15 con le prime regole"),
                  ("0 su 12", "annunci da candidatura scartati; tutti tenuti almeno da rileggere"),
                  ("15 su 15", "annunci da inviare abbinati al posizionamento giusto"),
-                 ("307", "bacheche aziendali, da 8 API di selezione e 2 aggregatori")],
+                 ("800+", "bacheche aziendali, da 8 API di selezione e 2 aggregatori")],
         "found": [
             "Le prime regole valutavano come una persona metà degli annunci di verifica: 15 su 30. Regole scritte "
             "su annunci etichettati hanno portato il risultato a 20.",
@@ -1008,7 +1008,7 @@ CASES = [
             "Le decisioni del candidato come etichette: cosa ha inviato e cosa ha scartato, da 20 decisioni in su.",
             "Una settimana di annunci veri etichettati alla cieca, per misurare il mercato e non casi scritti.",
         ],
-        "checked": "590 test senza rete; la misura gira a ogni modifica, e una regola che peggiora il punteggio "
+        "checked": "Oltre 700 test senza rete; la misura gira a ogni modifica, e una regola che peggiora il punteggio "
                    "blocca la build; l'insieme di verifica si sostituisce prima di pubblicare nuove cifre.",
         "links": [("Prova la dashboard", f"{SITE}/job-search-agent/demo/"),
                   ("Come si misura il punteggio (inglese)", f"{REPO}/job-search-agent#measured-not-asserted")],
