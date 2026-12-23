@@ -455,7 +455,7 @@ CASES = [
         "translation": "workforce-cost-model-it",
         "media": ("wcm-sim", "The people budget tool on the sample company: the year's budget month by month, the plan "
                              "behind it, the four scenarios side by side and the actuals against the approved "
-                             "budget. Its plan is its own, so the total is not the memo's."),
+                             "budget."),
         "tag": "HR & finance",
         "title": "What will next year's people cost be?",
         "as_of": "23 December 2026",
@@ -491,7 +491,7 @@ CASES = [
             "The pay-gap remediation from the client's own Article 10 screen.",
         ],
         "checked": "1,704 figures reconciled between the Excel formulas and pandas, recalculated by LibreOffice in "
-                   "CI; the budget tool checked against its Python reference on 38,835 values; every rate and ceiling in a "
+                   "CI; the budget tool checked against its Python reference on 38,835 values, with a sample plan of its own, so its total is not the memo's; every rate and ceiling in a "
                    "register with its source; the closed months of FY2027 are synthetic and say so.",
         "links": [("Read the CFO memo", f"{SITE}/workforce-cost-model/"),
                   ("Try the tool", f"{SITE}/workforce-cost-model/simulator/")],
@@ -505,7 +505,7 @@ CASES = [
         "translation": "workforce-cost-model",
         "media": ("wcm-sim", "Lo strumento Budget del personale sull'azienda di esempio: il budget dell'anno mese per "
                              "mese, il piano che lo genera, i quattro scenari a confronto e i consuntivi contro il "
-                             "budget approvato. Il piano è suo, quindi il totale non è quello del memo."),
+                             "budget approvato."),
         "tag": "HR e finanza",
         "title": "Quanto costerà il personale l'anno prossimo?",
         "as_of": "23 dicembre 2026",
@@ -543,7 +543,7 @@ CASES = [
             "Il costo per chiudere i divari retributivi dalla verifica dell'articolo 10 del cliente.",
         ],
         "checked": "1.704 cifre riconciliate tra le formule Excel e pandas, ricalcolate da LibreOffice nella CI; lo "
-                   "strumento verificato sul suo riferimento in Python su 38.835 valori; ogni aliquota e massimale in un registro con "
+                   "strumento verificato sul suo riferimento in Python su 38.835 valori, con un piano di esempio suo, quindi il totale non è quello del memo; ogni aliquota e massimale in un registro con "
                    "la sua fonte; i mesi chiusi del FY2027 sono sintetici e lo dichiarano.",
         "links": [("Leggi il memo per il CFO (inglese)", f"{SITE}/workforce-cost-model/"),
                   ("Prova lo strumento", f"{SITE}/workforce-cost-model/simulator/?lang=it")],
