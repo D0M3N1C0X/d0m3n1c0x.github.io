@@ -70,15 +70,15 @@ export const TESTS = {
       need: ["Your phone", "No sign-up", "Press English at the top"],
       tasks: [
         { goal: "Ask for a day off and get it approved", help: "Ask as Samir, a worker. Then answer as Giorgio, the owner.", rate: true, ask: "Was there a moment when you did not know where to tap?" },
-        { goal: "Find out whose medical check has expired and sort it out", help: "You are Giorgio, the owner.", rate: true, ask: "Who was it? What did you expect to happen next?" },
-        { goal: "Find out how much Giorgio keeps on the steel walkway job", help: "Start from logging hours on a job.", rate: true, ask: "What figure did you find? Would you trust it?" },
+        { goal: "Find out whose medical check is overdue and sort it out", help: "You are Giorgio, the owner.", rate: true, ask: "Who was it? What did you expect to happen next?" },
+        { goal: "Find out how much Giorgio keeps on the job “Passerella in acciaio”", help: "Start from “Record hours on a job”.", rate: true, ask: "What figure did you find? Would you trust it?" },
       ],
       extra: "Do you know a company that needs this? Write only what it does and how many people it has, no names.",
     },
   },
   abroadway: {
     line: "hiring", name: "Abroadway", minutes: 15,
-    url: { it: `${S}/job-search-agent/`, en: `${S}/job-search-agent/en/` },
+    url: { it: `${S}/job-search-agent/`, en: `${S}/job-search-agent/index.en` },
     it: {
       lead: "Offerte di lavoro vere in tutta Europa, messe in ordine secondo il tuo CV, con il valore dello stipendio rispetto all'Italia.",
       need: ["Telefono o computer", "Il tuo CV in PDF o Word"],
