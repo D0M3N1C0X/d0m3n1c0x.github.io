@@ -70,8 +70,8 @@
                  "it": "La pipeline si ricostruisce dal suo seme e 286 cifre del foglio coincidono con Python. Le risposte sono generate: gli effetti trovati non sono prove su team reali."},
       "question": {"en": "What do people say, and does acting on it work?", "it": "Cosa dicono le persone, e agire serve?"},
       "figure": {"en": "Teams in the lowest-scoring quarter lost 15.2% of their people in a year, the highest 6.8%", "it": "I team nel quarto più basso hanno perso il 15,2% delle persone in un anno, quelli nel più alto il 6,8%"},
-      "alone": {"en": "A survey analysed end to end: non-response bias, key drivers with bootstrap stability, a text pipeline scored against labelled data, and a dashboard that hides groups under five respondents.",
-                "it": "Un questionario analizzato dall'inizio alla fine: distorsione da non risposta, fattori chiave con stabilità bootstrap, analisi dei testi misurata su dati etichettati, e una dashboard che nasconde i gruppi sotto i cinque rispondenti."},
+      "alone": {"en": "A survey analysed end to end: non-response bias, key drivers with bootstrap stability, a text pipeline scored against labelled data, a dashboard that hides groups under five respondents, and a browser tool that compares two surveys and tells whether the action plans worked.",
+                "it": "Un questionario analizzato dall'inizio alla fine: distorsione da non risposta, fattori chiave con stabilità bootstrap, analisi dei testi misurata su dati etichettati, una dashboard che nasconde i gruppi sotto i cinque rispondenti, e uno strumento nel browser che confronta due sondaggi e dice se i piani d'azione hanno funzionato."},
       "together": {"en": "It surveys Velatura's own people, team by team in the org chart of hr-people-analytics, and the link it finds there holds in the employee file too: low engagement goes with 1.77 times the odds of resigning.",
                    "it": "Interroga le persone di Velatura, team per team nell'organigramma di hr-people-analytics, e il legame che trova regge anche nel file dei dipendenti: un coinvolgimento basso va con probabilità di dimissioni 1,77 volte più alte."}
     },
@@ -187,8 +187,8 @@
                  "it": "Le previsioni sono misurate su mesi mai visti. Le persone sono inventate e il tempo di assunzione è un'ipotesi, non una misura."},
       "question": {"en": "Who stays, and whom do we hire?", "it": "Chi resta, e chi assumiamo?"},
       "figure": {"en": "1,879 hires in three years to meet the plan", "it": "1.879 assunzioni in tre anni per rispettare il piano"},
-      "alone": {"en": "A three-year workforce plan: forecasts scored out of time, Eurostat time to fill, ESCO skills for internal moves, an Excel model and a scenario tool.",
-                "it": "Un piano del personale a tre anni: previsioni misurate fuori campione, tempi di copertura Eurostat, competenze ESCO per gli spostamenti interni, un Excel e uno strumento a scenari."},
+      "alone": {"en": "A three-year workforce plan: forecasts scored out of time, Eurostat time to fill, ESCO skills for internal moves, an Excel model, and a tool that plans an employer's own staff list.",
+                "it": "Un piano del personale a tre anni: previsioni misurate fuori campione, tempi di copertura Eurostat, competenze ESCO per gli spostamenti interni, un Excel e uno strumento che fa il piano sull'organico dell'azienda."},
       "together": {"en": "It tells recruiting how many people to find and how long each post takes, on costs from the cost model and skills shared with the job search agent.",
                    "it": "Dice al recruiting quante persone trovare e quanto tempo serve per ogni posto, con i costi del modello e le competenze condivise con job-search-agent."}
     },
