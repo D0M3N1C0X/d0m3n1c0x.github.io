@@ -1,0 +1,24 @@
+name: prova
+
+# The testers' page (prova/): the same tasks in both languages, and a report that leaves nothing out.
+on:
+  push:
+    branches: [main]
+    paths: ["prova/**", ".github/workflows/prova.yml"]
+  pull_request:
+    paths: ["prova/**", ".github/workflows/prova.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tasks and report
+        run: node prova/tests/prova.test.mjs
