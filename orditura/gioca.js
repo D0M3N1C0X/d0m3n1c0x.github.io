@@ -5,8 +5,8 @@ const scena = document.getElementById('scena'); const finestra = document.getEle
 const TESTI = {
   it: {
     titolo: 'Orditura, la demo', h: 'Entra in officina', intro: 'Una piccola azienda inventata, vista da cinque persone. Scegli chi essere: nessun codice, nessuna iscrizione.',
-    giri: 'Cinque cose da provare', chi: 'Oppure scegli chi essere', gratis: 'Gratis, per la tua officina', controllo: 'Controlla le scadenze di sicurezza', ora: 'Calcola quanto ti costa un\'ora di lavoro', altra: 'English', nota: (g) => `Persone, azienda e importi sono inventati. La demo è ferma al ${g}. Quello che provi resta in questa scheda.`,
-    g1: 'Chiedi un giorno di ferie come Samir e rispondi come Giorgio', g2: 'Approva una nota spese e guardala arrivare al consulente', g3: 'Sistema la visita medica scaduta', g4: 'Segna le ore su un lavoro come Samir e guarda che cosa resta come Giorgio', g5: 'Rimetti in funzione il tornio fermo',
+    giri: 'Sei cose da provare', chi: 'Oppure scegli chi essere', gratis: 'Gratis, per la tua officina', controllo: 'Controlla le scadenze di sicurezza', ora: 'Calcola quanto ti costa un\'ora di lavoro', altra: 'English', nota: (g) => `Persone, azienda e importi sono inventati. La demo è ferma al ${g}. Quello che provi resta in questa scheda.`,
+    g1: 'Chiedi un giorno di ferie come Samir e rispondi come Giorgio', g2: 'Approva una nota spese e guardala arrivare al consulente', g3: 'Sistema la visita medica scaduta', g4: 'Segna le ore su un lavoro come Samir e guarda che cosa resta come Giorgio', g5: 'Rimetti in funzione il tornio fermo', g6: 'Firma con il dito la consegna della maschera per saldare', disegna: 'Prima disegna una firma nel riquadro. Resta solo in questa scheda.',
     striscia: (g) => `Demo al ${g}`, fuori: 'Questa pagina non è nella demo.', filtro: 'Nella demo la ricerca è spenta. Le schede e i mesi si possono aprire.', azione: 'Questa azione nella demo è spenta. Con Orditura vera funziona.',
     spesa: 'Nella demo puoi provare ad approvarla. Per dire di no, Orditura chiede di scrivere il motivo.', foglio: 'Qui Orditura scarica il foglio, pronto per Excel. Nella demo il file non c’è.',
     domanda: 'Nella demo l’assistente risponde alle domande già pronte, qui sotto.', azienda: 'Nella demo si apre solo Bertelli Meccanica.', ripristino: 'Dati ripristinati.', fermo: 'Nella demo questi campi sono già compilati.',
@@ -14,8 +14,8 @@ const TESTI = {
   },
   en: {
     titolo: 'Orditura, the demo', h: 'Step into the workshop', intro: 'A small made-up company, seen by five people. Pick who to be: no codes, no sign-up.',
-    giri: 'Five things to try', chi: 'Or pick who to be', gratis: 'Free, for your own workshop', controllo: 'Check your safety dates', ora: 'Work out what an hour of work costs you', altra: 'Italiano', nota: (g) => `People, company and amounts are made up. The demo is frozen on ${g}. What you try stays in this tab.`,
-    g1: 'Ask for a day off as Samir and answer as Giorgio', g2: 'Approve an expense claim and see it reach the payroll advisor', g3: 'Sort out the overdue medical check', g4: 'Record hours on a job as Samir and see what is left as Giorgio', g5: 'Put the stopped lathe back in use',
+    giri: 'Six things to try', chi: 'Or pick who to be', gratis: 'Free, for your own workshop', controllo: 'Check your safety dates', ora: 'Work out what an hour of work costs you', altra: 'Italiano', nota: (g) => `People, company and amounts are made up. The demo is frozen on ${g}. What you try stays in this tab.`,
+    g1: 'Ask for a day off as Samir and answer as Giorgio', g2: 'Approve an expense claim and see it reach the payroll advisor', g3: 'Sort out the overdue medical check', g4: 'Record hours on a job as Samir and see what is left as Giorgio', g5: 'Put the stopped lathe back in use', g6: 'Sign for a welding mask with your finger', disegna: 'Draw a signature in the box first. It stays in this tab only.',
     striscia: (g) => `Demo, ${g}`, fuori: 'This page is not in the demo.', filtro: 'Search is off in the demo. Tabs and months do open.', azione: 'This action is off in the demo. It works in the real Orditura.',
     spesa: 'In the demo you can try approving it. To say no, Orditura asks you to write the reason.', foglio: 'Here Orditura downloads the sheet, ready for Excel. The demo has no file.',
     domanda: 'In the demo the assistant answers the ready-made questions below.', azienda: 'Only Bertelli Meccanica opens in the demo.', ripristino: 'Demo data restored.', fermo: 'In the demo these fields are already filled in.',
@@ -56,7 +56,7 @@ function porta () {
   scena.innerHTML = `<main class="auth porta"><div class="tessuto" aria-hidden="true">${comune.tessuto}</div><div class="card"><div class="body">
     <div class="testa"><div class="brand">${comune.marchio}<b>orditura</b></div><button type="button" class="btn sm" data-lingua="${l === 'it' ? 'en' : 'it'}" lang="${l === 'it' ? 'en' : 'it'}">${t.altra}</button></div>
     <h1>${t.h}</h1><p class="muted">${t.intro}</p>
-    <h2>${t.giri}</h2><ul class="giri"><li><a href="/assenze/nuova" data-chi="dipendente">${t.g1}</a></li><li><a href="/spese" data-chi="titolare">${t.g2}</a></li><li><a href="/scadenze" data-chi="titolare">${t.g3}</a></li><li><a href="/lavori/mie" data-chi="dipendente">${t.g4}</a></li><li><a href="/macchine" data-chi="titolare">${t.g5}</a></li></ul>
+    <h2>${t.giri}</h2><ul class="giri"><li><a href="/assenze/nuova" data-chi="dipendente">${t.g1}</a></li><li><a href="/spese" data-chi="titolare">${t.g2}</a></li><li><a href="/scadenze" data-chi="titolare">${t.g3}</a></li><li><a href="/lavori/mie" data-chi="dipendente">${t.g4}</a></li><li><a href="/macchine" data-chi="titolare">${t.g5}</a></li><li><a href="/consegne/mie" data-chi="dipendente">${t.g6}</a></li></ul>
     <h2>${t.chi}</h2><div class="elenco">${comune.persone.map((p) => `<a class="btn persona" href="/" data-chi="${p.chiave}">${p.ico}<span><b>${esc(p[l].nome)}</b><span>${esc(p[l].desc)}</span></span></a>`).join('')}</div>
     <h2>${t.gratis}</h2><div class="elenco"><a class="btn persona" href="ora/?l=${l}"><b>${t.ora}</b></a><a class="btn persona" href="controllo/?l=${l}"><b>${t.controllo}</b></a></div>
     <p class="tiny">${t.nota(data())}</p></div></div></main>`
@@ -94,8 +94,24 @@ async function mostra (nota = null) {
   if (!html) return false
   ora.p = p
   document.title = x.t; document.documentElement.lang = ora.l; document.body.dataset.s = x.s
-  scena.innerHTML = html; prepara(nota); scatola.scrivi(ora)
+  scena.innerHTML = html; prepara(nota); firma(); scatola.scrivi(ora)
   return true
+}
+
+/** Il riquadro della firma: si disegna davvero, e il segno resta nella scheda di chi prova. */
+let tratti = []
+function firma () {
+  tratti = []
+  const zona = scena.querySelector('[data-firma]'); const tela = zona?.querySelector('canvas'); const g = tela?.getContext('2d')
+  const mia = ora.firma?.p === ora.p && scena.querySelector('svg.firma path'); if (mia) mia.setAttribute('d', ora.firma.d)
+  if (!g) return
+  zona.hidden = false; g.strokeStyle = '#13211d'; g.lineWidth = 7; g.lineCap = g.lineJoin = 'round'
+  let filo = null
+  const punto = (e) => { const r = tela.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 600), Math.round((e.clientY - r.top) / r.height * 200)] }
+  tela.onpointerdown = (e) => { if (!e.isPrimary || e.button) return; e.preventDefault(); tela.setPointerCapture(e.pointerId); tratti.push(filo = [punto(e)]) }
+  tela.onpointermove = (e) => { if (!filo) return; const a = filo.at(-1); const b = punto(e); filo.push(b); g.beginPath(); g.moveTo(a[0] * 2, a[1] * 2); g.lineTo(b[0] * 2, b[1] * 2); g.stroke() }
+  tela.onpointerup = tela.onpointercancel = () => { filo = null }
+  zona.querySelector('[data-rifai]').onclick = () => { tratti = []; g.clearRect(0, 0, tela.width, tela.height) }
 }
 
 /** Va da qualche parte; se la pagina non c'è resta dov'è e lo dice. */
@@ -121,7 +137,7 @@ scena.addEventListener('click', async (e) => {
   let m
   if ((m = /^\/demo\/ruolo\/(\w+)/.exec(h))) return vai({ r: m[1], p: '/' })
   if ((m = /^\/(?:demo\/)?lingua\/(it|en)/.exec(h))) return vai({ l: m[1] })
-  if (h === '/demo/ripristina') return vai({ s: comune.inizio, p: '/' }, { nota: { tono: 'ok', testo: T().ripristino } })
+  if (h === '/demo/ripristina') return vai({ s: comune.inizio, firma: null, p: '/' }, { nota: { tono: 'ok', testo: T().ripristino } })
   if (h === '/esci' || h === '/demo') return vai({ r: null, p: '/' })
   if (/\.(csv|xlsx|zip)(\?|$)/.test(h)) return avvisa(T().foglio)
   const p = h.split('#')[0]; const x = (await vista().catch(() => null))?.pagine[p]
@@ -151,11 +167,13 @@ scena.addEventListener('submit', async (e) => {
   const m = attive().find((x) => x.p === azione)
   if (!m) return avvisa(T().azione)
   if (b?.dataset.confirm && !await chiedi(`<p>${esc(b.dataset.confirm)}</p>`, true)) return
+  const disegnata = m.corpo?.tratti && tratti.flat().length > 7
+  if (m.corpo?.tratti && !disegnata) return avvisa(T().disegna)
   const casi = m.r[ora.r][ora.l]
   const [, arrivo, avviso] = casi.find(([c]) => Object.entries(c).every(([a, x]) => ora.s[a] === x)) ?? casi[0]
   const s = [...ora.s]; for (const [a, x] of Object.entries(m.a)) s[a] = x
   const dopo = m.dopo && m.dopo.ruolo !== ora.r ? m.dopo : null
-  vai({ s, p: arrivo }, { nota: { tono: 'ok', testo: avviso, dopo } })
+  vai({ s, p: arrivo, ...(disegnata ? { firma: { p: arrivo, d: tratti.map((t) => 'M' + t.map((x) => x.join(' ')).join('L')).join('') } } : {}) }, { nota: { tono: 'ok', testo: avviso, dopo } })
 })
 
 async function comincia () {
