@@ -66,6 +66,16 @@ python3 tools/shelf.py               # what CI runs: the copies on GitHub are th
 node shelf/tests/shelf.test.mjs
 ```
 
+## The testers' page
+
+`prova/` is for people Domenico asks to try a tool: three tasks and a few questions for each of four tools, in Italian and
+English. It has no server and may not connect to anything: the answers stay on the tester's device, and the tester sends
+them as a chat message. It is left out of the menus and of search engines. The tasks are in `prova/prove.js`:
+
+```bash
+node prova/tests/prova.test.mjs
+```
+
 ## The Orditura demo
 
 `orditura/` ([live](https://d0m3n1c0x.github.io/orditura/)) is a demo of Orditura, an HR app for very small Italian companies.
