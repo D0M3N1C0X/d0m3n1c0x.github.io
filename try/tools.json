@@ -164,22 +164,23 @@
    "repo": "job-architecture-and-levelling",
    "url": "https://d0m3n1c0x.github.io/job-architecture-and-levelling/tool/",
    "en": {
-    "name": "Role leveller",
-    "what": "Level a role on the 14 subfactors of the EU guidelines and see its grade and peers, or grade a whole file of roles into a job architecture.",
-    "example": "36 roles"
+    "name": "Job evaluation committee",
+    "what": "Several people score the same roles alone on the 14 criteria of the EU guidelines. See where they differ, settle each point with its reason, and get the grades of equal value and the minutes in Word.",
+    "example": "36 roles, five members"
    },
    "it": {
-    "name": "Valutatore dei ruoli",
-    "what": "Valuta un ruolo sui 14 sottofattori delle linee guida UE e vedi grado e ruoli di pari valore, o gradua un intero file di ruoli in un'architettura.",
-    "example": "36 ruoli"
+    "name": "Comitato di valutazione dei ruoli",
+    "what": "Più persone valutano da sole gli stessi ruoli sui 14 criteri delle linee guida UE. Vedi dove non sono d'accordo, decidi ogni punto con il suo motivo e ottieni i gradi di pari valore e il verbale in Word.",
+    "example": "36 ruoli, cinque componenti"
    },
    "shot": {
     "from": "web",
     "click": [
-     "#esempio"
+     "#sample",
+     "#line [data-v='differences']"
     ],
-    "wait": "#risultati",
-    "top": "#risultati"
+    "wait": "#v-differences .grid",
+    "top": "#v-differences"
    }
   },
   {
