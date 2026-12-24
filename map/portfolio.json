@@ -187,8 +187,8 @@
                  "it": "Le previsioni sono misurate su mesi mai visti. Le persone sono inventate e il tempo di assunzione è un'ipotesi, non una misura."},
       "question": {"en": "Who stays, and whom do we hire?", "it": "Chi resta, e chi assumiamo?"},
       "figure": {"en": "1,879 hires in three years to meet the plan", "it": "1.879 assunzioni in tre anni per rispettare il piano"},
-      "alone": {"en": "A three-year workforce plan: forecasts scored out of time, Eurostat time to fill, ESCO skills for internal moves, an Excel model and a scenario tool.",
-                "it": "Un piano del personale a tre anni: previsioni misurate fuori campione, tempi di copertura Eurostat, competenze ESCO per gli spostamenti interni, un Excel e uno strumento a scenari."},
+      "alone": {"en": "A three-year workforce plan: forecasts scored out of time, Eurostat time to fill, ESCO skills for internal moves, an Excel model, and a tool that plans an employer's own staff list.",
+                "it": "Un piano del personale a tre anni: previsioni misurate fuori campione, tempi di copertura Eurostat, competenze ESCO per gli spostamenti interni, un Excel e uno strumento che fa il piano sull'organico dell'azienda."},
       "together": {"en": "It tells recruiting how many people to find and how long each post takes, on costs from the cost model and skills shared with the job search agent.",
                    "it": "Dice al recruiting quante persone trovare e quanto tempo serve per ogni posto, con i costi del modello e le competenze condivise con job-search-agent."}
     },
