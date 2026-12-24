@@ -219,6 +219,7 @@ CASES = [
         "slug": "equal-value-pay-ranges",
         "repo": "equal-value-pay-ranges",
         "tag": "Reward",
+        "as_of": "24 December 2026",
         "title": "From family pay bands to one range per grade and country",
         "client": "The same four-country employer, paying through bands built family by family, with one head-office "
                   "scale cut down by a fixed share for each country.",
@@ -229,23 +230,26 @@ CASES = [
             "Priced one range per grade and country on Eurostat market data for the same occupations.",
             "Placed every employee against the new range, costing who falls below the minimum and who sits above "
             "the maximum.",
+            "Added total pay, and checked the ranges against the Italian and Spanish collective agreements, executives included.",
             "Built a range finder that gives recruiters the range to publish for any vacancy (Article 5).",
         ],
         "kpis": [("39%", "Tech's midpoint above Customer Service's at the same level"),
-                 ("−9.7% to +13.6%", "payroll against the market, Germany to Poland"),
-                 ("€3.02M", "a year to bring 824 people to the new minimum, 58% of it for women"),
-                 ("€3.48M", "a year of pay protected for 739 people above the maximum")],
+                 ("−14.1% to +13.6%", "payroll against the market, Italy to Poland"),
+                 ("€4.85M", "a year to bring 1,154 people to the new minimum, 58% of it for women"),
+                 ("€2.87M", "a year of pay protected for 631 people above the maximum")],
         "found": [
             "Inside one grade of equal value, midpoints differ by up to 74%.",
-            "The bands put Poland at 81% of Italy; the market puts it at 66%. In Italy 42% of women fall below the new "
-            "minimum against 26% of men.",
+            "The bands put Poland at 81% of Italy; the market puts it at 61%. In Italy 59% of women fall below the new "
+            "minimum against 47% of men.",
+            "Bonus, commission, allowances and benefits add 14% to base pay. Grades with a gender gap of 5% or more go from "
+            "11 in base pay to 8 in total pay.",
         ],
         "real": [
             "A salary survey (Mercer, WTW, Korn Ferry) in place of Eurostat's averages.",
             "The job evaluation agreed with workers' representatives before the ranges are set.",
             "A phased plan, with the protected pay brought into range over two or three reviews.",
         ],
-        "checked": "1,315 figures reconciled between the Excel formulas and pandas, recalculated by LibreOffice on every "
+        "checked": "2,935 figures reconciled between the Excel formulas and pandas, recalculated by LibreOffice on every "
                    "change; every market figure traced to its Eurostat table.",
         "links": [("Read the report", f"{SITE}/equal-value-pay-ranges/"),
                   ("Try the range finder", f"{SITE}/equal-value-pay-ranges/ads.html")],
