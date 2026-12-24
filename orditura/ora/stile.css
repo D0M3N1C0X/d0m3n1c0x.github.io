@@ -1,0 +1,21 @@
+/* Il costo di un'ora: parte dallo stile del controllo gratuito e aggiunge solo i gradini del prezzo. */
+.coppie { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 14px; margin-top: 14px; align-items: end; }
+.coppie input, .coppie select { width: 100%; min-height: 44px; font-size: 16px; }
+.coppie label { line-height: 1.3; }
+.scheda .hint { margin: 10px 0 0; }
+.scheda details { margin-top: 14px; } .scheda summary { cursor: pointer; font-weight: 600; color: var(--accent); min-height: 32px; }
+.fa { color: var(--text-2); font-weight: 600; margin: 14px 0 0; }
+.prezzone { background: var(--giallo); color: #13211d; border-radius: 6px; padding: 20px 22px; }
+.prezzone .v { font: 700 clamp(58px, 11vw, 84px)/.95 var(--display); }
+.prezzone p { margin: 6px 0 0; font-size: 17px; }
+.scala { list-style: none; margin: 0; padding: 0; }
+.scala li { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.scala b { font: 700 19px/1.2 var(--display); } .scala .q { font: 700 21px/1.2 var(--display); text-align: right; }
+.scala .come { grid-column: 1 / -1; color: var(--text-2); font-size: 15px; }
+.scala .barra2 { grid-column: 1 / -1; display: flex; height: 13px; margin-top: 5px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.scala .barra2 i { background: var(--border-strong); } .scala .barra2 i + i { background: var(--c); }
+.scala .fine { border-bottom: 0; border-top: 3px solid var(--text); } .scala .fine b, .scala .fine .q { font-size: 25px; }
+.due { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 14px 0; } .due .stat .v { font-size: 32px; }
+@media print { .scala .barra2 { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+.risultato .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.scheda .hint { color: var(--text-2); font-size: 15px; }

@@ -26,6 +26,7 @@ const T = {
   poi: ['Vuoi che se ne ricordi qualcun altro?', 'Want someone else to remember?'],
   poiN: ['Orditura tiene le scadenze insieme a ferie, turni e documenti, e avvisa la persona giusta prima che sia tardi.', 'Orditura keeps these dates with leave, shifts and documents, and warns the right person in time.'],
   demo: ['Prova la demo', 'Try the demo'],
+  ora: ['Calcola anche quanto ti costa un\'ora di lavoro', 'Work out what an hour of work costs you'],
   avviso: ['È un promemoria, non una consulenza. Che cosa serve davvero lo decidono il tuo RSPP e il medico competente. Regole controllate il', 'This is a reminder, not advice. Your safety officer and company doctor decide what is really needed. Italian rules, checked on'],
   perche: ['Perché', 'Why'], vedi: ['Vedi il risultato', 'See the result'], lingua: ['English', 'Italiano'],
   scad: ['Scaduto da', 'Expired'], oggi: ['Scade oggi', 'Due today'], entroIl: ['Entro il', 'By'], maiFatto: ['Mai fatto', 'Never done'], manca: ['Manca la data', 'Date missing'],
@@ -149,6 +150,7 @@ function disegna (fuoco) {
       ${pieno ? (chiedi ? `<div class="notice danger"><p>${t('sicuro')}</p><div class="row"><button type="button" class="btn danger" id="vuota-si">${t('si')}</button><button type="button" class="btn" id="vuota-no">${t('no')}</button></div></div>` : `<button type="button" class="btn ghost" id="vuota">${t('vuota')}</button>`) : ''}</section></main>
   <aside class="poi"><div class="largo"><div><h2>${t('poi')}</h2><p>${t('poiN')}</p></div><a class="btn primary" href="../">${t('demo')}</a></div></aside>
   <footer class="largo piede"><div class="row"><button type="button" class="btn" id="manda">${t('manda')}</button><small>${t('mandaN')}</small></div>
+    <p><a class="btn" href="../ora/?l=${lingua}">${t('ora')}</a></p>
     <p class="tiny">${t('avviso')} ${dataL(CONTROLLATE_IL)}.</p></footer>
   <a class="btn primary salto" id="salto" href="#risultato" hidden></a>`
   risultato()
