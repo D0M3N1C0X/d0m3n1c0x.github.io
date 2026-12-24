@@ -229,10 +229,11 @@
    "shot": {
     "from": "web",
     "click": [
-     "#esempio"
+     "#sample",
+     "#line [data-v='result']"
     ],
-    "wait": "#risultati",
-    "top": "#risultati"
+    "wait": "#v-result .answer",
+    "top": "#v-result"
    }
   },
   {
