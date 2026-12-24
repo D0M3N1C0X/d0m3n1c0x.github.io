@@ -26,6 +26,7 @@ COPIES = {
     "pay-transparency-readiness-kit": ALL,
     "equal-value-pay-ranges": ALL,
     "job-architecture-and-levelling": ALL,
+    "recruiting-funnel-analytics": ALL,
     "engagement-survey-analytics": ("peek.js",),
 }
 

@@ -200,8 +200,8 @@
                  "it": "Python, Excel e lo strumento nel browser danno le stesse cifre. I candidati sono generati: i divari trovati non dicono nulla su una selezione reale."},
       "question": {"en": "Where are candidates lost, and is selection fair?", "it": "Dove si perdono i candidati, e la selezione è equa?"},
       "figure": {"en": "859 hires; candidates aged 50+ pass the CV screen at 0.52 times the rate of those under 30", "it": "859 assunzioni; gli over 50 superano lo screening del CV a 0,52 volte il tasso degli under 30"},
-      "alone": {"en": "A year of recruiting read from the applicant tracking system: drop-off at every stage, adverse impact, channel yield and cost per hire, in three engines that agree.",
-                "it": "Un anno di selezione letto dal sistema di tracciamento dei candidati: abbandoni per fase, impatto sfavorevole, resa dei canali e costo per assunzione, in tre motori che concordano."},
+      "alone": {"en": "A year of recruiting read from the applicant tracking system: drop-off at every stage, adverse impact, channel yield and cost per hire, in three engines that agree, and a tool that checks whether an employer's own interviews pick the people who do well.",
+                "it": "Un anno di selezione letto dal sistema di tracciamento dei candidati: abbandoni per fase, impatto sfavorevole, resa dei canali e costo per assunzione, in tre motori che concordano, e uno strumento che verifica se i colloqui dell'azienda scelgono chi lavora bene."},
       "together": {"en": "It closes the employer's year: the plan's hires become the applicants to attract, at the cost model's price.",
                    "it": "Chiude l'anno dell'azienda: le assunzioni del piano diventano i candidati da attirare, al prezzo del modello dei costi."}
     },
