@@ -286,10 +286,38 @@
    }
   },
   {
-   "id": "funnel",
+   "id": "interviews",
    "node": "recruiting-funnel-analytics",
    "repo": "recruiting-funnel-analytics",
    "url": "https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/",
+   "en": {
+    "name": "Interview check",
+    "what": "From your interview scores and how your hires turned out: whether the interviews pick the people who do well, which criteria carry the score, and what to change, with an interview guide in Word.",
+    "example": "6,156 interviews"
+   },
+   "it": {
+    "name": "Verifica dei colloqui",
+    "what": "Dai punteggi dei colloqui e da com'è andata con gli assunti: se i colloqui scelgono chi lavora bene, quali criteri contano e che cosa cambiare, con una guida al colloquio in Word.",
+    "example": "6.156 colloqui"
+   },
+   "shot": {
+    "from": "web",
+    "copy": {
+     "data/interview_cards.csv": "sample_interview_cards.csv",
+     "data/hire_results.csv": "sample_hire_results.csv"
+    },
+    "click": [
+     "#sample"
+    ],
+    "wait": "#view-answer .verdict",
+    "top": "#view-answer"
+   }
+  },
+  {
+   "id": "funnel",
+   "node": "recruiting-funnel-analytics",
+   "repo": "recruiting-funnel-analytics",
+   "url": "https://d0m3n1c0x.github.io/recruiting-funnel-analytics/tool/funnel/",
    "en": {
     "name": "Recruiting funnel check",
     "what": "Where candidates are lost, time to hire, and whether selection is fair at each stage, from an ATS export.",
@@ -303,14 +331,15 @@
    "shot": {
     "from": "web",
     "copy": {
-     "data/applications.csv": "sample_applications.csv"
+     "data/applications.csv": "funnel/sample_applications.csv"
     },
     "click": [
      "#esempio",
      "#calcola"
     ],
     "wait": "#risultati",
-    "top": "#risultati"
+    "top": "#risultati",
+    "page": "funnel/index.html"
    }
   },
   {

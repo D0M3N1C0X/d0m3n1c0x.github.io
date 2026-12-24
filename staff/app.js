@@ -13,6 +13,7 @@ const TOOLS = [
   { id: "pay", line: "pay", url: "../pay-transparency-readiness-kit/tool/", needs: ["gender", "base_salary", "role|level|category"] },
   { id: "ranges", line: "pay", url: "../equal-value-pay-ranges/tool/", needs: ["gender", "base_salary", "role|category"] },
   { id: "levels", line: "jobs", url: "../job-architecture-and-levelling/tool/", needs: ["role"] },
+  { id: "interviews", line: "hire", url: "../recruiting-funnel-analytics/tool/", needs: ["employee_id", "hire_date"] },
   { id: "survey", line: "people", url: "../engagement-survey-analytics/tool/", needs: [] },
 ];
 const FX = 4.2568;                                      // ECB reference rate used by the budget tool's 2026 rules
@@ -68,7 +69,7 @@ function tracks() {
       const turn = x0 + 26 + (up ? k : n - 1 - k) * gap, r = Math.min(18, run / 2);
       d = run < 1 ? `M${x0} ${y0}H${x}` : `M${x0} ${y0}H${turn - r}Q${turn} ${y0} ${turn} ${y0 + (up ? -r : r)}V${y + (up ? r : -r)}Q${turn} ${y} ${turn + r} ${y}H${x}`;
     } else {
-      const x0 = 8 + k * 9, y0 = from.bottom - map.top - 2, r = 12;
+      const x0 = 8 + k * 7, y0 = from.bottom - map.top - 2, r = 12;
       d = `M${x0} ${y0}V${y - r}Q${x0} ${y} ${x0 + r} ${y}H${x}`;
     }
     return `<path class="${li.className}" d="${d}" pathLength="1" style="--k:${k}"/>`;

@@ -405,7 +405,8 @@ CASES = [
                    "1,690 values in five slices; the employee file, the workforce plan's hires and the cost model's "
                    "rules at pinned checksums.",
         "links": [("Read the report", f"{SITE}/recruiting-funnel-analytics/"),
-                  ("Try the funnel check", f"{SITE}/recruiting-funnel-analytics/tool/")],
+                  ("Try the funnel check", f"{SITE}/recruiting-funnel-analytics/tool/funnel/"),
+                  ("Check your own interviews", f"{SITE}/recruiting-funnel-analytics/tool/")],
         "skills": ["Recruiting analytics", "Adverse impact", "Multiple testing", "Excel modelling", "Python"],
     },
     {
@@ -455,7 +456,8 @@ CASES = [
                    "su 1.690 valori in cinque sottoinsiemi; il file dei dipendenti, le assunzioni del piano e le "
                    "regole del modello dei costi con checksum fissati.",
         "links": [("Leggi il rapporto (inglese)", f"{SITE}/recruiting-funnel-analytics/"),
-                  ("Prova lo strumento", f"{SITE}/recruiting-funnel-analytics/tool/?lang=it")],
+                  ("Prova lo strumento", f"{SITE}/recruiting-funnel-analytics/tool/funnel/?lang=it"),
+                  ("Verifica i tuoi colloqui", f"{SITE}/recruiting-funnel-analytics/tool/?lang=it")],
         "skills": ["Analisi della selezione", "Impatto sfavorevole", "Test multipli", "Modelli Excel", "Python"],
     },
     {

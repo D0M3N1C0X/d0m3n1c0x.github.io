@@ -26,13 +26,13 @@ TEXT = {
         "title": "Try the tools · Domenico Perroni",
         "desc": "Every tool of the portfolio in one place: open it, load the example in one click, then try it on your own file. Nothing to install, nothing leaves the browser.",
         "nav": [("../", "Portfolio"), ("../cases/", "Case studies"), ("../map/", "The portfolio as one system")],
-        "h1": "Fourteen tools. Open one, load the example, see the answer.",
+        "h1": "Fifteen tools. Open one, load the example, see the answer.",
         "lede": "Each tool runs a project's analysis in the browser: the same calculations as its repository, on an example "
                 "that loads in one click, or on your own Excel or CSV file. Nothing to install, no account, and your file is "
                 "never uploaded.",
         "facts": [("{n}", "tools, each opened on an example in one click"), ("0", "files uploaded: every calculation runs in the page"),
                   ("2", "languages, English and Italian, in every tool"), ("CI", "checks each tool's numbers against its repository's code")],
-        "staff": ("One staff list for the HR tools", "Load it once: budget, workforce plan, pay gap, pay ranges and job levels find it, on your device only and locked with your password.", "Load your staff list"),
+        "staff": ("One staff list for the HR tools", "Load it once: budget, workforce plan, pay gap, pay ranges, job levels and interviews find it, on your device only and locked with your password.", "Load your staff list"),
         "stages": {"beyond": "Beyond HR"},
         "open": "Open the tool", "example": "Example: {x}", "project": "The project", "question": "The question",
         "pic": "{name}, on its example",
@@ -45,13 +45,13 @@ TEXT = {
         "title": "Prova gli strumenti · Domenico Perroni",
         "desc": "Tutti gli strumenti del portfolio in un posto: aprili, carica l'esempio con un clic, poi provali sul tuo file. Niente da installare, niente esce dal browser.",
         "nav": [("../", "Portfolio"), ("../cases/", "Casi di studio"), ("../map/it.html", "Il portfolio come un sistema")],
-        "h1": "Quattordici strumenti. Aprine uno, carica l'esempio, leggi la risposta.",
+        "h1": "Quindici strumenti. Aprine uno, carica l'esempio, leggi la risposta.",
         "lede": "Ogni strumento fa girare nel browser l'analisi di un progetto: gli stessi calcoli del suo repo, su un esempio "
                 "che si carica con un clic, o sul tuo file Excel o CSV. Niente da installare, nessun account, e il tuo file non "
                 "viene mai caricato online.",
         "facts": [("{n}", "strumenti, ognuno con un esempio a un clic"), ("0", "file caricati online: ogni calcolo avviene nella pagina"),
                   ("2", "lingue, italiano e inglese, in ogni strumento"), ("CI", "verifica i numeri di ogni strumento contro il codice del suo repo")],
-        "staff": ("Un solo organico per gli strumenti HR", "Caricalo una volta: budget, piano del personale, divario retributivo, fasce e livelli lo trovano, solo sul tuo dispositivo e chiuso con la tua password.", "Carica il tuo organico"),
+        "staff": ("Un solo organico per gli strumenti HR", "Caricalo una volta: budget, piano del personale, divario retributivo, fasce, livelli e colloqui lo trovano, solo sul tuo dispositivo e chiuso con la tua password.", "Carica il tuo organico"),
         "stages": {"beyond": "Oltre l'HR"},
         "open": "Apri lo strumento", "example": "Esempio: {x}", "project": "Il progetto", "question": "La domanda",
         "pic": "{name}, sul suo esempio",

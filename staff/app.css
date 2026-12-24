@@ -19,7 +19,7 @@ h1, h2 { letter-spacing: -.012em; text-wrap: balance; }
 #tracks .is-lit { opacity: 1; stroke-dasharray: 1; animation: run .9s calc(var(--k) * .12s) cubic-bezier(.4,0,.2,1) backwards; }
 #tracks .is-short { opacity: .3; stroke-dasharray: .012 .012; }
 @keyframes run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.l-budget { --c: #ffc22e; } .l-pay { --c: #1fc48f; } .l-people { --c: #7f99ff; } .l-jobs { --c: #c58af2; }
+.l-budget { --c: #ffc22e; } .l-pay { --c: #1fc48f; } .l-people { --c: #7f99ff; } .l-jobs { --c: #c58af2; } .l-hire { --c: #ff7a70; }
 
 .origin { position: relative; z-index: 1; background: #fff; color: #14181d; border: 8px solid #ffc22e; border-radius: 34px; padding: 26px 24px; }
 .origin.is-over { background: #fff6dc; }

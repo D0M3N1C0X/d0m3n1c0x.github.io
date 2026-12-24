@@ -2,7 +2,7 @@ export const TEXT = {
   en: {
     nav: "Pages", language: "Language", home: "Portfolio", tools: "All the tools", code: "How it is made",
     title: "Load your staff list once. Every HR tool finds it.",
-    lead: "Budget, workforce plan, pay gap, pay ranges, job levels, employee survey: six tools, one list. It stays in this browser, locked with your password, and is never uploaded.",
+    lead: "Budget, workforce plan, pay gap, pay ranges, job levels, interviews, employee survey: seven tools, one list. It stays in this browser, locked with your password, and is never uploaded.",
     drop: "Your staff list", dropSub: "Drag the file here or choose it. Excel or CSV, one line per person.", choose: "Choose the file", sample: "Try it with the sample company", template: "Download a template",
     keptT: "{n} people", keptSub: "Kept on this device on {d}", readT: "{n} lines read", readSub: "from {f}. Check the columns below, then keep the list.", another: "Load another list", forget: "Delete the list",
     n_budget: "People budget", w_budget: "What next year costs, month by month, with hires and raises.",
@@ -10,6 +10,7 @@ export const TEXT = {
     n_pay: "Pay gap", w_pay: "The gender pay gap as the EU directive asks for it, with causes and remedies.",
     n_ranges: "Pay ranges", w_ranges: "One range per grade, and the one to publish in each advert. It also needs the role grid from Pay gap.",
     n_levels: "Job levels", w_levels: "A committee scores the jobs and finds the grades of equal value.",
+    n_interviews: "Interviews", w_interviews: "Do the interviews pick the people who do well? It also needs the interview scores.",
     n_survey: "Employee survey", w_survey: "Two surveys compared, and whether the action plans worked.",
     open: "Open", ready: "Your list is ready here", lacks: "The list has no {f}", survey: "Gets only how many people there are: the answers stay anonymous",
     f_employee_id: "employee number", f_department: "department", f_team: "team", f_site: "site", f_country: "country", f_role: "job title", f_level: "level", f_category: "equal value category", f_gender: "gender", f_birth_date: "date of birth", f_age: "age", f_hire_date: "hire date", f_exit_date: "exit date", f_contract_end: "contract end", f_fte: "part-time share (FTE)", f_weekly_hours: "weekly hours", f_base_salary: "base pay", f_bonus: "bonus", f_other_costs: "other costs", or: "or",
@@ -30,7 +31,7 @@ export const TEXT = {
   it: {
     nav: "Pagine", language: "Lingua", home: "Portfolio", tools: "Tutti gli strumenti", code: "Com'è fatto",
     title: "Carica l'organico una volta. Lo trovano tutti gli strumenti HR.",
-    lead: "Budget, piano del personale, divario retributivo, fasce, livelli, sondaggio di clima: sei strumenti, un solo elenco. Resta in questo browser, chiuso con la tua password, e non viene mai caricato online.",
+    lead: "Budget, piano del personale, divario retributivo, fasce, livelli, colloqui, sondaggio di clima: sette strumenti, un solo elenco. Resta in questo browser, chiuso con la tua password, e non viene mai caricato online.",
     drop: "Il tuo organico", dropSub: "Trascina qui il file o sceglilo. Excel o CSV, una riga per persona.", choose: "Scegli il file", sample: "Prova con l'azienda di esempio", template: "Scarica un modello",
     keptT: "{n} persone", keptSub: "Su questo dispositivo dal {d}", readT: "{n} righe lette", readSub: "da {f}. Controlla le colonne qui sotto, poi tieni l'organico.", another: "Carica un altro organico", forget: "Cancella l'organico",
     n_budget: "Budget del personale", w_budget: "Quanto costa il prossimo anno, mese per mese, con assunzioni e aumenti.",
@@ -38,6 +39,7 @@ export const TEXT = {
     n_pay: "Divario retributivo", w_pay: "Il divario di genere come lo chiede la direttiva UE, con cause e correttivi.",
     n_ranges: "Fasce retributive", w_ranges: "Una fascia per grado, e quella da pubblicare in ogni annuncio. Serve anche la griglia dei ruoli del Divario.",
     n_levels: "Livelli e inquadramento", w_levels: "Un comitato valuta i ruoli e trova i livelli di pari valore.",
+    n_interviews: "Colloqui", w_interviews: "I colloqui scelgono chi lavorerà bene? Servono anche i punteggi dei colloqui.",
     n_survey: "Sondaggio di clima", w_survey: "Due sondaggi a confronto, e se i piani d'azione hanno funzionato.",
     open: "Apri", ready: "Il tuo organico è pronto qui", lacks: "Nell'elenco manca: {f}", survey: "Riceve solo quante persone siete: le risposte restano anonime",
     f_employee_id: "matricola", f_department: "reparto", f_team: "team", f_site: "sede", f_country: "paese", f_role: "mansione", f_level: "livello", f_category: "categoria di pari valore", f_gender: "genere", f_birth_date: "data di nascita", f_age: "età", f_hire_date: "data di assunzione", f_exit_date: "data di uscita", f_contract_end: "fine contratto", f_fte: "quota part-time (FTE)", f_weekly_hours: "ore settimanali", f_base_salary: "paga base", f_bonus: "premio", f_other_costs: "altri costi", or: "o",

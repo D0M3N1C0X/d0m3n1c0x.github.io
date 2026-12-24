@@ -57,7 +57,7 @@ python3 tools/try.py --check    # what CI runs
 ## One staff list for the HR tools
 
 `staff/` ([live](https://d0m3n1c0x.github.io/staff/)) is where a company loads its staff list once. The People budget, the
-workforce plan, the pay transparency tool, the pay range builder and the job evaluation committee find it, on that device only and locked with a password; the employee survey
+workforce plan, the pay transparency tool, the pay range builder the job evaluation committee and the interview check find it, on that device only and locked with a password; the employee survey
 learns only how many people there are. The code is in [`shelf/`](shelf/README.md), copied unchanged into each tool:
 
 ```bash
