@@ -35,27 +35,29 @@
    "repo": "engagement-survey-analytics",
    "url": "https://d0m3n1c0x.github.io/engagement-survey-analytics/tool/",
    "en": {
-    "name": "Survey check",
-    "what": "Response rates, scores by team with groups under five hidden, and the drivers that move engagement, from a survey export.",
-    "example": "3,800 invitees"
+    "name": "Employee survey",
+    "what": "From one survey to the next: scores by team with groups under five hidden, comments in five languages, what really changed, and whether the action plans worked, with a Word note and an Excel workbook.",
+    "example": "two surveys of the sample company"
    },
    "it": {
-    "name": "Analisi del sondaggio",
-    "what": "Tassi di risposta, punteggi per team con i gruppi sotto i cinque nascosti, e i fattori che muovono il coinvolgimento, dall'export del sondaggio.",
-    "example": "3.800 invitati"
+    "name": "Sondaggio di clima",
+    "what": "Da un sondaggio al successivo: punteggi per team con i gruppi sotto i cinque nascosti, commenti in cinque lingue, che cosa è cambiato davvero e se i piani d'azione hanno funzionato, con nota in Word e cartella Excel.",
+    "example": "due sondaggi dell'azienda di esempio"
    },
    "shot": {
     "from": "web",
     "copy": {
      "data/survey_responses.csv": "sample_survey_responses.csv",
-     "data/survey_instrument.csv": "sample_survey_instrument.csv"
+     "data/survey_responses_wave2.csv": "sample_survey_responses_wave2.csv",
+     "data/survey_instrument.csv": "sample_survey_instrument.csv",
+     "data/survey_comments_wave2.csv": "sample_survey_comments.csv",
+     "data/team_actions.csv": "sample_team_actions.csv"
     },
     "click": [
-     "#esempio",
-     "#calcola"
+     "#sample"
     ],
-    "wait": "#risultati",
-    "top": "#risultati"
+    "wait": "#view-results h1",
+    "top": "#view-results"
    }
   },
   {
@@ -263,19 +265,23 @@
    "repo": "strategic-workforce-plan",
    "url": "https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/",
    "en": {
-    "name": "Workforce plan scenarios",
-    "what": "Who stays, who to hire and what it costs over three years, with the skills gap read against ESCO and Eurostat vacancies.",
-    "example": "the sample organisation"
+    "name": "Workforce plan",
+    "what": "From your staff list to a plan for three to five years: who is likely to stay, what each site needs, moves between sites before hiring, hires, costs and scenarios, with documents in Word and Excel.",
+    "example": "the sample company"
    },
    "it": {
-    "name": "Scenari del piano del personale",
-    "what": "Chi resta, chi assumere e quanto costa in tre anni, con il fabbisogno di competenze letto su ESCO e sui posti vacanti Eurostat.",
-    "example": "l'organizzazione di esempio"
+    "name": "Piano del personale",
+    "what": "Dall'elenco del personale a un piano da tre a cinque anni: chi probabilmente resta, cosa serve a ogni sede, spostamenti tra sedi prima di assumere, assunzioni, costi e scenari, con documenti in Word ed Excel.",
+    "example": "l'azienda di esempio"
    },
    "shot": {
     "from": "web",
-    "wait": "#kpis .s-kpi",
-    "top": "#kpis"
+    "click": [
+     "#sample",
+     "#line [data-v='plan']"
+    ],
+    "wait": "#view-plan .s-kpi",
+    "top": "#view-plan"
    }
   },
   {
