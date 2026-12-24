@@ -24,6 +24,7 @@ COPIES = {
     "workforce-cost-model": ALL,
     "strategic-workforce-plan": ALL,
     "pay-transparency-readiness-kit": ALL,
+    "equal-value-pay-ranges": ALL,
     "job-architecture-and-levelling": ALL,
     "engagement-survey-analytics": ("peek.js",),
 }
