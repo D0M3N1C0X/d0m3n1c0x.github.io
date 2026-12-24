@@ -12,7 +12,7 @@ export const TESTS = {
       need: ["Un computer", "Un tuo foglio Excel con qualche formula"],
       tasks: [
         { goal: "Guarda la prima schermata per dieci secondi", help: "Poi torna qui, senza rileggere.", ask: "Che cosa fa questo strumento? Scrivilo con parole tue." },
-        { goal: "Trova l'errore nel cedolino di esempio", help: "Scegli «Un piccolo cedolino con una formula sbagliata» e apri l'esempio.", rate: true, ask: "In quale cella è l'errore, e perché è un errore?" },
+        { goal: "Trova l'errore nel cedolino di esempio", help: "Nell'elenco degli esempi scegli «Un piccolo cedolino con una formula sbagliata» e apri l'esempio.", rate: true, ask: "In quale cella è l'errore, e perché è un errore?" },
         { goal: "Prova con un tuo foglio", help: "Il file resta sul tuo computer: la pagina lo legge e non lo manda a nessuno. Se è un foglio di lavoro, usalo solo se puoi.", rate: true, ask: "Quante segnalazioni ti ha dato? Ce n'era una giusta, o una sbagliata? Non copiare qui i tuoi dati." },
       ],
       extra: "Quando ti capiterebbe di usarlo davvero?",
@@ -22,7 +22,7 @@ export const TESTS = {
       need: ["A computer", "An Excel sheet of yours with a few formulas"],
       tasks: [
         { goal: "Look at the first screen for ten seconds", help: "Then come back here, without reading it again.", ask: "What does this tool do? Say it in your own words." },
-        { goal: "Find the mistake in the example payroll", help: "Choose “A small payroll with one formula typed wrong” and open the example.", rate: true, ask: "Which cell is wrong, and why is it a mistake?" },
+        { goal: "Find the mistake in the example payroll", help: "In the list of examples choose “A small payroll with one formula typed wrong” and open the example.", rate: true, ask: "Which cell is wrong, and why is it a mistake?" },
         { goal: "Try it on a sheet of yours", help: "The file stays on your computer: the page reads it and sends it to nobody. If it is a work file, use it only if you are allowed to.", rate: true, ask: "How many cells did it flag? Was one of them right, or wrong? Do not copy your data here." },
       ],
       extra: "When would you really use it?",
