@@ -32,6 +32,7 @@ gives them away. Columns the tools do not know are left out unless the user tick
 | People budget | people in the company on the day of the list; someone due to leave becomes a contract end |
 | Workforce plan | the same, plus the people who left, because it learns turnover from them |
 | Pay transparency | pay multiplied by the part-time share, zloty turned into euro when the list mixes currencies |
+| Job evaluation committee | one line per job title and level, with how many women and men hold it; no person |
 | Employee survey | the date and the number of people, to estimate a response rate |
 
 **The survey is kept apart on purpose.** Its answers are anonymous, and a staff list next to them, even by department, could

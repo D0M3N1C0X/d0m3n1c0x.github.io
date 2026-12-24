@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseCsv } from "../../design/table.js";
-import { FIELDS, columns, guessDay, headcount, number, roles, view } from "../shelf.js";
+import { FIELDS, columns, genders, guessDay, headcount, number, roles, view } from "../shelf.js";
 
 let n = 0;
 const test = (name, fn) => { try { fn(); n++; } catch (e) { console.error(`failed: ${name}\n${e.message}`); process.exitCode = 1; } };
@@ -56,9 +56,19 @@ test("zloty become euro on Polish rows only, once", () => {
   assert.equal(view(list).table.rows[0].salary, "85136");
 });
 test("roles carry no person, only titles, levels and how many", () => {
-  assert.deepEqual(roles(listOf(STAFF)), [{ title: "Agent", level: "L1", people: 1, family: "Sales" }, { title: "Agent", level: "L2", people: 1, family: "Sales" }]);
+  assert.deepEqual(roles(listOf(STAFF)), [{ title: "Agent", level: "L1", people: 1, women: 1, men: 0, family: "Sales" }, { title: "Agent", level: "L2", people: 1, women: 0, men: 1, family: "Sales" }]);
 });
 
+test("women and men in a role are counted only when the codes are clear", () => {
+  const read = (...codes) => { const g = genders(codes); return g && codes.map(g); };
+  assert.deepEqual(read("F", "M"), ["women", "men"]);
+  assert.deepEqual(read("M", "H"), ["women", "men"], "Spanish: mujer, hombre");
+  assert.deepEqual(read("D", "U"), ["women", "men"], "Italian: donna, uomo");
+  assert.deepEqual(read("w", "m", "d"), ["women", "men", ""], "German: divers is neither");
+  assert.deepEqual(read("K", "M"), ["women", "men"], "Polish");
+  assert.equal(read("1", "2"), null);
+  assert.deepEqual(roles(listOf("id,department,job title,gender,exit_date\n1,A,Clerk,F,\n2,A,Clerk,M,\n3,A,Clerk,F,\n4,A,Clerk,F,2026-01-01\n")), [{ title: "Clerk", level: "", people: 3, women: 2, men: 1, family: "A" }]);
+});
 test("the day of the list is guessed from its last hire or leaver, and counts who is there then", () => {
   const list = listOf("id,department,hire_date,exit_date\n1,A,2020-01-01,\n2,A,2020-01-01,2026-10-12\n3,A,2026-11-03,\n4,A,2027-02-01,\n");
   assert.equal(guessDay(list.table, list.mapping, "2026-12-23"), "2026-11-30");
