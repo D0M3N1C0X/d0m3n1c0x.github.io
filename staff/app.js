@@ -11,6 +11,7 @@ const TOOLS = [
   { id: "budget", line: "budget", url: "../workforce-cost-model/simulator/", needs: ["department", "base_salary"] },
   { id: "plan", line: "budget", url: "../strategic-workforce-plan/tool/", needs: ["department"] },
   { id: "pay", line: "pay", url: "../pay-transparency-readiness-kit/tool/", needs: ["gender", "base_salary", "role|level|category"] },
+  { id: "ranges", line: "pay", url: "../equal-value-pay-ranges/tool/", needs: ["gender", "base_salary", "role|category"] },
   { id: "levels", line: "jobs", url: "../job-architecture-and-levelling/tool/", needs: ["role"] },
   { id: "survey", line: "people", url: "../engagement-survey-analytics/tool/", needs: [] },
 ];
