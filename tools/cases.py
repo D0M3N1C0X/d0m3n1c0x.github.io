@@ -734,11 +734,11 @@ CASES = [
         "slug": "engagement-survey-analytics",
         "repo": "engagement-survey-analytics",
         "translation": "engagement-survey-analytics-it",
-        "media": ("esa-tool", "The survey check on the example files: the columns, the dimension scores with their "
-                              "intervals, what drives engagement, results by team."),
+        "media": ("esa-tool", "The Employee survey tool on the two example surveys: the results, team by team, what "
+                              "changed from one survey to the next, and whether the action plan worked."),
         "tag": "People analytics",
         "title": "What does the survey say, and did acting on it work?",
-        "as_of": "16 December 2026",
+        "as_of": "24 December 2026",
         "client": "Velatura, the portfolio's fictional services group: 3,483 people in post in 207 teams across four "
                   "countries, the same people as in the other HR projects, whose HR team runs a yearly engagement "
                   "survey and acts on it.",
@@ -750,8 +750,8 @@ CASES = [
             "model on team counts.",
             "Evaluated a manager-support plan piloted on half of the weakest teams against the other half, and "
             "checked the estimate against the true effect.",
-            "Delivered a browser tool for the client's own survey, teams under five never shown, and a workbook "
-            "reconciled with Python.",
+            "Delivered a browser tool for the client's own surveys: teams under five never shown, two surveys "
+            "compared, a verdict on each action plan, comments in five languages; and a workbook reconciled with Python.",
         ],
         "kpis": [("15.2%", "resigned in a year in the lowest-scoring quarter of teams; 6.8% in the highest"),
                  ("+6.8", "points from the plan against its comparison group (+0.4 to +13.1)"),
@@ -771,7 +771,7 @@ CASES = [
             "A plan piloted on part of the eligible teams, so the next survey can tell the plan from chance.",
         ],
         "checked": "Statistics written from scratch and tested against closed forms (Poisson rate ratios, relative "
-                   "weights); the tool agrees with Python on 3,852 values, the workbook on 286, and the read-out is "
+                   "weights); the tool agrees with Python on 13,058 values, the workbook on 286, and the read-out is "
                    "identical on every Python version tested.",
         "links": [("Try the tool", f"{SITE}/engagement-survey-analytics/tool/"),
                   ("Open the dashboard", f"{SITE}/engagement-survey-analytics/")],
@@ -783,11 +783,11 @@ CASES = [
         "repo": "engagement-survey-analytics",
         "lang": "it",
         "translation": "engagement-survey-analytics",
-        "media": ("esa-tool", "Lo strumento sui file d'esempio: le colonne, i punteggi per dimensione con gli "
-                              "intervalli, cosa guida l'engagement, i risultati per team."),
+        "media": ("esa-tool", "Lo strumento Sondaggio di clima sui due sondaggi d'esempio: i risultati, i team, che "
+                              "cosa è cambiato da un sondaggio all'altro e se il piano d'azione ha funzionato."),
         "tag": "People analytics",
         "title": "Cosa dice il sondaggio, e agire è servito?",
-        "as_of": "16 dicembre 2026",
+        "as_of": "24 dicembre 2026",
         "client": "Velatura, il gruppo di servizi fittizio del portfolio: 3.483 persone in forza in 207 team e quattro "
                   "paesi, le stesse degli altri progetti HR, il cui HR fa un sondaggio di engagement ogni anno e agisce "
                   "sui risultati.",
@@ -799,8 +799,9 @@ CASES = [
             "modello di Poisson sui conteggi.",
             "Ho valutato un piano per i responsabili provato su metà dei team più deboli contro l'altra metà, e "
             "confrontato la stima con l'effetto vero.",
-            "Ho consegnato uno strumento nel browser per il sondaggio del cliente, team sotto i cinque mai mostrati, "
-            "e un file Excel riconciliato con Python.",
+            "Ho consegnato uno strumento nel browser per i sondaggi del cliente: team sotto i cinque mai mostrati, due "
+            "sondaggi a confronto, un verdetto su ogni piano d'azione, commenti in cinque lingue; e un file Excel "
+            "riconciliato con Python.",
         ],
         "kpis": [("15,2%", "dimessi in un anno nel quarto di team con l'engagement più basso; 6,8% nel più alto"),
                  ("+6,8", "punti dal piano rispetto al gruppo di confronto (da +0,4 a +13,1)"),
@@ -822,7 +823,7 @@ CASES = [
             "Un piano provato su una parte dei team idonei, così il sondaggio seguente distingue il piano dal caso.",
         ],
         "checked": "Statistica scritta da zero e verificata su risultati noti (rapporti di tassi di Poisson, pesi "
-                   "relativi); lo strumento coincide con Python su 3.852 valori, l'Excel su 286, e il rapporto è "
+                   "relativi); lo strumento coincide con Python su 13.058 valori, l'Excel su 286, e il rapporto è "
                    "identico su ogni versione di Python provata.",
         "links": [("Prova lo strumento", f"{SITE}/engagement-survey-analytics/tool/?lang=it"),
                   ("Apri la dashboard (inglese)", f"{SITE}/engagement-survey-analytics/")],

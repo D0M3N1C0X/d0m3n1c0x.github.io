@@ -7,6 +7,7 @@ the screenshots into an animated WebP, and the strongest frame is saved as a sti
     .venv/bin/python tools/record.py vimeo      # one scene
 """
 import io
+import os
 import sys
 from pathlib import Path
 
@@ -157,15 +158,14 @@ SCENES = {
         (scroll_to("#h-drv", -20), 2600),
         (scroll_to("#h-team", -20), 2600),
     ], 3),
-    # the survey check: the example files, the columns, scores, drivers, teams
-    "esa-tool": ("https://d0m3n1c0x.github.io/engagement-survey-analytics/tool/", [
-        (nothing, 1400),
-        (lambda p: (p.click("#esempio"), p.wait_for_selector("#tab-items input")), 1600),
-        (lambda p: (p.click("#calcola"), p.wait_for_selector("#kpis .s-kpi")), 600),
-        (scroll_to("#kpis", -90), 2600),
-        (scroll_to("#tab-drv", -140), 2600),
-        (scroll_to("#tab-grp", -140), 2400),
-    ], 3),
+    # the Employee survey tool on the sample company: results, teams, the change between surveys, the plans
+    "esa-tool": ("https://d0m3n1c0x.github.io/engagement-survey-analytics/tool/?lang=en", [
+        (lambda p: p.wait_for_selector("#sample:enabled"), 1200),
+        (lambda p: (p.click("#sample"), p.wait_for_selector("#view-results h1", state="visible")), 2800),
+        (lambda p: p.click("#line [data-v='teams']"), 2400),
+        (lambda p: p.click("#line [data-v='compare']"), 2800),
+        (lambda p: p.click("#line [data-v='plans']"), 2800),
+    ], 1),
 }
 
 
@@ -191,7 +191,8 @@ def record(name: str, browser) -> None:
 
 if __name__ == "__main__":
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="chrome")
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"),
+                                     channel=None if os.environ.get("CHROMIUM") else "chrome")
         for name in sys.argv[1:] or SCENES:
             record(name, browser)
         browser.close()
