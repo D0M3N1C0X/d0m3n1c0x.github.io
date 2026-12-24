@@ -32,6 +32,7 @@ TEXT = {
                 "never uploaded.",
         "facts": [("{n}", "tools, each opened on an example in one click"), ("0", "files uploaded: every calculation runs in the page"),
                   ("2", "languages, English and Italian, in every tool"), ("CI", "checks each tool's numbers against its repository's code")],
+        "staff": ("One staff list for the HR tools", "Load it once: budget, workforce plan, pay gap and job levels find it, on your device only and locked with your password.", "Load your staff list"),
         "stages": {"beyond": "Beyond HR"},
         "open": "Open the tool", "example": "Example: {x}", "project": "The project", "question": "The question",
         "pic": "{name}, on its example",
@@ -50,6 +51,7 @@ TEXT = {
                 "viene mai caricato online.",
         "facts": [("{n}", "strumenti, ognuno con un esempio a un clic"), ("0", "file caricati online: ogni calcolo avviene nella pagina"),
                   ("2", "lingue, italiano e inglese, in ogni strumento"), ("CI", "verifica i numeri di ogni strumento contro il codice del suo repo")],
+        "staff": ("Un solo organico per gli strumenti HR", "Caricalo una volta: budget, piano del personale, divario retributivo e livelli lo trovano, solo sul tuo dispositivo e chiuso con la tua password.", "Carica il tuo organico"),
         "stages": {"beyond": "Oltre l'HR"},
         "open": "Apri lo strumento", "example": "Esempio: {x}", "project": "Il progetto", "question": "La domanda",
         "pic": "{name}, sul suo esempio",
@@ -78,6 +80,8 @@ h3 a{color:var(--ink)}h3 a:hover{color:var(--accent)}
 .go{display:inline-flex;align-items:center;min-height:46px;padding:9px 20px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700}
 .go:hover{text-decoration:none;filter:brightness(1.08)}
 .proj{font-size:16px}
+.staff{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:40px;padding:22px 26px;border:5px solid #ffc22e;border-radius:22px;background:var(--surface)}
+.staff h2{font-size:25px;margin:0 0 4px}.staff p{margin:0;max-width:62ch;color:var(--ink-soft)}
 @media (max-width:400px){.grid{grid-template-columns:1fr}}
 """
 
@@ -151,7 +155,9 @@ def page(lang: str, tools: dict, portfolio: dict) -> str:
 <p class="lede">{e(t['lede'])}</p>
 <ul class="facts">{''.join(f'<li><b>{e(v.format(n=n))}</b><span>{e(s)}</span></li>' for v, s in t['facts'])}</ul>
 </div></header>
-<main class="wrap">"""]
+<main class="wrap">
+<div class="staff"><div><h2>{e(t['staff'][0])}</h2><p>{e(t['staff'][1])}</p></div>
+<a class="go" href="../staff/?lang={lang}">{e(t['staff'][2])}</a></div>"""]
     for stage in STAGE_ORDER:
         group = [x for x in tools["tools"] if stage_of(nodes[x["node"]]) == stage]
         if not group:
