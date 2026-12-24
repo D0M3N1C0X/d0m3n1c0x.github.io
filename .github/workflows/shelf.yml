@@ -1,0 +1,31 @@
+name: shelf
+
+# The staff list shared by the HR tools (shelf/): its own tests, and the copies in the tools' repositories are the same.
+on:
+  push:
+    branches: [main]
+    paths: ["shelf/**", "design/**", "tools/shelf.py", "tools/map_check.py", ".github/workflows/shelf.yml"]
+  pull_request:
+    paths: ["shelf/**", "design/**", "tools/shelf.py", "tools/map_check.py", ".github/workflows/shelf.yml"]
+  schedule:
+    - cron: "37 6 * * 1"   # every Monday: a copy may have changed in another repository
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Keeping, locking and opening a list
+        run: node shelf/tests/shelf.test.mjs
+      - name: The copies in the tools are the same
+        run: python tools/shelf.py

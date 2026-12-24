@@ -54,6 +54,18 @@ python3 tools/try.py --check    # what CI runs
 .venv/bin/python tools/try_shots.py   # retake the pictures from the sibling clones (needs playwright)
 ```
 
+## One staff list for the HR tools
+
+`staff/` ([live](https://d0m3n1c0x.github.io/staff/)) is where a company loads its staff list once. The People budget, the
+workforce plan and the pay transparency tool find it, on that device only and locked with a password; the employee survey
+learns only how many people there are. The code is in [`shelf/`](shelf/README.md), copied unchanged into each tool:
+
+```bash
+python3 tools/shelf.py --apply ..    # copy it into the sibling clones
+python3 tools/shelf.py               # what CI runs: the copies on GitHub are the same
+node shelf/tests/shelf.test.mjs
+```
+
 ## The Orditura demo
 
 `orditura/` ([live](https://d0m3n1c0x.github.io/orditura/)) is a demo of Orditura, an HR app for very small Italian companies.

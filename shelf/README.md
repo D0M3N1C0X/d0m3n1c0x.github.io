@@ -1,0 +1,45 @@
+# The staff shelf
+
+One staff list for every HR tool of the portfolio, kept in the browser and locked with a password.
+
+All the tools live on `d0m3n1c0x.github.io`, so they share the browser's storage. A list kept by one can be opened by
+another, and nothing is sent anywhere.
+
+| File | What it does |
+|---|---|
+| `peek.js` | Reads what is not secret: the date, how many people, which kinds of column. It cannot open the list |
+| `shelf.js` | Reads the columns, locks the list, opens it, and gives each tool the view it needs |
+| `strip.js` | The strip under a tool's file box, and the dialogs to keep, open and delete, in English and Italian |
+| `shelf.css` | Their look; each tool gives its own accent colour |
+
+## What is kept
+
+One record in IndexedDB (`staff-shelf`), for 90 days, deleted at the next visit after that. The rows are encrypted with
+AES-256-GCM; the key comes from the password through PBKDF2-SHA-256, 600,000 rounds. The password is never stored, so each
+tool asks for it, and a lost password means loading the file again. The part anyone can read is bound to the locked part:
+change it and the list no longer opens.
+
+It is locked, not only stored, because every page of the site shares the same storage, and some of them load a visit counter
+from another site.
+
+Columns with names, emails, tax codes, phone numbers or bank accounts never stay, whether the header or the content
+gives them away. Columns the tools do not know are left out unless the user ticks them.
+
+## What each tool gets
+
+| Tool | Gets |
+|---|---|
+| People budget | people in the company on the day of the list; someone due to leave becomes a contract end |
+| Workforce plan | the same, plus the people who left, because it learns turnover from them |
+| Pay transparency | pay multiplied by the part-time share, zloty turned into euro when the list mixes currencies |
+| Employee survey | the date and the number of people, to estimate a response rate |
+
+**The survey is kept apart on purpose.** Its answers are anonymous, and a staff list next to them, even by department, could
+point to a person. It carries `peek.js` only, never writes to the shelf, and a test in its repository fails if that changes.
+
+## Limits
+
+- One device and one browser: a list kept in Chrome is not found by Safari, or by a private window.
+- A browser may clear its storage by itself. Safari does after seven days of use without a visit to the site.
+- One list at a time.
+- Tried on the sample company and on invented files, not yet on a real company's.
