@@ -263,19 +263,23 @@
    "repo": "strategic-workforce-plan",
    "url": "https://d0m3n1c0x.github.io/strategic-workforce-plan/tool/",
    "en": {
-    "name": "Workforce plan scenarios",
-    "what": "Who stays, who to hire and what it costs over three years, with the skills gap read against ESCO and Eurostat vacancies.",
-    "example": "the sample organisation"
+    "name": "Workforce plan",
+    "what": "From your staff list to a plan for three to five years: who is likely to stay, what each site needs, moves between sites before hiring, hires, costs and scenarios, with documents in Word and Excel.",
+    "example": "the sample company"
    },
    "it": {
-    "name": "Scenari del piano del personale",
-    "what": "Chi resta, chi assumere e quanto costa in tre anni, con il fabbisogno di competenze letto su ESCO e sui posti vacanti Eurostat.",
-    "example": "l'organizzazione di esempio"
+    "name": "Piano del personale",
+    "what": "Dall'elenco del personale a un piano da tre a cinque anni: chi probabilmente resta, cosa serve a ogni sede, spostamenti tra sedi prima di assumere, assunzioni, costi e scenari, con documenti in Word ed Excel.",
+    "example": "l'azienda di esempio"
    },
    "shot": {
     "from": "web",
-    "wait": "#kpis .s-kpi",
-    "top": "#kpis"
+    "click": [
+     "#sample",
+     "#line [data-v='plan']"
+    ],
+    "wait": "#view-plan .s-kpi",
+    "top": "#view-plan"
    }
   },
   {
