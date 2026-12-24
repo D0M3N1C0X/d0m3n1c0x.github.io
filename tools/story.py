@@ -57,7 +57,7 @@ STEPS = {
          "and it already meets 3 of the 21 provider duties.",
          f"{REPO}/ai-act-hr-readiness-kit"),
         ("January 2027 and 2028", "What should each job pay, and what range do we publish?", "equal-value-pay-ranges",
-         "Ranges by grade, not by job family: €3.02M a year brings 824 people to the new minimum over two January "
+         "Ranges by grade, not by job family: €4.85M a year brings 1,154 people to the new minimum over two January "
          "reviews, and 144 ranges are ready to put in job ads.",
          f"{REPO}/equal-value-pay-ranges"),
         ("FY2027", "What will people cost next year?", "workforce-cost-model",
@@ -113,7 +113,7 @@ STEPS = {
          "rischio di cui Velatura è fornitore, e soddisfa già 3 dei 21 obblighi del fornitore.",
          f"{REPO}/ai-act-hr-readiness-kit"),
         ("Gennaio 2027 e 2028", "Quanto deve pagare ogni ruolo, e che fascia pubblichiamo?", "equal-value-pay-ranges",
-         "Fasce per grado, non per famiglia: 3,02 milioni di euro l'anno portano 824 persone al nuovo minimo in due "
+         "Fasce per grado, non per famiglia: 4,85 milioni di euro l'anno portano 1.154 persone al nuovo minimo in due "
          "revisioni di gennaio, e 144 fasce sono pronte per gli annunci.",
          f"{REPO}/equal-value-pay-ranges"),
         ("FY2027", "Quanto costeranno le persone l'anno prossimo?", "workforce-cost-model",
