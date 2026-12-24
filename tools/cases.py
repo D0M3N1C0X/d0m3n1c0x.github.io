@@ -255,11 +255,11 @@ CASES = [
         "slug": "strategic-workforce-plan",
         "repo": "strategic-workforce-plan",
         "translation": "strategic-workforce-plan-it",
-        "media": ("swp-tool", "The scenario tool: fast growth against the base case, then a tight labour market, with "
-                              "today's staff still here, demand, headcount and hires year by year."),
+        "media": ("swp-tool", "The workforce plan tool on the sample company: the plan year by year, the needs behind it, "
+                              "the moves between sites and the scenarios side by side."),
         "tag": "Workforce planning",
         "title": "Who stays, who to hire, and what it costs",
-        "as_of": "1 December 2026",
+        "as_of": "24 December 2026",
         "client": "The portfolio's employer, 3,443 people in Milan, Kraków, Munich and Barcelona, planning FY2027 to "
                   "FY2029.",
         "question": "How many of today's people will still be here in three years, what will the business need, how many "
@@ -271,7 +271,9 @@ CASES = [
             "rules, copied at a pinned checksum, so the two models plan the same year the same way.",
             "Read pension ages in the texts of four countries, set time to hire from Eurostat's vacancy rates and mapped "
             "each role to ESCO's skills to see which gaps internal moves could fill.",
-            "Built the plan three ways that agree: Python, a live Excel model and a scenario tool.",
+            "Built the plan three ways that agree: Python, a live Excel model and a scenario page.",
+            "Built a browser tool an employer runs on its own staff list: turnover from its own leavers, needs by site, "
+            "moves between sites before hiring. No data leaves the computer.",
         ],
         "kpis": [("2,418", "of today's 3,443 still here in June 2029, before any hiring"),
                  ("1,879", "hires in three years; 22% of hires leave within their first year"),
@@ -290,11 +292,12 @@ CASES = [
             "Demand drivers from the business, team by team, instead of illustrative ones.",
             "The client's own job architecture in place of ESCO occupations, to measure skills overlap properly.",
         ],
-        "checked": "The Excel model checked against Python on 750 values and recalculated by LibreOffice in CI; the tool "
-                   "on 7,938 values in six scenarios; workforce-cost-model's rules and the employee file at pinned "
+        "checked": "The Excel model checked against Python on 750 values and recalculated by LibreOffice in CI; the "
+                   "scenario page on 7,938 values and the tool for employers on 7,644 in 26 plans, with a sample plan "
+                   "of its own, so its figures are not the report's; workforce-cost-model's rules and the employee file at pinned "
                    "checksums; pension ages, Eurostat and ESCO read at source on 30 November 2026.",
         "links": [("Read the report", f"{SITE}/strategic-workforce-plan/"),
-                  ("Try the scenario tool", f"{SITE}/strategic-workforce-plan/tool/")],
+                  ("Try the tool", f"{SITE}/strategic-workforce-plan/tool/")],
         "skills": ["Workforce planning", "Markov models", "Forecast validation", "Excel modelling", "Python"],
     },
     {
@@ -302,12 +305,11 @@ CASES = [
         "repo": "strategic-workforce-plan",
         "lang": "it",
         "translation": "strategic-workforce-plan",
-        "media": ("swp-tool", "Lo strumento degli scenari: crescita forte contro lo scenario base, poi un mercato del "
-                              "lavoro teso, con il personale di oggi ancora presente, il fabbisogno, l'organico e le "
-                              "assunzioni anno per anno."),
+        "media": ("swp-tool", "Lo strumento Piano del personale sull'azienda di esempio: il piano anno per anno, il "
+                              "fabbisogno da cui nasce, gli spostamenti tra sedi e gli scenari a confronto."),
         "tag": "Pianificazione del personale",
         "title": "Chi resta, chi assumere e quanto costa",
-        "as_of": "1 dicembre 2026",
+        "as_of": "24 dicembre 2026",
         "client": "Il datore di lavoro del portfolio, 3.443 persone a Milano, Cracovia, Monaco e Barcellona, che pianifica "
                   "dal FY2027 al FY2029.",
         "question": "Quante delle persone di oggi ci saranno ancora tra tre anni, di quante ne avrà bisogno il business, "
@@ -323,7 +325,9 @@ CASES = [
             "vacanti Eurostat e collegato ogni ruolo alle competenze ESCO, per vedere quali buchi la mobilità interna "
             "può coprire.",
             "Ho costruito il piano in tre forme che danno lo stesso risultato: Python, un modello Excel con formule "
-            "vive e uno strumento per gli scenari.",
+            "vive e una pagina per gli scenari.",
+            "Ho costruito uno strumento nel browser che l'azienda usa sul proprio elenco del personale: turnover dalle "
+            "sue uscite, fabbisogno per sede, spostamenti tra sedi prima di assumere. Nessun dato lascia il computer.",
         ],
         "kpis": [("2.418", "delle 3.443 persone di oggi ancora presenti a giugno 2029, prima di assumere"),
                  ("1.879", "assunzioni in tre anni; il 22% dei nuovi assunti esce entro il primo anno"),
@@ -345,8 +349,9 @@ CASES = [
             "L'architettura dei ruoli del cliente al posto delle professioni ESCO, per misurare bene le competenze in "
             "comune.",
         ],
-        "checked": "Il modello Excel verificato su Python su 750 valori e ricalcolato da LibreOffice nella CI; lo "
-                   "strumento su 7.938 valori in sei scenari; le regole di workforce-cost-model e il file dei "
+        "checked": "Il modello Excel verificato su Python su 750 valori e ricalcolato da LibreOffice nella CI; la "
+                   "pagina degli scenari su 7.938 valori e lo strumento per le aziende su 7.644 in 26 piani, con un "
+                   "piano di esempio suo, quindi le cifre non sono quelle del rapporto; le regole di workforce-cost-model e il file dei "
                    "dipendenti con checksum fissati; età di pensione, Eurostat ed ESCO letti alla fonte il 30 "
                    "novembre 2026.",
         "links": [("Leggi il rapporto (inglese)", f"{SITE}/strategic-workforce-plan/"),
