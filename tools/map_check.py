@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -24,6 +25,23 @@ import map as portfolio_map  # noqa: E402
 
 RAW = "https://raw.githubusercontent.com/D0M3N1C0X/{repo}/HEAD/{path}"
 ENGINE_FILES = ["requirements.txt", "requirements-dev.txt", "pyproject.toml", ".github/workflows/ci.yml"]
+
+
+def fetch(url, tries=4):
+    """The bytes at url, or None when there is no such file. A busy server is asked again; it still fails if it stays busy."""
+    for n in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if e.code not in (429, 500, 502, 503, 504) or n == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if n == tries - 1:
+                raise
+        time.sleep(2 ** (n + 1))
 
 
 class Reader:
@@ -42,25 +60,14 @@ class Reader:
         if self.local:
             f = self.local / repo / path
             return f.read_bytes() if f.exists() else None
-        try:
-            with urllib.request.urlopen(RAW.format(repo=repo, path=path), timeout=30) as r:
-                return r.read()
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                return None
-            raise
+        return fetch(RAW.format(repo=repo, path=path))
 
     def _read(self, repo, path):
         if self.local:
             f = self.local / repo / path
             return f.read_text(encoding="utf-8") if f.exists() else None
-        try:
-            with urllib.request.urlopen(RAW.format(repo=repo, path=path), timeout=30) as r:
-                return r.read().decode("utf-8")
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                return None
-            raise
+        data = fetch(RAW.format(repo=repo, path=path))
+        return None if data is None else data.decode("utf-8")
 
 
 def main():
