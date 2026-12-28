@@ -4,9 +4,9 @@ name: shelf
 on:
   push:
     branches: [main]
-    paths: ["shelf/**", "design/**", "staff/**", "tools/shelf.py", "tools/map_check.py", ".github/workflows/shelf.yml"]
+    paths: ["shelf/**", "design/**", "staff/**", "tools/shelf.py", "tools/sample_before.py", "tools/map_check.py", ".github/workflows/shelf.yml"]
   pull_request:
-    paths: ["shelf/**", "design/**", "staff/**", "tools/shelf.py", "tools/map_check.py", ".github/workflows/shelf.yml"]
+    paths: ["shelf/**", "design/**", "staff/**", "tools/shelf.py", "tools/sample_before.py", "tools/map_check.py", ".github/workflows/shelf.yml"]
   schedule:
     - cron: "37 6 * * 1"   # every Monday: a copy may have changed in another repository
   workflow_dispatch:
@@ -31,6 +31,9 @@ jobs:
         run: |
           node staff/tests/check.test.mjs
           node staff/tests/company.test.mjs
+          node staff/tests/compare.test.mjs
+      - name: The sample of a month earlier is the one its script writes
+        run: python tools/sample_before.py && git diff --exit-code -- staff
       - name: The copies in the tools are the same
         run: python tools/shelf.py
 

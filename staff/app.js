@@ -5,6 +5,7 @@ import { download, parseCsv, readTable } from "../design/table.js";
 import { writeXlsx } from "../design/xlsx.js";
 import { FIELDS, columns, guessDay, isPolish, onChange, peek } from "../shelf/shelf.js";
 import { shelfDialogs } from "../shelf/strip.js";
+import { changes } from "./changes.js";
 import { check } from "./check.js";
 import { listOf } from "./company.js";
 import { glance } from "./glance.js";
@@ -30,6 +31,7 @@ let file = null, mapping = {}, answers = null, company = "", edit = false, kept 
 const missing = (keys) => (x) => !x.split("|").some((k) => keys.includes(k));
 const named = (keys) => keys.map((k) => k.split("|").map((f) => t(`f_${f}`)).join(` ${t("or")} `)).join(", ");
 const G = glance({ at: $("glance"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named });
+const C = changes({ at: $("changes"), i18n, fail, openKept: () => D.open(kept) });
 const have = () => (file ? Object.keys(mapping).filter((k) => mapping[k]) : kept?.keys);
 
 function take(table, name) {
@@ -127,7 +129,11 @@ function drawSteps() {
 }
 function draw() { drawMap(); drawSteps(); }
 // The company at a glance follows every change to the file, its columns and the answers; a kept list needs its password.
-const overview = () => G.show(file ? (mapping.department ? listOf({ name: file.name, company, table: file.table, mapping: Object.fromEntries(FIELDS.map(({ key }) => [key, mapping[key] || ""])), answers }) : null) : opened);
+function overview() {
+  const list = !file ? opened : mapping.department ? listOf({ name: file.name, company, table: file.table, mapping: Object.fromEntries(FIELDS.map(({ key }) => [key, mapping[key] || ""])), answers }) : null;
+  G.show(list);
+  C.show(list, file ? kept : null, (file ?? opened)?.name === "sample_staff.csv");
+}
 
 document.addEventListener("change", (e) => {
   const x = e.target, id = x.id;
@@ -167,6 +173,7 @@ document.addEventListener("click", async (e) => {
       opened = listOf({ name: file.name, company, table: file.table, mapping, answers });
       file = null; done = true;
       await look();
+      C.show(opened, null, opened.name === "sample_staff.csv");
       $("map").scrollIntoView({ block: "center", behavior: "smooth" });
     }
   }
@@ -179,7 +186,7 @@ origin.addEventListener("drop", (e) => { e.preventDefault(); origin.classList.re
 async function look() { kept = await peek(); if (!kept) done = false; draw(); }
 function words() { $("all-tools").href = i18n.lang === "it" ? "../try/it.html" : "../try/"; }
 i18n.apply(); words();
-i18n.onChange(() => { words(); draw(); G.draw(); });
+i18n.onChange(() => { words(); draw(); G.draw(); C.draw(); });
 onChange(look);
 await look();
 new ResizeObserver(tracks).observe($("map"));

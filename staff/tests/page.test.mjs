@@ -83,6 +83,35 @@ await test("one tool out of reach, and a list without pay: the rest still shows,
   assert.match(shown.ahead, /did not answer/);
   assert.equal(await wide(page), 0);
 }, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+await test("a newer list against the one kept here, then against a file, then in Excel", async (page) => {
+  const csv = (rows) => ({ name: "staff.csv", mimeType: "text/csv", buffer: Buffer.from(["Employee ID;Surname;Department;Hire date;Exit date;Salary", ...rows].join("\n")) });
+  const may = Array.from({ length: 20 }, (_, i) => `${i};Rossi;Care;2019-03-01;;30000`), june = [...may.slice(2), "1;Rossi;Sales;2019-03-01;;33000", "0;Rossi;Care;2019-03-01;2026-06-10;30000", "99;Bianchi;Care;2026-06-15;;28000"];
+  await page.goto(base);
+  await page.setInputFiles("#file", csv([...may, "98;Verdi;Care;2026-05-04;;30000"]));
+  await page.click("#keep"); await page.fill("#shelf-pass", PASSWORD); await page.fill("#shelf-pass-2", PASSWORD); await page.click("#shelf-ok");
+  await page.waitForSelector("#stops .is-lit");
+  await page.setInputFiles("#file", csv(june));
+  await page.click("[data-changes=kept]"); await page.fill("#shelf-pass", PASSWORD); await page.click("#shelf-ok");
+  await page.waitForSelector(".flow");
+  const flow = async () => (await page.locator(".flow b").allTextContents()).join(" ");
+  assert.equal(await flow(), "21 −2 +1 1 20");
+  assert.match(await page.locator(".odd").innerText(), /without a leaving date\.\s+98/);
+  assert.doesNotMatch(await page.locator("#compare").innerText(), /Rossi|Bianchi|Verdi/, "no name, even while the file is open");
+  const [file] = await Promise.all([page.waitForEvent("download"), page.click("[data-changes=save]")]);
+  assert.equal(file.suggestedFilename(), "staff_changes_2026-06-30.xlsx");
+  await page.click("[data-changes=close]");
+  await page.setInputFiles("#earlier", csv(may));
+  await page.waitForSelector(".flow");
+  assert.equal((await flow()).split(" ").at(-1), "20");
+});
+await test("the sample company a month apart, on a phone", async (page) => {
+  await sample(page);
+  await page.click("[data-changes=sample]");
+  await page.waitForSelector(".flow");
+  assert.equal(await page.locator(".odd li").count(), 3, "two vanished, one cut, one very large raise");
+  for (const x of await page.locator("#compare summary").all()) await x.click();
+  assert.equal(await wide(page), 0);
+}, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 await browser.close();
 server.close();
 if (!process.exitCode) console.log(`staff page: ${done} checks pass`);
