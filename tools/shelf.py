@@ -27,6 +27,7 @@ COPIES = {
     "equal-value-pay-ranges": ALL,
     "job-architecture-and-levelling": ALL,
     "recruiting-funnel-analytics": ALL,
+    "hr-people-analytics": ALL,
     "engagement-survey-analytics": ("peek.js",),
 }
 
