@@ -57,3 +57,9 @@ main.wrap { padding-top: 36px; padding-bottom: 56px; }
   .origin { border-radius: 26px; padding: 20px 18px; }
   #stops { padding-left: 46px; } #stops a { padding: 8px 6px 8px 10px; margin-left: 2px; } #stops b { font-size: 21px; } #stops i { width: 26px; height: 26px; border-width: 5px; } #tracks path { stroke-width: 5; }
 }
+
+.check { width: 100%; border-collapse: collapse; margin: 0 0 22px; }
+.check caption { text-align: left; font-weight: 700; font-size: 19px; padding-bottom: 4px; } .check.is-fix caption { color: var(--bad); }
+.check th { text-align: left; font-weight: 600; font-size: 15px; color: var(--muted); padding: 6px 0; border-bottom: 1px solid var(--line); }
+.check td { padding: 10px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; } .check td:last-child, .check th:last-child { width: 34%; padding-left: 24px; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .check thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } .check tr, .check td { display: block; } .check tr { border-bottom: 1px solid var(--line-soft); padding: 10px 0; } .check td, .check td:last-child { border: 0; padding: 0; width: auto; } .check td:last-child { color: var(--muted); } .check td:last-child::before { content: attr(data-label) ": "; } }
