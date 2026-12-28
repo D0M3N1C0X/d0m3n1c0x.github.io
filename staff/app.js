@@ -1,12 +1,12 @@
 // The page where the staff list is loaded once: the file, its columns, how pay is written, the password, and the tools
 // that will find it. Keeping, locking and opening are in ../shelf/shelf.js, the same files each tool carries.
 import { createI18n } from "../design/i18n.js";
-import { download, parseCsv, readTable } from "../design/table.js";
-import { writeXlsx } from "../design/xlsx.js";
+import { parseCsv, readTable } from "../design/table.js";
 import { FIELDS, columns, guessDay, isPolish, onChange, peek } from "../shelf/shelf.js";
 import { shelfDialogs } from "../shelf/strip.js";
 import { changes } from "./changes.js";
-import { check } from "./check.js";
+import { mend } from "./mend.js";
+import { repair } from "./repair.js";
 import { listOf } from "./company.js";
 import { glance } from "./glance.js";
 import { TEXT } from "./text.js";
@@ -32,11 +32,15 @@ const missing = (keys) => (x) => !x.split("|").some((k) => keys.includes(k));
 const named = (keys) => keys.map((k) => k.split("|").map((f) => t(`f_${f}`)).join(` ${t("or")} `)).join(", ");
 const G = glance({ at: $("glance"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named });
 const C = changes({ at: $("changes"), i18n, fail, openKept: () => D.open(kept) });
+const K = repair({ i18n, changed: () => { guess(); draw(); overview(); } });
+// the day the list describes, read from its dates until the person says it
+function guess() { if (!file.dayGiven) answers.snapshot = guessDay(file.table, mapping); }
 const have = () => (file ? Object.keys(mapping).filter((k) => mapping[k]) : kept?.keys);
 
 function take(table, name) {
   if (!table.rows.length) throw new Error(t("eEmpty"));
-  file = { name, table };
+  file = { name, loaded: table, steps: [], table: mend(table, [], {}, {}) };
+  K.reset();
   done = edit = false; opened = null;
   mapping = Object.fromEntries(columns(table).filter((c) => c.key).map((c) => [c.key, c.header]));
   if (!mapping.department && mapping.team) mapping.department = mapping.team, delete mapping.team;
@@ -88,24 +92,6 @@ function tracks() {
 // ---- the three steps ------------------------------------------------------------------------------------------------------
 const field = (id, label, control, sub = "") => `<div class="s-field"><label for="${id}">${esc(label)}</label>${control}${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
 const select = (id, list, value) => `<select id="${id}">${list.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(value) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
-// ---- the check: what would give a wrong number, with the lines to correct
-const whole = (x) => i18n.number(Math.round(x)), dayName = (d) => new Intl.DateTimeFormat(i18n.lang === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d));
-const says = (x) => t(`k_${x.code}`, { c: x.header, v: x.detail?.value ?? x.detail?.values?.join(", ") ?? "", d: x.detail?.date ? dayName(x.detail.date) : "", m: x.detail?.mid ? whole(x.detail.mid) : "" });
-let found = [];
-function drawCheck() {
-  found = check(file.table, mapping, answers);
-  const where = (x) => (!x.cells.length ? t("kAll") : x.cells.slice(0, 8).map((c) => c.line).join(", ") + (x.cells.length > 8 ? ` ${t("kMore", { n: i18n.number(x.cells.length - 8) })}` : ""));
-  const group = (level, title) => { const xs = found.filter((x) => x.level === level); return xs.length ? `<table class="check is-${level}"><caption>${esc(t(title))}</caption><thead><tr><th scope="col">${esc(t("kWhat"))}</th><th scope="col">${esc(t("kWhere"))}</th></tr></thead><tbody>${xs.map((x) => `<tr><td>${esc(says(x))}</td><td data-label="${esc(t("kWhere"))}">${esc(where(x))}</td></tr>`).join("")}</tbody></table>` : ""; };
-  return `<section class="s-card" id="check"><h2><span class="s-step">3</span>${esc(t("kT"))}</h2><p class="s-sub">${esc(found.length ? t("kSub") : t("kClean", { n: i18n.number(file.table.rows.length) }))}</p>
-    ${group("fix", "kFix")}${group("look", "kLook")}${found.some((x) => x.cells.length) ? `<button type="button" class="s-btn is-small" id="fixes">${esc(t("kGet"))}</button>` : ""}</section>`;
-}
-// The lines to correct, by employee number only: no name goes into the file.
-function saveFixes() {
-  const { rows, lines } = file.table, id = new Map(rows.map((r, i) => [lines?.[i] ?? i + 2, mapping.employee_id ? String(r[mapping.employee_id] ?? "") : ""]));
-  const out = found.flatMap((x) => x.cells.map((c) => [c.line, id.get(c.line), x.header, c.value, t(x.level === "fix" ? "kFix" : "kLook"), says(x)])).sort((a, b) => a[0] - b[0]);
-  const first = (s) => s[0].toUpperCase() + s.slice(1);
-  download(writeXlsx([{ name: t("kSheet"), widths: [8, 18, 22, 22, 16, 90], rows: [[t("kLine"), first(t("f_employee_id")), t("kColumn"), t("kValue"), t("kKind"), t("kWhat")], ...out] }]), `${t("kFile")}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-}
 function drawSteps() {
   $("keeping").innerHTML = "";
   if (!file) { $("steps").innerHTML = done ? `<p class="done" role="status">${esc(t("s3done"))}</p>` : ""; return; }
@@ -124,7 +110,7 @@ function drawSteps() {
     ${pay && polish && a.pln ? field("a-eurPln", t("fx"), `<input type="number" id="a-eurPln" min="1" max="10" step="0.0001" value="${a.eurPln}">`) : ""}</div></section>`;
   const keep = `<section class="s-card"><h2><span class="s-step">4</span>${esc(t("s3"))}</h2><p class="s-sub">${esc(t("s3sub"))}</p><div class="s-fields">${field("company", t("company"), `<input id="company" maxlength="80" autocomplete="off" value="${esc(company)}">`)}</div>
     <div class="s-actions"><button type="button" class="s-btn is-primary" id="keep">${esc(t("keep"))}</button></div></section>`;
-  $("steps").innerHTML = cols + read + drawCheck();
+  $("steps").innerHTML = cols + read + K.draw(file, mapping, answers);
   $("keeping").innerHTML = keep;
 }
 function draw() { drawMap(); drawSteps(); }
@@ -145,8 +131,9 @@ document.addEventListener("change", (e) => {
     if (k === "multiplier") answers[k] = +x.value;
     else if (k === "paid" || k === "pln") answers[k] = x.value === "1";
     else if (k === "eurPln") { const v = Number(x.value); if (v > 0) answers[k] = v; }
-    else if (x.value) answers[k] = x.value;
+    else if (x.value) { answers[k] = x.value; if (k === "snapshot") file.dayGiven = true; }
   } else return;
+  file.table = mend(file.loaded, file.steps, mapping, answers);                              // the corrections follow the columns
   draw();
   $(id)?.focus();
   overview();
@@ -154,7 +141,6 @@ document.addEventListener("change", (e) => {
 document.addEventListener("click", async (e) => {
   const id = e.target.closest("button")?.id;
   if (id === "edit") { edit = true; draw(); $("m-employee_id").focus(); }
-  else if (id === "fixes") saveFixes();
   else if (id === "forget") { if (await D.forget()) { done = false; opened = null; await look(); overview(); } }
   else if (id === "see") {
     const list = kept && await D.open(kept);
@@ -164,7 +150,7 @@ document.addEventListener("click", async (e) => {
       const r = await fetch("sample_staff.csv");
       if (!r.ok) throw new Error(String(r.status));
       take(parseCsv(await r.text(), FIELDS), "sample_staff.csv");
-      company = "Velatura"; answers.snapshot = "2026-06-30";
+      company = "Velatura"; answers.snapshot = "2026-06-30"; file.dayGiven = true;
       fail(""); draw(); overview(); $("steps").scrollIntoView({ block: "start", behavior: "smooth" });
     } catch (err) { fail(t("eFile", { f: "sample_staff.csv", e: err.message })); }
   } else if (id === "keep") {

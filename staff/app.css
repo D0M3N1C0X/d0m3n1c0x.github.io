@@ -64,6 +64,17 @@ main.wrap { padding-top: 36px; padding-bottom: 56px; }
 .check td { padding: 10px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; } .check td:last-child, .check th:last-child { width: 34%; padding-left: 24px; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .check thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } .check tr, .check td { display: block; } .check tr { border-bottom: 1px solid var(--line-soft); padding: 10px 0; } .check td, .check td:last-child { border: 0; padding: 0; width: auto; } .check td:last-child { color: var(--muted); } .check td:last-child::before { content: attr(data-label) ": "; } }
 
+.check .has-form td { border-bottom: 0; padding-bottom: 2px; } .check .form td:last-child { width: auto; padding: 0 0 12px; }
+#check summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 8px 0; width: fit-content; min-height: 24px; }
+.mend, .made ul { list-style: none; margin: 0; padding: 0; } .mend li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: end; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.mend p { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; } .mend p b { color: var(--ink); } .mend small { display: block; color: var(--muted); }
+.mend li > div { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; } .mend label span { display: block; font-size: 14px; color: var(--muted); }
+.mend :is(input, select) { font: inherit; font-size: 16px; min-height: 44px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--muted); border-radius: 8px; background: var(--surface, transparent); color: var(--ink); } .mend [aria-invalid] { border-color: var(--bad); outline: 2px solid var(--bad); }
+.mend + * + .s-btn { margin-top: 6px; } .wrong { color: var(--bad); font-weight: 600; margin: 4px 0 8px; } .wrong:empty, .said:empty { display: none; } .said { font-weight: 600; margin: 0 0 18px; }
+.made { margin-top: 28px; padding-top: 20px; border-top: 2px solid var(--line); } .made h3 { font-size: 19px; margin: 0 0 6px; }
+.made li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); } .made li p { margin: 0; overflow-wrap: anywhere; } .made s { color: var(--muted); } .made .s-sub { margin-top: 14px; }
+@media (max-width: 640px) { .mend li { grid-template-columns: 1fr; } .check .form { padding: 0; } .check .form td:last-child { color: var(--ink); } .check .form td:last-child::before { content: none; } .check .has-form { border: 0; padding-bottom: 0; } }
+
 /* the company at a glance: one line, a stop for each figure, then the places side by side */
 .glance { margin: 8px 0 32px; scroll-margin-top: 20px; } #glance { scroll-margin-top: 20px; }
 .board { background: #141a46; color: #fff; border-radius: 28px; padding: 32px 32px 28px; }
