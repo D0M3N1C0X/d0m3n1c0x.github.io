@@ -4,9 +4,9 @@ name: shelf
 on:
   push:
     branches: [main]
-    paths: ["shelf/**", "design/**", "tools/shelf.py", "tools/map_check.py", ".github/workflows/shelf.yml"]
+    paths: ["shelf/**", "design/**", "staff/**", "tools/shelf.py", "tools/map_check.py", ".github/workflows/shelf.yml"]
   pull_request:
-    paths: ["shelf/**", "design/**", "tools/shelf.py", "tools/map_check.py", ".github/workflows/shelf.yml"]
+    paths: ["shelf/**", "design/**", "staff/**", "tools/shelf.py", "tools/map_check.py", ".github/workflows/shelf.yml"]
   schedule:
     - cron: "37 6 * * 1"   # every Monday: a copy may have changed in another repository
   workflow_dispatch:
@@ -27,5 +27,7 @@ jobs:
           python-version: "3.13"
       - name: Keeping, locking and opening a list
         run: node shelf/tests/shelf.test.mjs
+      - name: The check of the list on its page
+        run: node staff/tests/check.test.mjs
       - name: The copies in the tools are the same
         run: python tools/shelf.py

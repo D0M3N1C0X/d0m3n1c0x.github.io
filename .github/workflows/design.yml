@@ -19,6 +19,10 @@ jobs:
           node-version: "22"
       - name: Tables and column matching
         run: node design/tests/table.test.mjs
+      - name: Figures, dates, women and men, countries
+        run: node design/tests/values.test.mjs
+      - name: Unusual and damaged files
+        run: node design/tests/files.test.mjs
       - name: Excel reading and writing
         run: OUT="$RUNNER_TEMP/roundtrip.xlsx" node design/tests/xlsx.test.mjs
       - name: A written file opens in openpyxl

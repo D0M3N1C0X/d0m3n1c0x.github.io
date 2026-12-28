@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseCsv } from "../../design/table.js";
-import { FIELDS, columns, genders, guessDay, headcount, number, roles, view } from "../shelf.js";
+import { FIELDS, columns, genders, guessDay, headcount, roles, view } from "../shelf.js";
 
 let n = 0;
 const test = (name, fn) => { try { fn(); n++; } catch (e) { console.error(`failed: ${name}\n${e.message}`); process.exitCode = 1; } };
@@ -22,8 +22,14 @@ test("the choices made in a tool win over the guesses", () => {
   const cols = columns(parseCsv("who,unit,salary,pay\n1,A,10,20\n", FIELDS), { employee_id: "who", base_salary: "pay", department: "" });
   assert.deepEqual(cols.map((c) => c.key), ["employee_id", null, null, "base_salary"]);
 });
-test("figures with a comma, a point, or both kinds in one file", () => {
-  assert.deepEqual([number("30.000,50", true), number("0.8", true), number("30.000", true), number("30,000.5", false), number("80%", false)], [30000.5, 0.8, 30000, 30000.5, 80]);
+test("cells are read from the whole column before anyone is left out", () => {
+  const list = listOf("id;department;role;sesso;salary;fte;hire_date;exit_date\n1;A;Clerk;M;1.234,50;0.5;03/04/2020;\n2;A;Clerk;H;30.000;1.000;04/05/2021;\n3;A;Clerk;H;31.000;0.875;01/31/2020;06/30/2026\n"), v = view(list);
+  assert.deepEqual(v.table.rows.map((r) => [r.sesso, r.salary, r.fte, r.hire_date]), [["F", 1234.5, 0.5, "2020-03-04"], ["M", 30000, 1, "2021-04-05"]]);
+  assert.deepEqual(roles(list).map((r) => [r.women, r.men]), [[1, 1]]);
+});
+test("what cannot be read stays as it was written", () => {
+  const v = view(listOf("id,department,salary,hire_date,birth_date\n1,A,ask Anna,soon,1980\n"));
+  assert.deepEqual(v.table.rows[0], { id: "1", department: "A", salary: "ask Anna", hire_date: "soon", birth_date: "1980" });
 });
 
 const STAFF = "employee_id,department,role,level,gender,birth_date,fte,base_salary,shift_allowance,hire_date,exit_date,contract_end\n"
@@ -53,7 +59,7 @@ test("zloty become euro on Polish rows only, once", () => {
   const list = listOf("id,department,country,salary,night allowance\n1,A,Polska,85136,425.68\n2,A,IT,30000,100\n", { pln: true, eurPln: 4.2568 }), v = view(list, { euro: true });
   assert.deepEqual(v.table.rows.map((r) => [Number(r.salary), Number(r["night allowance"])]), [[20000, 100], [30000, 100]]);
   assert.equal(v.answers.pln, false);
-  assert.equal(view(list).table.rows[0].salary, "85136");
+  assert.equal(view(list).table.rows[0].salary, 85136);
 });
 test("roles carry no person, only titles, levels and how many", () => {
   assert.deepEqual(roles(listOf(STAFF)), [{ title: "Agent", level: "L1", people: 1, women: 1, men: 0, family: "Sales" }, { title: "Agent", level: "L2", people: 1, women: 0, men: 1, family: "Sales" }]);

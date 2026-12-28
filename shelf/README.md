@@ -25,6 +25,12 @@ from another site.
 Columns with names, emails, tax codes, phone numbers or bank accounts never stay, whether the header or the content
 gives them away. Columns the tools do not know are left out unless the user ticks them.
 
+Figures, dates and the codes for women and men are read when a tool asks for its view, from the whole list, with
+[design/values.js](../design/README.md#reading-a-cell). Every tool gets the same person with the same pay.
+
+Before the list is kept, [its page](../staff/) checks it ([check.js](../staff/check.js)): totals counted as people, repeated
+employee numbers, impossible dates, monthly pay among yearly pay. It names the lines, and writes them to an Excel file.
+
 ## What each tool gets
 
 | Tool | Gets |
