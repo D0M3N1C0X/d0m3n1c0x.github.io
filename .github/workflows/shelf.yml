@@ -28,6 +28,28 @@ jobs:
       - name: Keeping, locking and opening a list
         run: node shelf/tests/shelf.test.mjs
       - name: The check of the list on its page
-        run: node staff/tests/check.test.mjs
+        run: |
+          node staff/tests/check.test.mjs
+          node staff/tests/company.test.mjs
       - name: The copies in the tools are the same
         run: python tools/shelf.py
+
+  page:
+    # The staff page in a browser, with the tools it asks for the company at a glance as they are on their main branches.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: The four tools
+        run: |
+          for r in workforce-cost-model strategic-workforce-plan pay-transparency-readiness-kit hr-people-analytics; do
+            git clone --quiet --depth 1 "https://github.com/D0M3N1C0X/$r" "$RUNNER_TEMP/tools/$r"
+          done
+      - name: A browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.64.1
+          npx playwright install --with-deps chromium
+      - name: The page works, and the tools agree about the same people
+        run: node staff/tests/page.test.mjs "$RUNNER_TEMP/tools"

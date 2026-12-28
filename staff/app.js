@@ -6,6 +6,8 @@ import { writeXlsx } from "../design/xlsx.js";
 import { FIELDS, columns, guessDay, isPolish, onChange, peek } from "../shelf/shelf.js";
 import { shelfDialogs } from "../shelf/strip.js";
 import { check } from "./check.js";
+import { listOf } from "./company.js";
+import { glance } from "./glance.js";
 import { TEXT } from "./text.js";
 
 // needs: every entry must be in the list; an entry with "|" is satisfied by either
@@ -24,20 +26,22 @@ const i18n = createI18n(TEXT, "en"), { t } = i18n, $ = (id) => document.getEleme
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const fail = (text) => { const m = $("error"); m.textContent = text || ""; m.classList.toggle("is-shown", Boolean(text)); if (text) m.scrollIntoView({ block: "center" }); };
 
-let file = null, mapping = {}, answers = null, company = "", edit = false, kept = null, done = false;
+let file = null, mapping = {}, answers = null, company = "", edit = false, kept = null, done = false, opened = null;
 const missing = (keys) => (x) => !x.split("|").some((k) => keys.includes(k));
+const named = (keys) => keys.map((k) => k.split("|").map((f) => t(`f_${f}`)).join(` ${t("or")} `)).join(", ");
+const G = glance({ at: $("glance"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named });
 const have = () => (file ? Object.keys(mapping).filter((k) => mapping[k]) : kept?.keys);
 
 function take(table, name) {
   if (!table.rows.length) throw new Error(t("eEmpty"));
   file = { name, table };
-  done = edit = false;
+  done = edit = false; opened = null;
   mapping = Object.fromEntries(columns(table).filter((c) => c.key).map((c) => [c.key, c.header]));
   if (!mapping.department && mapping.team) mapping.department = mapping.team, delete mapping.team;
   answers = { multiplier: 1, paid: false, country: "IT", pln: false, eurPln: FX, snapshot: guessDay(table, mapping) };
 }
 async function load(f) {
-  try { take(await readTable(f, { fields: FIELDS }), f.name); fail(""); draw(); $("steps").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { fail(t("eFile", { f: f.name, e: e.message })); }
+  try { take(await readTable(f, { fields: FIELDS }), f.name); fail(""); draw(); overview(); $("steps").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { fail(t("eFile", { f: f.name, e: e.message })); }
 }
 
 // ---- the map: the list on one side, a line to each tool -----------------------------------------------------------------
@@ -46,14 +50,14 @@ function drawMap() {
   const state = file && !done ? "read" : kept ? "kept" : "empty";
   o.dataset.state = state;
   const pick = (label, main) => `<label class="s-btn${main ? " is-primary" : ""}"><input type="file" id="file" accept=".xlsx,.csv,text/csv">${esc(label)}</label>`;
-  const btn = (id, label) => `<button type="button" class="s-btn" id="${id}">${esc(label)}</button>`;
+  const btn = (id, label, main) => `<button type="button" class="s-btn${main ? " is-primary" : ""}" id="${id}">${esc(label)}</button>`;
   o.innerHTML = state === "empty"
     ? `<h2>${esc(t("drop"))}</h2><p>${esc(t("dropSub"))}</p><div class="acts">${pick(t("choose"), true)}${btn("sample", t("sample"))}</div><a href="template_staff.csv" download>${esc(t("template"))}</a>`
     : state === "read" ? `<h2>${esc(t("readT", { n: i18n.number(file.table.rows.length) }))}</h2><p>${esc(t("readSub", { f: file.name }))}</p><div class="acts">${pick(t("another"))}</div>`
-      : `<h2>${esc(t("keptT", { n: D.about(kept).n }))}</h2><p>${esc(t("keptSub", { d: D.about(kept).d }))}</p><div class="acts">${pick(t("another"))}${btn("forget", t("forget"))}</div>`;
+      : `<h2>${esc(t("keptT", { n: D.about(kept).n }))}</h2><p>${esc(t("keptSub", { d: D.about(kept).d }))}</p><div class="acts">${opened ? "" : btn("see", t("gSee"), true)}${pick(t("another"))}${btn("forget", t("forget"))}</div>`;
   $("stops").innerHTML = TOOLS.map((x) => {
     const lacks = keys ? x.needs.filter(missing(keys)) : [], status = x.id === "survey" ? t("survey")
-      : !keys ? "" : lacks.length ? t("lacks", { f: lacks.map((k) => k.split("|").map((f) => t(`f_${f}`)).join(` ${t("or")} `)).join(", ") }) : lit ? t("ready") : "";
+      : !keys ? "" : lacks.length ? t("lacks", { f: named(lacks) }) : lit ? t("ready") : "";
     return `<li class="l-${x.line}${lit && !lacks.length ? " is-lit" : ""}${lacks.length ? " is-short" : ""}"><i aria-hidden="true"></i><a href="${x.url}?lang=${i18n.lang}"><b>${esc(t(`n_${x.id}`))}</b><span>${esc(t(`w_${x.id}`))}</span>${status ? `<em>${esc(status)}</em>` : ""}</a></li>`;
   }).join("");
   tracks();
@@ -101,6 +105,7 @@ function saveFixes() {
   download(writeXlsx([{ name: t("kSheet"), widths: [8, 18, 22, 22, 16, 90], rows: [[t("kLine"), first(t("f_employee_id")), t("kColumn"), t("kValue"), t("kKind"), t("kWhat")], ...out] }]), `${t("kFile")}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 }
 function drawSteps() {
+  $("keeping").innerHTML = "";
   if (!file) { $("steps").innerHTML = done ? `<p class="done" role="status">${esc(t("s3done"))}</p>` : ""; return; }
   const { table } = file, open = edit || !mapping.department, used = FIELDS.filter((f) => mapping[f.key]).length;
   const cols = `<section class="s-card"><h2><span class="s-step">1</span>${esc(t("s1"))}</h2><p class="s-sub">${esc(!mapping.department ? t("s1need") : open ? t("s1sub") : t("s1ok", { n: used }))}</p>
@@ -117,9 +122,12 @@ function drawSteps() {
     ${pay && polish && a.pln ? field("a-eurPln", t("fx"), `<input type="number" id="a-eurPln" min="1" max="10" step="0.0001" value="${a.eurPln}">`) : ""}</div></section>`;
   const keep = `<section class="s-card"><h2><span class="s-step">4</span>${esc(t("s3"))}</h2><p class="s-sub">${esc(t("s3sub"))}</p><div class="s-fields">${field("company", t("company"), `<input id="company" maxlength="80" autocomplete="off" value="${esc(company)}">`)}</div>
     <div class="s-actions"><button type="button" class="s-btn is-primary" id="keep">${esc(t("keep"))}</button></div></section>`;
-  $("steps").innerHTML = cols + read + drawCheck() + keep;
+  $("steps").innerHTML = cols + read + drawCheck();
+  $("keeping").innerHTML = keep;
 }
 function draw() { drawMap(); drawSteps(); }
+// The company at a glance follows every change to the file, its columns and the answers; a kept list needs its password.
+const overview = () => G.show(file ? (mapping.department ? listOf({ name: file.name, company, table: file.table, mapping: Object.fromEntries(FIELDS.map(({ key }) => [key, mapping[key] || ""])), answers }) : null) : opened);
 
 document.addEventListener("change", (e) => {
   const x = e.target, id = x.id;
@@ -135,23 +143,28 @@ document.addEventListener("change", (e) => {
   } else return;
   draw();
   $(id)?.focus();
+  overview();
 });
 document.addEventListener("click", async (e) => {
   const id = e.target.closest("button")?.id;
   if (id === "edit") { edit = true; draw(); $("m-employee_id").focus(); }
   else if (id === "fixes") saveFixes();
-  else if (id === "forget") { if (await D.forget()) { done = false; await look(); } }
-  else if (id === "sample") {
+  else if (id === "forget") { if (await D.forget()) { done = false; opened = null; await look(); overview(); } }
+  else if (id === "see") {
+    const list = kept && await D.open(kept);
+    if (list) { opened = list; drawMap(); overview(); $("glance").scrollIntoView({ block: "start", behavior: "smooth" }); }
+  } else if (id === "sample") {
     try {
       const r = await fetch("sample_staff.csv");
       if (!r.ok) throw new Error(String(r.status));
       take(parseCsv(await r.text(), FIELDS), "sample_staff.csv");
       company = "Velatura"; answers.snapshot = "2026-06-30";
-      fail(""); draw(); $("steps").scrollIntoView({ block: "start", behavior: "smooth" });
+      fail(""); draw(); overview(); $("steps").scrollIntoView({ block: "start", behavior: "smooth" });
     } catch (err) { fail(t("eFile", { f: "sample_staff.csv", e: err.message })); }
   } else if (id === "keep") {
     company = $("company").value.trim();
     if (await D.keep({ name: file.name, company, table: file.table, mapping: Object.fromEntries(FIELDS.map(({ key }) => [key, mapping[key] || ""])), answers })) {
+      opened = listOf({ name: file.name, company, table: file.table, mapping, answers });
       file = null; done = true;
       await look();
       $("map").scrollIntoView({ block: "center", behavior: "smooth" });
@@ -166,7 +179,7 @@ origin.addEventListener("drop", (e) => { e.preventDefault(); origin.classList.re
 async function look() { kept = await peek(); if (!kept) done = false; draw(); }
 function words() { $("all-tools").href = i18n.lang === "it" ? "../try/it.html" : "../try/"; }
 i18n.apply(); words();
-i18n.onChange(() => { words(); draw(); });
+i18n.onChange(() => { words(); draw(); G.draw(); });
 onChange(look);
 await look();
 new ResizeObserver(tracks).observe($("map"));

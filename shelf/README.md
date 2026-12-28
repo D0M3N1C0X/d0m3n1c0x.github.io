@@ -31,6 +31,14 @@ Figures, dates and the codes for women and men are read when a tool asks for its
 Before the list is kept, [its page](../staff/) checks it ([check.js](../staff/check.js)): totals counted as people, repeated
 employee numbers, impossible dates, monthly pay among yearly pay. It names the lines, and writes them to an Excel file.
 
+## The company at a glance
+
+As soon as a list is loaded, or a kept one is opened, the page shows people, cost, pay gap, exits and who may still be here
+in three years, then departments and countries side by side, and writes them to Excel. The page works out only what the list
+says by itself ([company.js](../staff/company.js)). Every other figure comes from its tool: each of the four publishes a
+`summary.js`, `summary(list) -> figures`, which the tool also uses to read the same list, and a browser test in its
+repository checks that both say the same. If a tool does not answer, its figure is missing and the others stay.
+
 ## What each tool gets
 
 | Tool | Gets |
