@@ -39,6 +39,15 @@ says by itself ([company.js](../staff/company.js)). Every other figure comes fro
 `summary.js`, `summary(list) -> figures`, which the tool also uses to read the same list, and a browser test in its
 repository checks that both say the same. If a tool does not answer, its figure is missing and the others stay.
 
+## Two lists compared
+
+With a new list on the page, the one already kept (or an earlier file) can be set beside it: who joined, who left, what
+changed for those who stayed, and a yearly pay bill that adds up from one list to the other
+([compare.js](../staff/compare.js)). People are matched by employee number, with or without leading zeros. Pay is compared as
+yearly full-time pay in euro at the newer list's rate, so hours, monthly pay and exchange rates never look like raises. What
+may be a mistake is listed apart: people gone without a leaving date, a number that now belongs to somebody else, a cut.
+`sample_staff_before.csv` is the sample company a month earlier, written by [sample_before.py](../tools/sample_before.py).
+
 ## What each tool gets
 
 | Tool | Gets |
@@ -59,5 +68,5 @@ point to a person. It carries `peek.js` only, never writes to the shelf, and a t
 
 - One device and one browser: a list kept in Chrome is not found by Safari, or by a private window.
 - A browser may clear its storage by itself. Safari does after seven days of use without a visit to the site.
-- One list at a time.
+- One list at a time is kept; a second one is only compared, never stored.
 - Tried on the sample company and on invented files, not yet on a real company's.
