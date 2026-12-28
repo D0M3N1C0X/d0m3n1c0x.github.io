@@ -70,6 +70,7 @@ body, [data-s] { --c: #3d4b46; --mat: var(--mandorla); --passo: 56px; }
 [data-s="macchine"]   { --c: #3a4092; --mat: var(--mandorla); --passo: 56px; }
 [data-s="lavori"]     { --c: #7a3b12; --mat: var(--metro); --passo: 80px 44px; }
 [data-s="consegne"]   { --c: #8a3324; --mat: var(--mandorla); --passo: 56px; }
+[data-s="abilitazioni"] { --c: #55306b; --mat: var(--griglia); --passo: 48px 24px; }
 [data-s="spese"]      { --c: #00697a; --mat: var(--tratto); --passo: 16px; }
 [data-s="buste"]      { --c: #46596a; --mat: var(--tratto); --passo: 16px; }
 [data-s="assistente"] { --c: #4a6a1e; --mat: var(--forata); --passo: 28px; }
@@ -540,7 +541,7 @@ input[type=file]::file-selector-button { font: inherit; font-size: 14px; font-we
   .side .brand .mark { width: 28px; height: 28px; }
   .nav a { position: relative; flex-direction: column; justify-content: center; gap: 3px; padding: 5px 2px; min-height: 53px; font-size: 12.5px; line-height: 1.1; text-align: center; }
   .nav .ico { height: 27px; }
-  .nav a > span:not(.ico):not(.count) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .nav a > span:not(.ico):not(.count) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-size: 13.5px; }
   .nav .count { position: absolute; top: 1px; right: 12px; margin: 0; min-width: 18px; padding: 0 4px; font-size: 12px; line-height: 18px; }
   .topbar h1 { font-size: 46px; } .saluto h2 { font-size: 62px; }
   .eroe { margin: calc(var(--s5) * -1) calc(var(--s5) * -1) 0; padding-inline: var(--s5); }
@@ -568,6 +569,8 @@ input[type=file]::file-selector-button { font: inherit; font-size: 14px; font-we
 .semaforo { display: flex; align-items: center; gap: var(--s4); padding: var(--s5); border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--border); border-left: 14px solid var(--c); }
 .semaforo > .icona { flex: none; color: var(--accent); } .semaforo > div { flex: 1; min-width: 0; }
 .semaforo b { display: block; font: 700 38px/1 var(--display); } .semaforo p { margin: 6px 0 0; color: var(--text-2); }
+.manca { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14.5px; color: var(--text-2); }
+.manca li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; border: 0; padding: 0; min-height: 0; }
 .semaforo.ok { border-left-color: #0b5f50; } .semaforo.ok > .icona { color: var(--ok); }
 .semaforo.warn { border-left-color: var(--giallo); } .semaforo.warn > .icona { color: var(--warn); }
 .semaforo.danger { border-left-color: var(--rosso); background: var(--danger-weak); } .semaforo.danger > .icona { color: var(--danger); }
@@ -605,6 +608,19 @@ input[type=file]::file-selector-button { font: inherit; font-size: 14px; font-we
 .firma path { fill: none; stroke: #13211d; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .firma-scritta { font: 600 26px/1.2 var(--display); margin: 0 0 var(--s3); }
 fieldset.cosa { margin-bottom: var(--s4); }
+[data-coda-quante][hidden], [data-fuori-quadro] [hidden], [data-coda-elenco] [hidden] { display: none !important; }
+.da-mandare { background: var(--warn-weak); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.da-mandare b { font-variant-numeric: tabular-nums; }
+.modulo summary { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) var(--s5); cursor: pointer; list-style: none; font-size: 16px; }
+.modulo summary::-webkit-details-marker { display: none; }
+.modulo summary::after { content: ''; width: 9px; height: 9px; margin: -4px 2px 0 auto; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+.modulo[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+.modulo summary .icona { color: var(--accent); }
+[data-coda-elenco] .righe .tiny { display: block; }
+[data-coda-elenco] .male { color: var(--danger); }
+[data-coda-elenco] .esito { margin: 0; padding: var(--s3) var(--s5) 0; }
+.invito-rete { margin: var(--s4) 0 0; }
+[data-fuori-nota] { margin-bottom: var(--s4); }
 .attesa { padding: 30vh 24px 0; text-align: center; font-size: 18px; }
 #finestra { border: 0; border-radius: 6px; padding: 0; width: min(560px, calc(100vw - 32px)); max-height: 86vh; background: var(--surface); color: var(--text); box-shadow: 0 24px 70px rgba(4,16,13,.5); }
 #finestra::backdrop { background: rgba(8,20,17,.6); }
