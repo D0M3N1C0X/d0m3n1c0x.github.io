@@ -57,13 +57,15 @@ python3 tools/try.py --check    # what CI runs
 ## One staff list for the HR tools
 
 `staff/` ([live](https://d0m3n1c0x.github.io/staff/)) is where a company loads its staff list once. The People budget, the
-workforce plan, the pay transparency tool, the pay range builder the job evaluation committee and the interview check find it, on that device only and locked with a password; the employee survey
-learns only how many people there are. The code is in [`shelf/`](shelf/README.md), copied unchanged into each tool:
+workforce plan, the pay transparency tool, the pay range builder, the job evaluation committee and the interview check find it, on that device only and locked with a password; the employee survey
+learns only how many people there are. The page also shows the company at a glance: people, cost, pay gap and exits, each
+figure from its own tool. The code is in [`shelf/`](shelf/README.md), copied unchanged into each tool:
 
 ```bash
 python3 tools/shelf.py --apply ..    # copy it into the sibling clones
 python3 tools/shelf.py               # what CI runs: the copies on GitHub are the same
 node shelf/tests/shelf.test.mjs
+node staff/tests/page.test.mjs ..    # the page in a browser, with the tools beside it (needs Playwright)
 ```
 
 ## The testers' page

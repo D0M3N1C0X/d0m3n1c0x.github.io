@@ -1,0 +1,88 @@
+// The staff page in a browser, with the four tools it asks beside it as on the published site.
+//
+//   node staff/tests/page.test.mjs FOLDER      FOLDER holds the tools' repositories
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { createRequire } from "node:module";
+import { extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+const { chromium } = createRequire(import.meta.url)("playwright");
+
+const folder = process.argv[2], site = fileURLToPath(new URL("../..", import.meta.url)), TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".csv": "text/csv", ".woff2": "font/woff2" };
+const TOOL = /^\/(workforce-cost-model|strategic-workforce-plan|pay-transparency-readiness-kit|hr-people-analytics)\/(?:tool|simulator)\/(.*)$/;
+const server = createServer(async (q, a) => {
+  const path = normalize(decodeURIComponent(new URL(q.url, "http://x").pathname)), m = path.match(TOOL), file = m ? join(folder, m[1], "web", m[2] || "index.html") : join(site, path.endsWith("/") ? `${path}index.html` : path);
+  try { const body = await readFile(file); a.writeHead(200, { "content-type": TYPE[extname(file)] || "application/octet-stream" }); a.end(body); } catch { a.writeHead(404); a.end(); }
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const base = `http://127.0.0.1:${server.address().port}/staff/?lang=en`, browser = await chromium.launch(), PASSWORD = "a long password";
+let done = 0;
+async function test(what, f, options = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", ...options }), page = await context.newPage(), errors = [];
+  page.setDefaultTimeout(15000);
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("dialog", (d) => d.accept());
+  page.on("request", (r) => { if (/^http/.test(r.url()) && !r.url().startsWith("http://127.0.0.1:")) errors.push(`left the page: ${r.url()}`); if (r.method() !== "GET") errors.push(r.method()); });
+  try { await f(page); assert.deepEqual(errors, []); done++; } catch (e) { process.exitCode = 1; console.error(`✗ ${what}\n${e.stack}`); }
+  await context.close();
+}
+const stops = async (page) => Object.fromEntries(await page.locator("[data-stop]").evaluateAll((xs) => xs.map((x) => [x.dataset.stop, x.querySelector("b")?.textContent ?? x.querySelector(".no,.wait").textContent])));
+const sample = async (page) => { await page.goto(base); await page.click("#sample"); await page.waitForSelector(".side"); };
+const wide = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+
+await test("the sample company at a glance: the four tools answer about the same people", async (page) => {
+  await sample(page);
+  const said = await page.evaluate(async () => {
+    const { parseCsv } = await import("../design/table.js"), { FIELDS, columns } = await import("../shelf/shelf.js"), { ask, listOf, people } = await import("./company.js");
+    const table = parseCsv(await (await fetch("sample_staff.csv")).text(), FIELDS), mapping = Object.fromEntries(columns(table).filter((c) => c.key).map((c) => [c.key, c.header]));
+    const list = listOf({ table, mapping, answers: { multiplier: 1, paid: false, country: "IT", pln: false, eurPln: 4.2568, snapshot: "2026-06-30" } }), url = { budget: "workforce-cost-model/simulator", pay: "pay-transparency-readiness-kit/tool", retention: "hr-people-analytics/tool", plan: "strategic-workforce-plan/tool" };
+    return { who: people(list), ...(await ask(list, (tool) => import(`/${url[tool]}/summary.js`))) };
+  });
+  const { who, cost, gap, exits, ahead } = said;
+  assert.equal(who.people, 3443);
+  assert.deepEqual([cost.ok.today, ahead.ok.today, gap.ok.women + gap.ok.men + gap.ok.noGender + gap.ok.leftOut, gap.ok.women, exits.ok.exits], [who.people, who.people, who.people, who.women, who.left]);
+  assert.deepEqual(cost.ok.departments.map((d) => d.name).sort(), who.departments.map((d) => d.name).sort());
+  const shown = await stops(page);
+  assert.equal(shown.people, "3,443");
+  assert.equal(shown.cost, `€${Math.round(cost.ok.cost / 1e6)}M`);
+  assert.equal(shown.gap, `${(gap.ok.mean * 100).toFixed(1)}%`);
+  assert.equal(shown.exits, `${(exits.ok.rate * 100).toFixed(1)}%`);
+  assert.equal(await page.locator(".side").nth(0).locator("tbody tr").count(), 6);
+  assert.equal(await page.locator(".side").nth(1).locator("tbody tr").count(), 4);
+  assert.equal(await wide(page), 0);
+});
+await test("kept, found again after a reload, and opened with the password", async (page) => {
+  await sample(page);
+  await page.click("#keep");
+  await page.fill("#shelf-pass", PASSWORD); await page.fill("#shelf-pass-2", PASSWORD); await page.click("#shelf-ok");
+  await page.waitForSelector("#stops .is-lit");
+  assert.equal(await page.locator(".side").count(), 2, "the figures stay after the list is kept");
+  await page.reload();
+  assert.equal(await page.locator(".glance").count(), 0, "nothing shows without the password");
+  await page.click("#see"); await page.fill("#shelf-pass", PASSWORD); await page.click("#shelf-ok");
+  await page.waitForSelector(".side");
+  assert.equal((await stops(page)).people, "3,443");
+  const [file] = await Promise.all([page.waitForEvent("download"), page.click("[data-glance=save]")]);
+  assert.equal(file.suggestedFilename(), "company_at_a_glance.xlsx");
+  await page.click("#forget");
+  await page.waitForSelector("#sample");
+  assert.equal(await page.locator(".glance").count(), 0);
+});
+await test("one tool out of reach, and a list without pay: the rest still shows, on a phone", async (page) => {
+  await page.route("**/strategic-workforce-plan/**", (r) => r.abort());
+  await page.goto(base);
+  const lines = Array.from({ length: 60 }, (_, i) => `${i};${i % 2 ? "Sales" : "Care"};2019-03-01;${i % 6 ? "" : "2026-02-01"}`);
+  await page.setInputFiles("#file", { name: "staff.csv", mimeType: "text/csv", buffer: Buffer.from(["Employee ID;Department;Hire date;Exit date", ...lines].join("\n")) });
+  await page.waitForSelector(".side");
+  const shown = await stops(page);
+  assert.equal(shown.people, "50");
+  assert.match(shown.cost, /no base pay|no .*pay/i);
+  assert.match(shown.gap, /gender/);
+  assert.match(shown.exits, /%$/);
+  assert.match(shown.ahead, /did not answer/);
+  assert.equal(await wide(page), 0);
+}, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+await browser.close();
+server.close();
+if (!process.exitCode) console.log(`staff page: ${done} checks pass`);
