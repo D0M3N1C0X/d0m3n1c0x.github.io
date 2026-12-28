@@ -8,25 +8,24 @@
    "url": "https://d0m3n1c0x.github.io/hr-people-analytics/tool/",
    "en": {
     "name": "Retention check",
-    "what": "Turnover by department, survival on tenure, what goes with resigning, warning signs by team and the pay gap, from an HRIS export.",
+    "what": "Who leaves and from where, what goes with resigning, the pay gap with bonuses, and how many resignations to expect next year under up to three plans, with a Word note and an Excel workbook.",
     "example": "4,000 employees"
    },
    "it": {
-    "name": "Analisi della retention",
-    "what": "Uscite per reparto, permanenza per anzianità, cosa si accompagna alle dimissioni, segnali per team e divario retributivo, dall'export del gestionale HR.",
+    "name": "Analisi delle uscite",
+    "what": "Chi se ne va e da dove, che cosa si accompagna alle dimissioni, il divario retributivo con i premi, e quante dimissioni aspettarsi il prossimo anno con tre piani a confronto, con una nota Word e una cartella Excel.",
     "example": "4.000 dipendenti"
    },
    "shot": {
     "from": "web",
     "copy": {
-     "data/employees.csv": "sample_employees.csv"
+     "data/tool_sample.csv": "sample_employees.csv"
     },
     "click": [
-     "#esempio",
-     "#calcola"
+     "#sample"
     ],
-    "wait": "#risultati",
-    "top": "#risultati"
+    "wait": "#view-overview .s-kpi",
+    "top": "body"
    }
   },
   {

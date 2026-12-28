@@ -35,6 +35,7 @@ gives them away. Columns the tools do not know are left out unless the user tick
 | Pay range builder | the same pay, with Polish pay in zloty |
 | Job evaluation committee | one line per job title and level, with how many women and men hold it; no person |
 | Interview check | employee number, start and leaving date, and a performance rating if one was kept; never gender or age |
+| Retention check | people in the company and people who left, with dates, department, country, level, sex, pay and bonus, and the columns the user chose to keep; Polish pay in euro |
 | Employee survey | the date and the number of people, to estimate a response rate |
 
 **The survey is kept apart on purpose.** Its answers are anonymous, and a staff list next to them, even by department, could
