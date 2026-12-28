@@ -31,6 +31,15 @@ Figures, dates and the codes for women and men are read when a tool asks for its
 Before the list is kept, [its page](../staff/) checks it ([check.js](../staff/check.js)): totals counted as people, repeated
 employee numbers, impossible dates, monthly pay among yearly pay. It names the lines, and writes them to an Excel file.
 
+## Corrections on the page
+
+What the check finds can be corrected there, line by line or for every line with the same wrong word
+([repair.js](../staff/repair.js)). The file on the computer never changes: each correction is a step laid over it
+([mend.js](../staff/mend.js)), so it can be undone, and the check and the figures follow at once. A corrected column keeps the
+reading it had: fixing the one cell that showed the month first does not turn the other dates round. The corrected list can
+be kept like any other, or downloaded in Excel with every column of the original, names included, and a second sheet
+that says what was corrected.
+
 ## The company at a glance
 
 As soon as a list is loaded, or a kept one is opened, the page shows people, cost, pay gap, exits and who may still be here
