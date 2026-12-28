@@ -63,7 +63,12 @@ export function glance({ at, i18n, url, fields }) {
       <ol>${Object.keys(STOPS).map(stop).join("")}</ol></div>${ready ? `${finding()}${table("departments")}${table("countries")}<div class="s-actions"><button type="button" class="s-btn" data-glance="save">${esc(t("gSave"))}</button></div>` : ""}</section>`;
   }
   function save() {
-    const sheet = (kind) => { const cols = columns(kind); return { name: t(`g_${kind}`).slice(0, 31), widths: [28, ...cols.map(() => 18)], rows: [[t(`g1_${kind}`), ...cols.map(([, w]) => t(w))], ...rows(now.who, now.said, kind).map((r) => [place(kind, r.name), ...cols.map(([k]) => { const v = cell(r, k); return v === null ? "" : Math.abs(v) < 5 && k !== "people" ? Math.round(v * 1e4) / 1e4 : Math.round(v); })])] }; };
+    const sheet = (kind) => {
+      const cols = columns(kind), share = (k) => ["women", "gap", "rate"].includes(k);       // shares go in as 54.7 under a "%" header
+      const figure = (r, k) => { const v = cell(r, k); return v === null ? "" : share(k) ? Math.round(v * 1000) / 10 : Math.round(v); };
+      return { name: t(`g_${kind}`).slice(0, 31), widths: [28, ...cols.map(() => 20)], rows: [[t(`g1_${kind}`), ...cols.map(([k, w]) => `${t(w)}${share(k) ? " (%)" : k === "people" ? "" : " (€)"}`)],
+        ...rows(now.who, now.said, kind).map((r) => [place(kind, r.name), ...cols.map(([k]) => figure(r, k))])] };
+    };
     const first = Object.keys(STOPS).map((k) => { const x = now.said[k]; return [t(`g_${k}`), ...(k === "people" || x.ok ? STOPS[k](now, x?.ok) : [x.lacks ? t("gLacks", { f: fields(x.lacks) }) : t("gFailed")])]; });
     download(writeXlsx([{ name: t("gSheet"), widths: [24, 18, 60, 80], rows: [[t("gSub", { d: day(now.list.answers.snapshot, { day: "numeric", month: "long", year: "numeric" }) })], [], ...first] }, sheet("departments"), ...(now.who.countries.length ? [sheet("countries")] : [])]), `${t("gFile")}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
   }
