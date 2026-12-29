@@ -375,21 +375,26 @@
    "id": "upgrade",
    "node": "vimeo-growth-case",
    "repo": "vimeo-growth-case",
-   "url": "https://d0m3n1c0x.github.io/vimeo-growth-case/model/",
+   "url": "https://d0m3n1c0x.github.io/vimeo-growth-case/tool/",
    "en": {
-    "name": "Upgrade model",
-    "what": "A growth bet in numbers: move the assumptions and see its value, its break-even and which tests can detect it.",
-    "example": "Vimeo's public filings"
+    "name": "Upgrade case",
+    "what": "For any subscription service: what moved revenue, what moving people to a higher plan is worth, and the test that settles it.",
+    "example": "Vimeo's public filings, or an invented app"
    },
    "it": {
-    "name": "Modello di upgrade",
-    "what": "Una scommessa di crescita in numeri: muovi le ipotesi e vedi valore, pareggio e quali test possono rilevarlo.",
-    "example": "i documenti pubblici di Vimeo"
+    "name": "Caso upgrade",
+    "what": "Per ogni servizio in abbonamento: che cosa ha mosso i ricavi, quanto vale portare le persone a un piano superiore e il test che lo decide.",
+    "example": "i documenti pubblici di Vimeo, o un'app inventata"
    },
    "shot": {
     "from": "web",
-    "wait": "#kpis .s-kpi",
-    "top": "#kpis"
+    "page": "tool/index.html",
+    "click": [
+     "#ex-vimeo",
+     "#line [data-v=bet]"
+    ],
+    "wait": "#b-line svg",
+    "top": "body"
    }
   }
  ]
