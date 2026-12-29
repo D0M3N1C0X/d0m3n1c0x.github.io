@@ -36,7 +36,7 @@ jobs:
           python site/tools/figures.py --repositories |
             xargs -P 6 -I{} git clone --quiet --depth 1 "https://github.com/D0M3N1C0X/{}" "{}"
       - name: The check notices what it should
-        run: python -m unittest site/tools/test_figures.py
+        run: python site/tools/test_figures.py
       - name: Compare every figure
         id: compare
         run: |
