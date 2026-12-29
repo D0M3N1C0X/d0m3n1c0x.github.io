@@ -42,6 +42,21 @@ The pages built here (`map/`, `try/`, `cases/`) share the same look through `too
 colour of its line. Each card on the home page also carries a label, *synthetic demo*, *public-data study* or
 *prototype*, which has to match the status in `map/portfolio.json` and at the top of the project's README.
 
+## Figures that stay true
+
+The figures on this site and on my profile are copied from the projects, and a project can change after the copy.
+`tools/figures.py` compares the two: the figures people read first against the sentence each one comes from
+(`tools/figures.json`), and every other number about a project against that project's own documents. A workflow runs it
+every Monday and opens an issue with whatever no longer matches; the issue closes itself once the text is corrected.
+
+```bash
+python3 tools/figures.py                     # needs the sibling clones and the profile (folder D0M3N1C0X)
+python3 -m unittest tools/test_figures.py
+```
+
+It finds a number that a project has dropped or replaced. It does not prove that the number is right, or that the
+sentence around it is: the video in `media/` is outside it too.
+
 ## The tools page
 
 `try/` ([live](https://d0m3n1c0x.github.io/try/), [italiano](https://d0m3n1c0x.github.io/try/it.html)) gathers

@@ -1,0 +1,64 @@
+name: figures
+
+# Every Monday, the figures quoted on the site and on the profile are compared with the repositories they come from
+# (tools/figures.py). When some no longer match, an issue lists them; when all match again, the issue closes itself.
+# On a pull request the same comparison is a warning only: a project may have moved on for reasons of its own.
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "cases/**", "map/portfolio.json", "brand/metro/network.json", "tools/figures.*", "tools/test_figures.py", ".github/workflows/figures.yml"]
+  pull_request:
+    paths: ["index.html", "cases/**", "map/portfolio.json", "brand/metro/network.json", "tools/figures.*", "tools/test_figures.py", ".github/workflows/figures.yml"]
+  schedule:
+    - cron: "57 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: figures-${{ github.ref }}
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: site
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Fetch the profile and the projects
+        run: |
+          python site/tools/figures.py --repositories |
+            xargs -P 6 -I{} git clone --quiet --depth 1 "https://github.com/D0M3N1C0X/{}" "{}"
+      - name: The check notices what it should
+        run: python -m unittest site/tools/test_figures.py
+      - name: Compare every figure
+        id: compare
+        run: |
+          code=0
+          python site/tools/figures.py --report report.md || code=$?
+          test -s report.md   # no report means the check itself broke, which is a failure and not a pass
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "stale=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != 0 ]; then echo "::warning title=Figures out of date::See the summary of this run"; fi
+      - name: Open, update or close the issue
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          STALE: ${{ steps.compare.outputs.stale }}
+          TITLE: Figures out of date on the site or the profile
+        run: |
+          number=$(gh issue list --state open --limit 100 --json number,title --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
+          if [ "$STALE" != 0 ] && [ -z "$number" ]; then
+            gh issue create --title "$TITLE" --body-file report.md --assignee D0M3N1C0X
+          elif [ "$STALE" != 0 ]; then
+            gh issue edit "$number" --body-file report.md
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "Every figure matches its repository again."
+          fi
