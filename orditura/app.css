@@ -621,6 +621,15 @@ fieldset.cosa { margin-bottom: var(--s4); }
 [data-coda-elenco] .esito { margin: 0; padding: var(--s3) var(--s5) 0; }
 .invito-rete { margin: var(--s4) 0 0; }
 [data-fuori-nota] { margin-bottom: var(--s4); }
+.voce-tasti { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; justify-content: flex-end; flex: none; }
+.voce-tasti form { margin: 0 !important; }
+.voce-tasti .btn { white-space: nowrap; }
+.voce-tasti:not(:has(*)) { display: none; }
+.valore { text-align: right; white-space: pre-line; }
+@media (max-width: 700px) {
+  .voce-tasti { flex: 1 0 100%; justify-content: flex-start; padding-left: 34px; }
+  .valore { text-align: left; }
+}
 .attesa { padding: 30vh 24px 0; text-align: center; font-size: 18px; }
 #finestra { border: 0; border-radius: 6px; padding: 0; width: min(560px, calc(100vw - 32px)); max-height: 86vh; background: var(--surface); color: var(--text); box-shadow: 0 24px 70px rgba(4,16,13,.5); }
 #finestra::backdrop { background: rgba(8,20,17,.6); }
