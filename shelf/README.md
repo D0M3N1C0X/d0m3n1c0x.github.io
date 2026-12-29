@@ -48,6 +48,14 @@ says by itself ([company.js](../staff/company.js)). Every other figure comes fro
 `summary.js`, `summary(list) -> figures`, which the tool also uses to read the same list, and a browser test in its
 repository checks that both say the same. If a tool does not answer, its figure is missing and the others stay.
 
+## A decision tried
+
+A raise (a share or an amount, for a department, a country, a level, or only below a given pay) or new people, up to six
+decisions one on top of the other ([trial.js](../staff/trial.js)). Each decision turns the list into another list
+([decide.js](../staff/decide.js)) and the same tools are asked again, so the page prices nothing itself: cost, pay gap,
+groups of equal work that differ and people still here in three years are theirs. Figures are for a full year. New people are
+full time, start on the day of the list, and get the bonus, title and hours usual for those like them.
+
 ## Two lists compared
 
 With a new list on the page, the one already kept (or an earlier file) can be set beside it: who joined, who left, what
