@@ -178,6 +178,25 @@ await test("a decision tried: the tools answer about the new list, step by step,
   await page.click("[data-trial=none]");
   assert.equal(await page.locator(".shift").count(), 0);
 });
+await test("the report in Word follows the page: the decision and the comparison are in it only while they are there", async (page) => {
+  await page.goto(base);
+  assert.equal(await page.locator("#report").count(), 0);
+  await sample(page);
+  await page.click("#report summary"); await page.waitForSelector("#r-paper h4");
+  const paper = page.locator("#r-paper"), heads = () => paper.locator("h4").allInnerTexts();
+  assert.deepEqual(await heads(), ["In short", "Departments side by side", "Countries side by side", "How to read the figures"]);
+  assert.match(await paper.innerText(), /3,443 people/);
+  await page.fill("#r-words", "Our words <b>first</b>.");
+  assert.match(await paper.innerText(), /Our words <b>first<\/b>\./);
+  await page.fill("#t-by", "2"); await page.click("[data-trial=add]"); await page.waitForSelector(".shift");
+  await page.click("[data-changes=sample]"); await page.waitForSelector(".flow");
+  assert.deepEqual((await heads()).slice(1, 3), ["The decision being considered", "What changed since 31 May 2026"]);
+  const [file] = await Promise.all([page.waitForEvent("download"), page.click("#r-save")]), xml = (await readFile(await file.path())).toString("utf8");
+  assert.equal(file.suggestedFilename(), "staff_report_2026-06-30.docx");
+  assert.match(xml, /The decision being considered/);
+  await page.click("[data-trial=none]"); await page.click("[data-changes=close]");
+  assert.equal((await heads()).length, 4);
+});
 await test("a decision on a phone, with one tool out of reach", async (page) => {
   await page.route("**/pay-transparency-readiness-kit/**", (r) => r.abort());
   await sample(page);

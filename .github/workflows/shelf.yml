@@ -34,6 +34,7 @@ jobs:
           node staff/tests/compare.test.mjs
           node staff/tests/mend.test.mjs
           node staff/tests/decide.test.mjs
+          node staff/tests/report.test.mjs
       - name: The sample of a month earlier is the one its script writes
         run: python tools/sample_before.py && git diff --exit-code -- staff
       - name: The copies in the tools are the same

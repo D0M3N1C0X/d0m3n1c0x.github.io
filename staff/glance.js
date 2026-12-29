@@ -2,12 +2,14 @@
 import { download } from "../design/table.js";
 import { writeXlsx } from "../design/xlsx.js";
 import { ASKED, ask, people, rows } from "./company.js";
+import { round } from "./report.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const LINE = { people: "people", cost: "budget", gap: "pay", exits: "hire", ahead: "jobs" };
 
 // at: the element; url(tool): the tool's folder; fields(list of missing fields): their names in words
-export function glance({ at, i18n, url, fields }) {
+// changed(): the figures are another list's, or not ready yet
+export function glance({ at, i18n, url, fields, changed = () => {} }) {
   const { t } = i18n, load = (tool) => import(new URL(`${url(tool)}summary.js`, location.href));
   let now = null, turn = 0;
   const n = (x, d = 0) => i18n.number(x, d), pct = (x, d = 1) => i18n.percent(x, d).replace(/^-/, "−"), it = () => i18n.lang === "it";
@@ -54,13 +56,24 @@ export function glance({ at, i18n, url, fields }) {
     const xs = rows(now.who, now.said, "departments").filter((r) => r.rate !== null), all = now.said.exits.ok?.rate, cost = now.said.cost.ok?.cost;
     if (xs.length < 3 || !all) return "";
     const r = xs.reduce((a, b) => (b.rate > a.rate ? b : a));
-    return r.rate > all * 1.1 ? `<p class="finding">${esc(t(r.cost && cost ? "gFind" : "gFindShort", { d: place("departments", r.name), r: pct(r.rate), a: pct(all), c: cost ? pct(r.cost / cost, 0) : "" }))}</p>` : "";
+    return r.rate > all * 1.1 ? t(r.cost && cost ? "gFind" : "gFindShort", { d: place("departments", r.name), r: pct(r.rate), a: pct(all), c: cost ? pct(r.cost / cost, 0) : "" }) : "";
   }
   function draw() {
     if (!now) { at.innerHTML = ""; return; }
     const ready = Boolean(now.said);
     at.innerHTML = `<section class="glance" aria-labelledby="h-glance" aria-busy="${!ready}"><div class="board"><h2 id="h-glance">${esc(now.list.company ? t("gTitleOf", { c: now.list.company }) : t("gTitle"))}</h2><p>${esc(t("gSub", { d: day(now.list.answers.snapshot, { day: "numeric", month: "long", year: "numeric" }) }))}</p>
-      <ol>${Object.keys(STOPS).map(stop).join("")}</ol></div>${ready ? `${finding()}${table("departments")}${table("countries")}<div class="s-actions"><button type="button" class="s-btn" data-glance="save">${esc(t("gSave"))}</button></div>` : ""}</section>`;
+      <ol>${Object.keys(STOPS).map(stop).join("")}</ol></div>${ready ? `${finding() && `<p class="finding">${esc(finding())}</p>`}${table("departments")}${table("countries")}<div class="s-actions"><button type="button" class="s-btn" data-glance="save">${esc(t("gSave"))}</button></div>` : ""}</section>`;
+  }
+  // What is on the page, in words, for the report; null while the tools are at work.
+  function parts() {
+    if (!now?.said) return null;
+    const lacking = (k) => now.said[k]?.lacks ? t("gLacks", { f: fields(now.said[k].lacks) }) : now.said[k]?.failed !== undefined ? t("gFailed") : "";
+    const tables = ["departments", "countries"].map((kind) => {
+      const xs = rows(now.who, now.said, kind), cols = columns(kind).filter(([k]) => xs.some((r) => cell(r, k) !== null));
+      return xs.length > 1 && { title: t(`g_${kind}`), rows: [[t(`g1_${kind}`), ...cols.map(([, w]) => t(w))], ...xs.map((r) => [place(kind, r.name), ...cols.map(([k, , , f]) => { const v = cell(r, k); return v === null ? "–" : k === "cost" || k === "each" ? i18n.money(round(v), 0) : f(v); })])], note: kind === "countries" && now.said.gap.ok ? t("gGapLaw") : "" };
+    }).filter(Boolean);
+    return { iso: now.list.answers.snapshot, company: now.list.company, day: day(now.list.answers.snapshot, { day: "numeric", month: "long", year: "numeric" }), finding: finding(), tables,
+      stops: Object.keys(STOPS).map((k) => { const no = k !== "people" && lacking(k), [value, what, note] = no ? ["", no, ""] : STOPS[k](now, now.said[k]?.ok); return { name: t(`g_${k}`), value, what, note }; }) };
   }
   function save() {
     const sheet = (kind) => {
@@ -75,12 +88,14 @@ export function glance({ at, i18n, url, fields }) {
   at.addEventListener("click", (e) => { if (e.target.closest("[data-glance=save]")) save(); });
   return {
     draw,
+    parts,
     // Shows a list, or nothing. While the tools work the people are already there; a newer list wins over an older one.
     async show(list) {
       const mine = ++turn;
-      if (!list) { now = null; draw(); return; }
+      if (!list) { now = null; draw(); changed(); return; }
       const who = people(list), before = now;
       now = { list, who, said: null };
+      changed();
       if (!before) draw();
       await new Promise((r) => setTimeout(r, 30));                                  // let the page answer before the sums
       if (mine !== turn) return;
@@ -88,6 +103,7 @@ export function glance({ at, i18n, url, fields }) {
       if (mine !== turn) return;
       now.said = said;
       draw();
+      changed();
     },
   };
 }

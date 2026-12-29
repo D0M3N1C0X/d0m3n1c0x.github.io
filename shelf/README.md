@@ -56,6 +56,12 @@ decisions one on top of the other ([trial.js](../staff/trial.js)). Each decision
 groups of equal work that differ and people still here in three years are theirs. Figures are for a full year. New people are
 full time, start on the day of the list, and get the bonus, title and hours usual for those like them.
 
+## The report
+
+A Word document for the management ([report.js](../staff/report.js)): the figures, the decision being tried, what changed
+since the earlier list, departments and countries, and how to read it all. It works nothing out: each part of the page hands
+over what it shows, already in words. It names nobody, and can be read on the page before it is downloaded.
+
 ## Two lists compared
 
 With a new list on the page, the one already kept (or an earlier file) can be set beside it: who joined, who left, what
