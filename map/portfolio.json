@@ -238,8 +238,8 @@
                  "it": "I dati di partenza sono i documenti SEC e il foglio coincide con Python. Il business case poggia su ipotesi dichiarate, mai provate su dati di Vimeo."},
       "question": {"en": "Where does a SaaS company's next dollar come from?", "it": "Da dove viene il prossimo dollaro di un'azienda SaaS?"},
       "figure": {"en": "The upgrade bet breaks even at 0.68% a year; $2.2M net present value if the test finds 1%", "it": "La scommessa sugli upgrade va in pari allo 0,68% l'anno; 2,2 M$ di valore attuale netto se il test trova l'1%"},
-      "alone": {"en": "Outside-in business analysis of Vimeo from SEC filings: revenue drivers, a business case and the A/B test that would decide it.",
-                "it": "Analisi di business di Vimeo dall'esterno, sui documenti SEC: cosa muove i ricavi, un business case e il test A/B che lo deciderebbe."},
+      "alone": {"en": "Outside-in business analysis of Vimeo from SEC filings: revenue drivers, a business case and the A/B test that would decide it. A tool applies the same method to any subscription service.",
+                "it": "Analisi di business di Vimeo dall'esterno, sui documenti SEC: cosa muove i ricavi, un business case e il test A/B che lo deciderebbe. Uno strumento applica lo stesso metodo a ogni servizio in abbonamento."},
       "together": {"en": "The same method outside HR: a live Excel model reconciled with Python through excel-twin.",
                    "it": "Lo stesso metodo fuori dall'HR: un Excel con formule vive riconciliato con Python tramite excel-twin."}
     }

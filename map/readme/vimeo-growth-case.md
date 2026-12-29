@@ -6,7 +6,7 @@
   <img alt="Map of the portfolio with vimeo-growth-case highlighted: takes from excel-twin; gives to nothing, it is where the chain ends." src="https://d0m3n1c0x.github.io/map/img/vimeo-growth-case-light.svg" width="100%">
 </picture></a>
 
-**On its own:** Outside-in business analysis of Vimeo from SEC filings: revenue drivers, a business case and the A/B test that would decide it.
+**On its own:** Outside-in business analysis of Vimeo from SEC filings: revenue drivers, a business case and the A/B test that would decide it. A tool applies the same method to any subscription service.
 **In the system:** The same method outside HR: a live Excel model reconciled with Python through excel-twin.
 
 | | |

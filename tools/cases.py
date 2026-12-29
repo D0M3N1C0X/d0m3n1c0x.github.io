@@ -702,7 +702,8 @@ CASES = [
         "checked": "The Excel model checked against Python on 209 values; the interactive model's JavaScript on 1,200 "
                    "values from 40 random scenarios, sample sizes included.",
         "links": [("Read the memo", f"{SITE}/vimeo-growth-case/"),
-                  ("Move the assumptions", f"{SITE}/vimeo-growth-case/model/")],
+                  ("Move the assumptions", f"{SITE}/vimeo-growth-case/model/"),
+                  ("Use it on your service", f"{SITE}/vimeo-growth-case/tool/")],
         "skills": ["SEC filings", "Business case", "Experiment design", "Excel modelling", "Python"],
     },
     {

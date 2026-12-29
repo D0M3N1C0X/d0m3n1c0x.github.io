@@ -38,6 +38,7 @@ COPIES = {
     "retention-uplift": (READING, ()),
     "controlli-cedolini": (READING, ()),
     "ai-act-hr-readiness-kit": (DESIGN, ()),
+    "vimeo-growth-case": (DESIGN, ()),
 }
 
 
