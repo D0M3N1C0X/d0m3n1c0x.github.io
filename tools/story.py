@@ -41,7 +41,7 @@ STEPS = {
          f"{REPO}/retention-uplift"),
         ("September 2026", "Is every payslip right before it goes out?", "controlli-cedolini",
          "Velatura's payroll service in Milan checks its clients' payslips before they leave: 69 of 69 planted "
-         "errors and all of 1,100 random alterations found with no false alarms, 23 checks across four Italian collective agreements.",
+         "errors found with no false alarms, and every random alteration above one cent; 23 checks across four Italian collective agreements.",
          f"{SITE}/controlli-cedolini/"),
         ("16 September 2026", "Is pay fair, and what must we report?", "pay-transparency-readiness-kit",
          "The hourly gender pay gap is 17.6%; 12 of 28 categories must be justified or remedied. Italy and Spain "
@@ -96,7 +96,7 @@ STEPS = {
          f"{REPO}/retention-uplift"),
         ("Settembre 2026", "Ogni cedolino è giusto prima di uscire?", "controlli-cedolini",
          "Il servizio paghe di Velatura a Milano controlla i cedolini dei clienti prima dell'invio: 69 errori "
-         "inseriti su 69 e tutte le 1.100 alterazioni casuali trovati senza falsi allarmi, 23 controlli su quattro CCNL.",
+         "inseriti su 69 trovati senza falsi allarmi, e ogni alterazione casuale sopra il centesimo; 23 controlli su quattro CCNL.",
          f"{SITE}/controlli-cedolini/"),
         ("16 settembre 2026", "La retribuzione è equa, e che cosa dobbiamo comunicare?", "pay-transparency-readiness-kit",
          "Il divario retributivo orario è del 17,6%; 12 categorie su 28 vanno giustificate o corrette. Italia e "

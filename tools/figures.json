@@ -1,0 +1,514 @@
+{
+ "about": "Read by tools/figures.py. Each claim names the sentence a figure comes from (find, one capture group, one answer) and how it is worded here (said). floor: the text says 'over', so the source may be higher. ignore: figures the project's documents do not hold, with the reason.",
+ "claims": [
+  {
+   "what": "Figures computed twice, all workbooks",
+   "source": {
+    "sum": [
+     {
+      "repo": "pay-transparency-readiness-kit",
+      "path": "README.md",
+      "find": "reconciled on ([\\d,]+) checks"
+     },
+     {
+      "repo": "hr-people-analytics",
+      "path": "README.md",
+      "find": "\\| ([\\d,]+) figures reconciled"
+     },
+     {
+      "repo": "engagement-survey-analytics",
+      "path": "README.md",
+      "find": "([\\d,]+) figures against the Python"
+     },
+     {
+      "repo": "equal-value-pay-ranges",
+      "path": "README.md",
+      "find": "reconciled on ([\\d,]+) checks"
+     },
+     {
+      "repo": "controlli-cedolini",
+      "path": "README.md",
+      "find": "sheet is checked against Python on ([\\d,]+) values"
+     },
+     {
+      "repo": "ai-act-hr-readiness-kit",
+      "path": "README.md",
+      "find": "reconciled on ([\\d,]+) checks"
+     },
+     {
+      "repo": "workforce-cost-model",
+      "path": "README.md",
+      "find": "reconciled on ([\\d,]+) checks"
+     },
+     {
+      "repo": "strategic-workforce-plan",
+      "path": "README.md",
+      "find": "Excel model is checked against Python on ([\\d,]+) values"
+     },
+     {
+      "repo": "recruiting-funnel-analytics",
+      "path": "README.md",
+      "find": "and ([\\d,]+) results are reconciled"
+     },
+     {
+      "repo": "vimeo-growth-case",
+      "path": "README.md",
+      "find": "against Python on \\*\\*([\\d,]+) values"
+     },
+     {
+      "repo": "job-architecture-and-levelling",
+      "path": "README.md",
+      "find": "reconciled on ([\\d,]+) checks"
+     }
+    ]
+   },
+   "said": [
+    "(?:over|oltre) ([\\d.,]*\\d) (?:figures|cifre)"
+   ],
+   "floor": true
+  },
+  {
+   "what": "Employers read by Abroadway",
+   "repo": "job-search-agent",
+   "source": {
+    "repo": "job-search-agent",
+    "path": "README.md",
+    "find": "open roles from the boards of ([\\d,]+) employers"
+   },
+   "said": [
+    "over ([\\d.,]*\\d) (?:European )?employers",
+    "([\\d.,]*\\d)\\+ (?:employers|company boards|bacheche)"
+   ],
+   "floor": true
+  },
+  {
+   "what": "Offline tests of Abroadway",
+   "repo": "job-search-agent",
+   "source": {
+    "repo": "job-search-agent",
+    "path": "README.md",
+    "find": "([\\d,]+) offline tests in a few seconds"
+   },
+   "said": [
+    "(?:over|oltre) ([\\d.,]*\\d) (?:offline tests|test (?:offline|senza rete))"
+   ],
+   "floor": true
+  },
+  {
+   "what": "Abroadway, held-out postings scored as labelled",
+   "repo": "job-search-agent",
+   "source": {
+    "repo": "job-search-agent",
+    "path": "README.md",
+    "find": "\\| (\\d+) of 30 held-out"
+   },
+   "said": [
+    "\\b(\\d+) (?:of|su) (?:the )?30 (?:held-out|invented test|postings|annunci|mai viste)"
+   ]
+  },
+  {
+   "what": "Pay categories to justify or remedy",
+   "source": {
+    "repo": "pay-transparency-readiness-kit",
+    "path": "README.md",
+    "find": "\\*\\*(\\d+) of 28 categories"
+   },
+   "said": [
+    "\\b(\\d+) (?:of|su) (?:the )?28\\b",
+    "(\\d+) categor(?:ies|ie) (?:out of|su) 28"
+   ]
+  },
+  {
+   "what": "Hourly gender pay gap of the group",
+   "source": {
+    "repo": "pay-transparency-readiness-kit",
+    "path": "README.md",
+    "find": "gender pay gap is ([\\d.]+)%"
+   },
+   "said": [
+    "(?:A|hourly gender pay gap is|orario (?:è )?del) ([\\d.,]*\\d)% hourly"
+   ]
+  },
+  {
+   "what": "Workbook checks of the pay kit",
+   "repo": "pay-transparency-readiness-kit",
+   "source": {
+    "repo": "pay-transparency-readiness-kit",
+    "path": "README.md",
+    "find": "reconciled on ([\\d,]+) checks"
+   },
+   "said": [
+    "\\b([\\d.,]*\\d) (?:figures|cifre|checks|controlli)\\b"
+   ]
+  },
+  {
+   "what": "Attrition model, AUC out of time",
+   "repo": "hr-people-analytics",
+   "source": {
+    "repo": "hr-people-analytics",
+    "path": "README.md",
+    "find": "keeps an AUC of ([\\d.]+)"
+   },
+   "said": [
+    "AUC (?:of |di )?([\\d.,]*\\d)"
+   ]
+  },
+  {
+   "what": "People flagged by the attrition model who stay",
+   "repo": "hr-people-analytics",
+   "source": {
+    "repo": "hr-people-analytics",
+    "path": "README.md",
+    "find": "Of flagged people, \\*\\*(\\d+)%"
+   },
+   "said": [
+    "\\b(\\d+)% of the people it flags"
+   ]
+  },
+  {
+   "what": "Hires still here after a year",
+   "repo": "hr-people-analytics",
+   "source": {
+    "repo": "hr-people-analytics",
+    "path": "README.md",
+    "find": "(\\d+) of 100 hires"
+   },
+   "said": [
+    "\\b(\\d+) of 100 (?:hires|stay)"
+   ]
+  },
+  {
+   "what": "Voluntary turnover",
+   "repo": "hr-people-analytics",
+   "source": {
+    "repo": "hr-people-analytics",
+    "path": "README.md",
+    "find": "Voluntary turnover is ([\\d.]+)%"
+   },
+   "said": [
+    "([\\d.,]*\\d)% (?:voluntary turnover|di uscite volontarie)"
+   ]
+  },
+  {
+   "what": "Tool values of people analytics",
+   "repo": "hr-people-analytics",
+   "source": {
+    "repo": "hr-people-analytics",
+    "path": "README.md",
+    "find": "checked against Python on ([\\d,]+) values"
+   },
+   "said": [
+    "(?:on|su) ([\\d.,]*\\d) (?:values|valori)"
+   ]
+  },
+  {
+   "what": "Low engagement, odds of resigning",
+   "repo": "engagement-survey-analytics",
+   "source": {
+    "repo": "hr-people-analytics",
+    "path": "reports/findings.md",
+    "find": "Engagement in bottom quartile \\| ([\\d.]+)x \\| <0\\.\\d+ \\| \\d"
+   },
+   "said": [
+    "goes with ([\\d.,]*\\d) times the odds",
+    "dimissioni ([\\d.,]*\\d) volte"
+   ]
+  },
+  {
+   "what": "Tool values of the engagement survey",
+   "repo": "engagement-survey-analytics",
+   "source": {
+    "sum": [
+     {
+      "repo": "engagement-survey-analytics",
+      "path": "README.md",
+      "find": "for the scores \\(([\\d,]+) values"
+     },
+     {
+      "repo": "engagement-survey-analytics",
+      "path": "README.md",
+      "find": "and the plans \\(([\\d,]+)\\)"
+     }
+    ]
+   },
+   "said": [
+    "Python (?:on|su) ([\\d.,]*\\d) (?:values|valori)"
+   ]
+  },
+  {
+   "what": "Resigned in the lowest quarter of teams",
+   "repo": "engagement-survey-analytics",
+   "source": {
+    "repo": "engagement-survey-analytics",
+    "path": "README.md",
+    "find": "lowest-scoring quarter of teams lost ([\\d.]+)%"
+   },
+   "said": [
+    "\\(([\\d.,]*\\d)% lost in the lowest",
+    "lowest-scoring quarter lost ([\\d.,]*\\d)%"
+   ]
+  },
+  {
+   "what": "Planted payslip errors found",
+   "source": {
+    "repo": "controlli-cedolini",
+    "path": "README.md",
+    "find": "(\\d+) planted errors in 182"
+   },
+   "said": [
+    "\\b(\\d+) of 69\\b",
+    "\\b(\\d+) planted errors"
+   ]
+  },
+  {
+   "what": "Payslip checks",
+   "repo": "controlli-cedolini",
+   "source": {
+    "repo": "controlli-cedolini",
+    "path": "README.md",
+    "find": "## The ([a-z-]+) checks"
+   },
+   "said": [
+    "\\b((?:\\d+|[a-z]+(?:-[a-z]+)?)) (?:pre-release )?checks (?:on|before|across|over)",
+    "\\b(\\d+) controlli su"
+   ]
+  },
+  {
+   "what": "Payslip checks (profile and film)",
+   "source": {
+    "repo": "controlli-cedolini",
+    "path": "README.md",
+    "find": "## The ([a-z-]+) checks"
+   },
+   "said": [
+    "(\\d+) checks on Italian payslips",
+    "(twenty-[a-z]+) checks before"
+   ]
+  },
+  {
+   "what": "Browser values of the payslip tool",
+   "repo": "controlli-cedolini",
+   "source": {
+    "repo": "controlli-cedolini",
+    "path": "README.md",
+    "find": "browser tool is checked against Python on ([\\d,]+) values"
+   },
+   "said": [
+    "browser tool \\(([\\d.,]*\\d) values"
+   ]
+  },
+  {
+   "what": "Sheet checks of the payslip tool",
+   "repo": "controlli-cedolini",
+   "source": {
+    "repo": "controlli-cedolini",
+    "path": "README.md",
+    "find": "sheet is checked against Python on ([\\d,]+) values"
+   },
+   "said": [
+    "live-formula sheet \\(([\\d.,]*\\d) checks"
+   ]
+  },
+  {
+   "what": "HR systems that are high-risk",
+   "repo": "ai-act-hr-readiness-kit",
+   "source": {
+    "repo": "ai-act-hr-readiness-kit",
+    "path": "README.md",
+    "find": "and (\\w+) are high-risk\\.\""
+   },
+   "said": [
+    "(?:stop now(?: and)?,? )((?:\\d+|[a-z]+(?:-[a-z]+)?)) (?:are )?high-risk",
+    "\\b(\\d+) of 12 high-risk"
+   ]
+  },
+  {
+   "what": "Provider duties the model meets",
+   "repo": "ai-act-hr-readiness-kit",
+   "source": {
+    "repo": "ai-act-hr-readiness-kit",
+    "path": "README.md",
+    "find": "covers (\\d+) of 21 provider"
+   },
+   "said": [
+    "meets (\\d+) of 21"
+   ]
+  },
+  {
+   "what": "Workbook checks of the AI Act kit",
+   "repo": "ai-act-hr-readiness-kit",
+   "source": {
+    "repo": "ai-act-hr-readiness-kit",
+    "path": "README.md",
+    "find": "reconciled on ([\\d,]+) checks"
+   },
+   "said": [
+    "\\b([\\d.,]*\\d) (?:figures reconciled|cifre riconciliate)"
+   ]
+  },
+  {
+   "what": "Browser values of the AI Act tool",
+   "repo": "ai-act-hr-readiness-kit",
+   "source": {
+    "repo": "ai-act-hr-readiness-kit",
+    "path": "README.md",
+    "find": "browser tool checked against Python on ([\\d,]+) values"
+   },
+   "said": [
+    "(?:on|su) ([\\d.,]*\\d) (?:values|valori)"
+   ]
+  },
+  {
+   "what": "Persuadable people",
+   "source": {
+    "repo": "retention-uplift",
+    "path": "README.md",
+    "find": "Only ([\\d,]+) of 3,443 people"
+   },
+   "said": [
+    "\\b([\\d.,]*\\d) (?:of|su|delle) 3[.,]443 people (?:are|leave)",
+    "\\b(\\d+) can be kept",
+    "(?:only|solo) ([\\d.,]*\\d) (?:are|sono) persua"
+   ]
+  },
+  {
+   "what": "Loss when the plan is offered to everyone (€ million)",
+   "repo": "retention-uplift",
+   "source": {
+    "repo": "retention-uplift",
+    "path": "README.md",
+    "find": "to everyone loses about €([\\d.]+) million"
+   },
+   "said": [
+    "loses about €([\\d.,]*\\d)"
+   ]
+  },
+  {
+   "what": "Roles and grades",
+   "repo": "job-architecture-and-levelling",
+   "source": {
+    "repo": "job-architecture-and-levelling",
+    "path": "README.md",
+    "find": "\\*\\*36 roles fall into (\\d+) grades"
+   },
+   "said": [
+    "36 (?:roles|ruoli)[^.]{0,75}?(?:into|in),? (\\d+) (?:grades|gradi)",
+    "36 roles, (\\d+) grades"
+   ]
+  },
+  {
+   "what": "Roles one level can move",
+   "repo": "job-architecture-and-levelling",
+   "source": {
+    "repo": "job-architecture-and-levelling",
+    "path": "README.md",
+    "find": "(\\d+) of 36 roles can move a grade"
+   },
+   "said": [
+    "can move (\\d+)"
+   ]
+  },
+  {
+   "what": "People below the new minimum",
+   "repo": "equal-value-pay-ranges",
+   "source": {
+    "repo": "equal-value-pay-ranges",
+    "path": "README.md",
+    "find": "a year for ([\\d,]+) people"
+   },
+   "said": [
+    "\\b([\\d.,]*\\d) below range",
+    "bring ([\\d.,]*\\d) people"
+   ]
+  },
+  {
+   "what": "People budget, base case (€ million)",
+   "repo": "workforce-cost-model",
+   "source": {
+    "repo": "workforce-cost-model",
+    "path": "README.md",
+    "find": "€([\\d.]+)M in the base case"
+   },
+   "said": [
+    "€([\\d.,]*\\d)M(?: in the base| for FY2027|$)"
+   ]
+  },
+  {
+   "what": "People still here in three years",
+   "repo": "strategic-workforce-plan",
+   "source": {
+    "repo": "strategic-workforce-plan",
+    "path": "README.md",
+    "find": "today become ([\\d,]+) in three years"
+   },
+   "said": [
+    "today become ([\\d.,]*\\d)",
+    "plan[^.]{0,40}: ([\\d.,]*\\d) of today's",
+    "\\b([\\d.,]*\\d) stay\\b"
+   ]
+  },
+  {
+   "what": "Hires to meet the workforce plan",
+   "repo": "strategic-workforce-plan",
+   "source": {
+    "repo": "strategic-workforce-plan",
+    "path": "README.md",
+    "find": "([\\d,]+) hires in three years\\*\\*"
+   },
+   "said": [
+    "\\b([\\d.,]*\\d) hires (?:in three|to meet)",
+    "\\b([\\d.,]*\\d) assunzioni in tre"
+   ]
+  },
+  {
+   "what": "People hired in a year",
+   "repo": "recruiting-funnel-analytics",
+   "source": {
+    "repo": "recruiting-funnel-analytics",
+    "path": "README.md",
+    "find": "applications, ([\\d,]+) people hired"
+   },
+   "said": [
+    "\\b([\\d.,]*\\d) (?:people hired|hires;|of 34,819)"
+   ]
+  },
+  {
+   "what": "Countries where the gap is wider inside sectors",
+   "repo": "where-pay-transparency-bites",
+   "source": {
+    "repo": "where-pay-transparency-bites",
+    "path": "README.md",
+    "find": "in (\\d+) of the 27"
+   },
+   "said": [
+    "in (\\d+) of 27\\b",
+    "\\b(\\d+) of 27 wider",
+    "published one in (\\d+) countries"
+   ]
+  },
+  {
+   "what": "Break-even of the upgrade bet",
+   "source": {
+    "repo": "vimeo-growth-case",
+    "path": "README.md",
+    "find": "bet pays above ([\\d.]+)% upgrades"
+   },
+   "said": [
+    "(?:break(?:s)? even at|uplift across|va in pari allo) ([\\d.,]*\\d)%"
+   ]
+  },
+  {
+   "what": "Net present value of the bet ($ million)",
+   "repo": "vimeo-growth-case",
+   "source": {
+    "repo": "vimeo-growth-case",
+    "path": "README.md",
+    "find": "at 1%, \\$([\\d.]+)M net present value"
+   },
+   "said": [
+    "\\$([\\d.,]*\\d)M net present"
+   ]
+  }
+ ],
+ "ignore": []
+}

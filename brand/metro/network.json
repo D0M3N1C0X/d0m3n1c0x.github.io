@@ -121,7 +121,7 @@
       "name": "Pay ranges",
       "line": "pay",
       "at": [1000, 290],
-      "result": "824 below range",
+      "result": "1,154 below range",
       "title": ["One pay range", "for work of", "equal value"],
       "text": ["Seven grades in Italy, priced", "on Eurostat data, with every", "person placed"]
     },

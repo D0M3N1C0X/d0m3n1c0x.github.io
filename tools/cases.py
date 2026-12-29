@@ -158,8 +158,8 @@ CASES = [
             "The Commission's high-risk guidelines, once final, applied to the boundary cases.",
             "The update to Italy's Law 132/2025 and the designations still pending in five countries, read once adopted, and a labour lawyer in each country for the notices.",
         ],
-        "checked": "838 figures reconciled between the Excel formulas and Python, recalculated by LibreOffice on every "
-                   "change; the browser tool checked against Python on 16,309 values; every legal statement logged "
+        "checked": "864 figures reconciled between the Excel formulas and Python, recalculated by LibreOffice on every "
+                   "change; the browser tool checked against Python on 17,524 values; every legal statement logged "
                    "with its source and status, and what could not be read marked as such.",
         "links": [("Try the tool", f"{SITE}/ai-act-hr-readiness-kit/tool/"),
                   ("Read the report", f"{SITE}/ai-act-hr-readiness-kit/")],
@@ -207,8 +207,8 @@ CASES = [
             "Le linee guida della Commissione sull'alto rischio, quando saranno definitive.",
             "La modifica alla legge 132/2025 e le designazioni ancora attese in cinque paesi, lette quando adottate, e un giuslavorista in ogni paese per le informative.",
         ],
-        "checked": "838 cifre riconciliate tra le formule Excel e Python, ricalcolate da LibreOffice a ogni modifica; lo "
-                   "strumento verificato su 16.309 valori; ogni affermazione legale registrata con fonte e stato, e "
+        "checked": "864 cifre riconciliate tra le formule Excel e Python, ricalcolate da LibreOffice a ogni modifica; lo "
+                   "strumento verificato su 17.524 valori; ogni affermazione legale registrata con fonte e stato, e "
                    "segnato ciò che non è stato possibile leggere.",
         "links": [("Prova lo strumento", f"{SITE}/ai-act-hr-readiness-kit/tool/?lang=it"),
                   ("Leggi il rapporto (inglese)", f"{SITE}/ai-act-hr-readiness-kit/")],
@@ -880,7 +880,7 @@ CASES = [
             "promise.",
         ],
         "checked": "Statistics written from scratch and tested against closed forms (AUC as Mann-Whitney, the Cox "
-                   "score test as the log-rank test); the tool agrees with Python on 1,530 values, the workbook on "
+                   "score test as the log-rank test); the tool agrees with Python on 14,334 values, the workbook on "
                    "121, recalculated by LibreOffice in CI.",
         "links": [("Read the report", f"{SITE}/hr-people-analytics/"),
                   ("Try the tool", f"{SITE}/hr-people-analytics/tool/"),
@@ -927,7 +927,7 @@ CASES = [
             "ogni sondaggio promette.",
         ],
         "checked": "Statistica scritta da zero e verificata su risultati noti (AUC come Mann-Whitney, il test score "
-                   "di Cox come log-rank); lo strumento coincide con Python su 1.530 valori, l'Excel su 121, "
+                   "di Cox come log-rank); lo strumento coincide con Python su 14.334 valori, l'Excel su 121, "
                    "ricalcolato da LibreOffice nella CI.",
         "links": [("Leggi il rapporto (inglese)", f"{SITE}/hr-people-analytics/"),
                   ("Prova lo strumento", f"{SITE}/hr-people-analytics/tool/?lang=it"),
