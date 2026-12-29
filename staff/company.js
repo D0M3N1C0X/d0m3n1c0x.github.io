@@ -4,7 +4,8 @@
 //
 //   listOf({ name, company, table, mapping, answers })  -> the list as shelf.open() would return it, before it is kept
 //   people(list)            -> { people, women, men, joined, left, departments, countries }     left: null without exit dates
-//   ask(list, load)         -> { cost, gap, exits, ahead }, each { ok } or { lacks: [fields] } or { failed: message }
+//   ask(list, load, only)   -> { cost, gap, exits, ahead }, each { ok } or { lacks: [fields] } or { failed: message };
+//                              only: some of the four, all when missing
 //   rows(part, said, kind)  -> one line per department or country, the tools' figures beside the people
 import { country, dates, genders } from "../design/values.js";
 import { columns, view } from "../shelf/shelf.js";
@@ -53,13 +54,13 @@ export const ASKED = {
   exits: { tool: "retention", needs: ["department", "hire_date", "exit_date"] },
   ahead: { tool: "plan", needs: ["department"] },
 };
-export async function ask(list, load) {
+export async function ask(list, load, only = Object.keys(ASKED)) {
   const one = async ([key, { tool, needs }]) => {
     const lacks = needs.filter((x) => !x.split("|").some((k) => list.mapping[k]));
     if (lacks.length) return [key, { lacks }];
     try { return [key, { ok: await (await load(tool)).summary(list) }]; } catch (e) { return [key, { failed: e.message }]; }
   };
-  return Object.fromEntries(await Promise.all(Object.entries(ASKED).map(one)));
+  return Object.fromEntries(await Promise.all(Object.entries(ASKED).filter(([key]) => only.includes(key)).map(one)));
 }
 
 export function rows(who, said, kind) {

@@ -155,6 +155,38 @@ await test("codes for women and men that nobody can guess, said once, on a phone
   assert.equal(await page.locator("#check .check").count(), 0);
   assert.equal(await wide(page), 0);
 }, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+await test("a decision tried: the tools answer about the new list, step by step, and the list itself stays", async (page) => {
+  await sample(page);
+  await page.click("[data-trial=add]");
+  assert.match(await page.locator("#t-wrong").innerText(), /Write the raise/);
+  await page.fill("#t-below", "25,000"); await page.fill("#t-by", "5"); await page.click("[data-trial=add]");
+  await page.waitForSelector(".shift");
+  const cells = async (i) => page.locator(".shift tbody tr").nth(i).locator("td").allInnerTexts();
+  assert.deepEqual((await cells(0)).map((x) => x.trim()), ["3,443", "3,443", "the same"]);
+  await page.click("[data-kind=hire]");
+  await page.selectOption("#t-department", "Tech"); await page.selectOption("#t-country", "IT"); await page.selectOption("#t-level", "L3");
+  await page.fill("#t-women", "12"); await page.fill("#t-men", "8"); await page.click("[data-trial=add]");
+  await page.waitForFunction(() => document.querySelectorAll(".taken li").length === 2 && document.querySelector(".shift"));
+  assert.deepEqual((await cells(0)).map((x) => x.trim()), ["3,443", "3,463", "+20"]);
+  assert.match(await page.locator("#trial .finding").innerText(), /^It costs €[\d.]+M more a year \(\+[\d.]+%\)\. The pay gap goes/);
+  assert.equal((await stops(page)).people, "3,443", "the company at a glance is today's");
+  const [file] = await Promise.all([page.waitForEvent("download"), page.click("[data-trial=save]")]);
+  assert.equal(file.suggestedFilename(), "decision.xlsx");
+  await page.locator("[data-trial=drop]").first().click();
+  await page.waitForFunction(() => document.querySelectorAll(".taken li").length === 1 && document.querySelector(".shift"));
+  assert.deepEqual((await cells(0)).map((x) => x.trim()), ["3,443", "3,463", "+20"]);
+  await page.click("[data-trial=none]");
+  assert.equal(await page.locator(".shift").count(), 0);
+});
+await test("a decision on a phone, with one tool out of reach", async (page) => {
+  await page.route("**/pay-transparency-readiness-kit/**", (r) => r.abort());
+  await sample(page);
+  await page.fill("#t-by", "3"); await page.click("[data-trial=add]");
+  await page.waitForSelector(".shift");
+  assert.equal(await page.locator(".shift tbody tr").count(), 3);
+  assert.match(await page.locator("#trial").innerText(), /did not answer/);
+  assert.equal(await wide(page), 0);
+}, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 await browser.close();
 server.close();
 if (!process.exitCode) console.log(`staff page: ${done} checks pass`);

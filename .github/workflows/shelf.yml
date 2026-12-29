@@ -33,6 +33,7 @@ jobs:
           node staff/tests/company.test.mjs
           node staff/tests/compare.test.mjs
           node staff/tests/mend.test.mjs
+          node staff/tests/decide.test.mjs
       - name: The sample of a month earlier is the one its script writes
         run: python tools/sample_before.py && git diff --exit-code -- staff
       - name: The copies in the tools are the same
@@ -56,4 +57,6 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.64.1
           npx playwright install --with-deps chromium
       - name: The page works, and the tools agree about the same people
-        run: node staff/tests/page.test.mjs "$RUNNER_TEMP/tools"
+        run: |
+          node staff/tests/decide.test.mjs "$RUNNER_TEMP/tools"
+          node staff/tests/page.test.mjs "$RUNNER_TEMP/tools"

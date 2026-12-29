@@ -10,6 +10,7 @@ import { repair } from "./repair.js";
 import { listOf } from "./company.js";
 import { glance } from "./glance.js";
 import { TEXT } from "./text.js";
+import { trial } from "./trial.js";
 
 // needs: every entry must be in the list; an entry with "|" is satisfied by either
 const TOOLS = [
@@ -31,6 +32,7 @@ let file = null, mapping = {}, answers = null, company = "", edit = false, kept 
 const missing = (keys) => (x) => !x.split("|").some((k) => keys.includes(k));
 const named = (keys) => keys.map((k) => k.split("|").map((f) => t(`f_${f}`)).join(` ${t("or")} `)).join(", ");
 const G = glance({ at: $("glance"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named });
+const T = trial({ at: $("deciding"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named });
 const C = changes({ at: $("changes"), i18n, fail, openKept: () => D.open(kept) });
 const K = repair({ i18n, changed: () => { guess(); draw(); overview(); } });
 // the day the list describes, read from its dates until the person says it
@@ -118,6 +120,7 @@ function draw() { drawMap(); drawSteps(); }
 function overview() {
   const list = !file ? opened : mapping.department ? listOf({ name: file.name, company, table: file.table, mapping: Object.fromEntries(FIELDS.map(({ key }) => [key, mapping[key] || ""])), answers }) : null;
   G.show(list);
+  T.show(list);
   C.show(list, file ? kept : null, (file ?? opened)?.name === "sample_staff.csv");
 }
 
@@ -172,7 +175,7 @@ origin.addEventListener("drop", (e) => { e.preventDefault(); origin.classList.re
 async function look() { kept = await peek(); if (!kept) done = false; draw(); }
 function words() { $("all-tools").href = i18n.lang === "it" ? "../try/it.html" : "../try/"; }
 i18n.apply(); words();
-i18n.onChange(() => { words(); draw(); G.draw(); C.draw(); });
+i18n.onChange(() => { words(); draw(); G.draw(); T.draw(); C.draw(); });
 onChange(look);
 await look();
 new ResizeObserver(tracks).observe($("map"));
