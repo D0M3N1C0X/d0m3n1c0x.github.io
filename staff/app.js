@@ -7,6 +7,7 @@ import { shelfDialogs } from "../shelf/strip.js";
 import { changes } from "./changes.js";
 import { mend } from "./mend.js";
 import { repair } from "./repair.js";
+import { report } from "./report.js";
 import { listOf } from "./company.js";
 import { glance } from "./glance.js";
 import { TEXT } from "./text.js";
@@ -31,9 +32,10 @@ const fail = (text) => { const m = $("error"); m.textContent = text || ""; m.cla
 let file = null, mapping = {}, answers = null, company = "", edit = false, kept = null, done = false, opened = null;
 const missing = (keys) => (x) => !x.split("|").some((k) => keys.includes(k));
 const named = (keys) => keys.map((k) => k.split("|").map((f) => t(`f_${f}`)).join(` ${t("or")} `)).join(", ");
-const G = glance({ at: $("glance"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named });
-const T = trial({ at: $("deciding"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named });
-const C = changes({ at: $("changes"), i18n, fail, openKept: () => D.open(kept) });
+const G = glance({ at: $("glance"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named, changed: () => R.ready(Boolean(G.parts())) });
+const T = trial({ at: $("deciding"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named, changed: () => R.draw() });
+const C = changes({ at: $("changes"), i18n, fail, openKept: () => D.open(kept), changed: () => R.draw() });
+const R = report({ at: $("reporting"), i18n, parts: () => { const g = G.parts(); return g && { company: company || g.company, day: g.day, iso: g.iso, glance: g, trial: T.parts(), changes: C.parts(), check: file ? K.left() : null, home: "https://d0m3n1c0x.github.io/staff/" }; } });
 const K = repair({ i18n, changed: () => { guess(); draw(); overview(); } });
 // the day the list describes, read from its dates until the person says it
 function guess() { if (!file.dayGiven) answers.snapshot = guessDay(file.table, mapping); }
@@ -128,7 +130,7 @@ document.addEventListener("change", (e) => {
   const x = e.target, id = x.id;
   if (id === "file") { const f = x.files[0]; if (f) load(f); return; }
   if (x.dataset.map) { edit = true; mapping = { ...mapping, [x.dataset.map]: x.value }; }
-  else if (id === "company") { company = x.value.trim(); return; }
+  else if (id === "company") { company = x.value.trim(); R.draw(); return; }
   else if (id.startsWith("a-")) {
     const k = id.slice(2);
     if (k === "multiplier") answers[k] = +x.value;
@@ -175,7 +177,7 @@ origin.addEventListener("drop", (e) => { e.preventDefault(); origin.classList.re
 async function look() { kept = await peek(); if (!kept) done = false; draw(); }
 function words() { $("all-tools").href = i18n.lang === "it" ? "../try/it.html" : "../try/"; }
 i18n.apply(); words();
-i18n.onChange(() => { words(); draw(); G.draw(); T.draw(); C.draw(); });
+i18n.onChange(() => { words(); draw(); G.draw(); T.draw(); C.draw(); R.draw(); });
 onChange(look);
 await look();
 new ResizeObserver(tracks).observe($("map"));

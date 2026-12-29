@@ -10,7 +10,8 @@ const SHOWN = 40, MONEY = new Set(["pay", "bonus"]), DATE = new Set(["contract_e
 const numbered = (list) => !/^#\d+$/.test(list.table.rows[0]?.[list.mapping.employee_id] ?? "#0");
 
 // at: the element; openKept(): the kept list after its password, or null; fail(text): the page's error line
-export function changes({ at, i18n, openKept, fail }) {
+// changed(): another comparison, or none
+export function changes({ at, i18n, openKept, fail, changed = () => {} }) {
   const { t } = i18n;
   let list = null, kept = null, sample = false, x = null, busy = false;
   const it = () => i18n.lang === "it", n = (v, d = 0) => i18n.number(v, d), euro = (v) => i18n.money(v, 0).replace(/ /g, "\u00a0"), signed = (v, f) => (v > 0 ? "+" : v < 0 ? "−" : "") + f(Math.abs(v));
@@ -51,6 +52,14 @@ export function changes({ at, i18n, openKept, fail }) {
       <h3>${esc(t("dAll"))}</h3>${fold(t("dJoined"), x.joined.length, rowsOf("joined"))}${fold(t("dLeft"), x.left.length, rowsOf("left"))}${ORDER.filter((k) => by[k]).map((k) => fold(name(k), by[k].length, movesOf(by[k], k))).join("")}${x.changes.length || x.joined.length || x.left.length ? "" : `<p>${esc(t("dNothing"))}</p>`}
       <div class="s-actions">${button("save", t("dSave"))}${button("close", t("dAgain"))}</div></section>`;
   }
+  // What the comparison says, in words, for the report; null without one.
+  function parts() {
+    if (!x) return null;
+    const by = {}, b = x.bill;
+    for (const c of x.changes) by[c.key] = (by[c.key] ?? 0) + 1;
+    return { since: day(x.before.day), lines: [`${t("gPeople")}: ${n(x.before.people)} → ${n(x.after.people)}`, `${t("dJoined")}: ${n(x.joined.length)}`, `${t("dLeft")}: ${n(x.left.length)}`, ...ORDER.filter((k) => by[k]).map((k) => `${name(k)}: ${t("rMoved", { n: n(by[k]) })}`)],
+      bill: b && [[t("dBill"), "€"], [short(x.before.day), euro(b.before)], ...["left", "joined", "pay", "hours"].map((k) => { const s = t(`d_${k}`); return [s[0].toUpperCase() + s.slice(1), signed(Math.round(b[k]), euro)]; }), [short(x.after.day), euro(b.after)]] };
+  }
   function save() {
     const people = (part) => ({ name: t(part === "joined" ? "dJoined" : "dLeft"), widths: [18, 28, 18], rows: [[t("dNumber"), name("department"), t("dDate")], ...x[part].map((p) => [p.id, p.department, p.date])] });
     const b = x.bill, money = (v) => Math.round(v);
@@ -75,7 +84,7 @@ export function changes({ at, i18n, openKept, fail }) {
     const mine = list;
     try {
       const old = await get();
-      if (old && mine === list) { if (!numbered(old)) throw new Error(t("dNoId")); x = compare(old, list); fail(""); draw(); at.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }
+      if (old && mine === list) { if (!numbered(old)) throw new Error(t("dNoId")); x = compare(old, list); fail(""); draw(); changed(); at.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }
     } catch (e) { fail(t("eFile", { f: file, e: e.message })); } finally { busy = false; }
   }
   at.addEventListener("click", (e) => {
@@ -89,7 +98,7 @@ export function changes({ at, i18n, openKept, fail }) {
       return old;
     });
     else if (what === "save") save();
-    else if (what === "close") { x = null; draw(); }
+    else if (what === "close") { x = null; draw(); changed(); }
   });
   at.addEventListener("change", (e) => {
     const f = e.target.id === "earlier" && e.target.files[0];
@@ -99,7 +108,8 @@ export function changes({ at, i18n, openKept, fail }) {
   });
   return {
     draw,
+    parts,
     // now: the list on the page, or null; there: what is known of the kept list when it is another one; example: the sample company
-    show(now, there, example) { list = now; kept = there; sample = example; x = null; draw(); },
+    show(now, there, example) { list = now; kept = there; sample = example; x = null; draw(); changed(); },
   };
 }

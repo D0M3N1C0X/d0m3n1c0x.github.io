@@ -159,5 +159,5 @@ export function repair({ i18n, changed }) {
     else if (does === "save") saveList();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches?.("#check input[data-slot]")) { e.preventDefault(); apply(e.target); } });
-  return { draw, reset: () => { open = new Set(); said = ""; } };
+  return { draw, left: () => ({ fix: found.filter((x) => x.level === "fix").length, look: found.filter((x) => x.level === "look").length }), reset: () => { open = new Set(); said = ""; } };
 }

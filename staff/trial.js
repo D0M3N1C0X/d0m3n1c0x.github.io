@@ -5,13 +5,15 @@ import { number } from "../design/values.js";
 import { writeXlsx } from "../design/xlsx.js";
 import { ask, people } from "./company.js";
 import { choices, decide, touched, typical } from "./decide.js";
+import { round } from "./report.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const MOST = 6, WHERE = ["department", "country", "level"];
 const blank = () => ({ kind: "raise", department: "", country: "", level: "", below: "", how: "percent", by: "", women: "", men: "", pay: "" });
 
 // at: the element; url(tool): the tool's folder; fields(list of missing fields): their names in words
-export function trial({ at, i18n, url, fields }) {
+// changed(): the decisions, or what they do, are not what they were
+export function trial({ at, i18n, url, fields, changed = () => {} }) {
   const { t } = i18n, load = (tool) => import(new URL(`${url(tool)}summary.js`, location.href));
   let list = null, can = null, form = blank(), taken = [], steps = [], base = null, busy = false, failed = "", turn = 0;
   const it = () => i18n.lang === "it", n = (v, d = 0) => i18n.number(v, d), euro = (v) => i18n.money(v, 0).replace(/ /g, "\u00a0"), pct = (v, d = 1) => i18n.percent(v, d).replace(/^-/, "−");
@@ -59,15 +61,15 @@ export function trial({ at, i18n, url, fields }) {
     ahead: [() => t("tAhead"), (x) => x.said.ahead?.ok?.here, n, (v) => signed(v, n), "jobs"],
   };
   const has = (k) => [base, steps.at(-1)].every((x) => { const v = KEYS[k][1](x); return v !== null && v !== undefined; });
-  function result() {
+  function head() {
     const now = steps.at(-1), cost = has("cost") && KEYS.cost[1](now) - KEYS.cost[1](base), gap = has("gap") && KEYS.gap[1](now) - KEYS.gap[1](base);
-    const head = [has("cost") ? t(cost >= 0 ? "tCosts" : "tSaves", { c: money(Math.abs(cost)), p: signed(cost / KEYS.cost[1](base), pct) }) : "",
+    return [has("cost") ? t(cost >= 0 ? "tCosts" : "tSaves", { c: money(Math.abs(cost)), p: signed(cost / KEYS.cost[1](base), pct) }) : "",
       has("gap") ? (Math.abs(gap) < 0.0005 ? t("tGapSame", { a: pct(KEYS.gap[1](now)) }) : t("tGapMoves", { a: pct(KEYS.gap[1](base)), b: pct(KEYS.gap[1](now)) })) : ""].filter(Boolean).join(" ");
-    const lacks = [...new Set(Object.values(base.said).flatMap((x) => x.lacks ?? []))], silent = Object.values(base.said).concat(Object.values(now.said)).some((x) => x.failed !== undefined);
-    return `<p class="finding" role="status" tabindex="-1">${esc(head)}</p><table class="shift"><thead><tr><th scope="col">${esc(t("tWhat"))}</th><th scope="col">${esc(t("tToday"))}</th><th scope="col">${esc(t("tWith"))}</th><th scope="col">${esc(t("tDiff"))}</th></tr></thead><tbody>${Object.keys(KEYS).filter(has).map((k) => {
-      const [name, get, f, d, line] = KEYS[k], a = get(base), b = get(now);
-      return `<tr class="l-${line}"><th scope="row">${esc(name(base))}</th><td data-label="${esc(t("tToday"))}"><b>${esc(f(a))}</b></td><td class="after" data-label="${esc(t("tWith"))}"><b>${esc(f(b))}</b></td><td data-label="${esc(t("tDiff"))}">${esc(Math.abs(b - a) < 1e-9 ? t("tSame") : d(b - a))}</td></tr>`;
-    }).join("")}</tbody></table>${lacks.length ? `<p class="s-sub">${esc(t("gLacks", { f: fields(lacks) }))}</p>` : ""}${silent ? `<p class="s-sub">${esc(t("tSilent"))}</p>` : ""}`;
+  }
+  const table = () => { const now = steps.at(-1); return Object.keys(KEYS).filter(has).map((k) => { const [name, get, f, d, line] = KEYS[k], a = get(base), b = get(now); return { line, cells: [name(base), f(a), f(b), Math.abs(b - a) < 1e-9 ? t("tSame") : d(b - a)], paper: k === "cost" ? [name(base), i18n.money(round(a), 0), i18n.money(round(b), 0), signed(round(b) - round(a), (v) => i18n.money(v, 0))] : [name(base), f(a), f(b), Math.abs(b - a) < 1e-9 ? "0" : d(b - a).replace(t("tPoints", { n: "" }), t("tPts"))] }; }); };
+  function result() {
+    const now = steps.at(-1), lacks = [...new Set(Object.values(base.said).flatMap((x) => x.lacks ?? []))], silent = Object.values(base.said).concat(Object.values(now.said)).some((x) => x.failed !== undefined);
+    return `<p class="finding" role="status" tabindex="-1">${esc(head())}</p><table class="shift"><thead><tr><th scope="col">${esc(t("tWhat"))}</th><th scope="col">${esc(t("tToday"))}</th><th scope="col">${esc(t("tWith"))}</th><th scope="col">${esc(t("tDiff"))}</th></tr></thead><tbody>${table().map(({ line, cells: [name, a, b, d] }) => `<tr class="l-${line}"><th scope="row">${esc(name)}</th><td data-label="${esc(t("tToday"))}"><b>${esc(a)}</b></td><td class="after" data-label="${esc(t("tWith"))}"><b>${esc(b)}</b></td><td data-label="${esc(t("tDiff"))}">${esc(d)}</td></tr>`).join("")}</tbody></table>${lacks.length ? `<p class="s-sub">${esc(t("gLacks", { f: fields(lacks) }))}</p>` : ""}${silent ? `<p class="s-sub">${esc(t("tSilent"))}</p>` : ""}`;
   }
   function decisions() {
     return `<ol class="taken">${taken.map((d, i) => {
@@ -86,19 +88,22 @@ export function trial({ at, i18n, url, fields }) {
       ${ready ? `<p class="s-sub note">${esc(t("tNote"))}</p><div class="s-actions"><button type="button" class="s-btn" data-trial="save">${esc(t("tSave"))}</button><button type="button" class="s-btn" data-trial="none">${esc(t("tNone"))}</button></div>` : ""}</section>`;
   }
 
+  // What is on the page, in words, for the report; null when nothing is being tried.
+  const parts = () => (taken.length && steps.length === taken.length ? { head: head(), decisions: taken.map(says), rows: [[t("tWhat"), t("tToday"), t("tWith"), t("tDiff")], ...table().map((x) => x.paper)], note: t("tNote") } : null);
+
   // Each decision is priced on top of the ones before it, so the list of decisions adds up to the whole.
   async function work(from, asked) {
     const mine = ++turn, l = list;
     steps = steps.slice(0, from); failed = "";
-    if (!taken.length) { busy = false; draw(); return; }
-    busy = true; draw();
+    if (!taken.length) { busy = false; draw(); changed(); return; }
+    busy = true; draw(); changed();
     await new Promise((r) => setTimeout(r, 30));                                    // let the page answer before the sums
     try {
       const say = async (x) => ({ who: people(x), said: await ask(x, load, ["cost", "gap", "ahead"]) });
       if (!base) { const b = await say(l); if (mine !== turn) return; base = b; }
       while (steps.length < taken.length) { const s = await say(decide(l, taken.slice(0, steps.length + 1))); if (mine !== turn) return; steps.push(s); }
     } catch (e) { if (mine !== turn) return; failed = t("tFailed", { e: e.message }); }
-    busy = false; draw();
+    busy = false; draw(); changed();
     if (asked) at.querySelector(".finding, .wrong")?.focus();
   }
   function add() {
@@ -141,6 +146,7 @@ export function trial({ at, i18n, url, fields }) {
   at.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); if (!busy) add(); } });
   return {
     draw,
+    parts,
     // Shows a list, or nothing. Decisions stay while the list is corrected, and go when their department or level does.
     show(now) {
       list = now?.mapping.base_salary && now.mapping.department ? now : null;
