@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Domenico Perroni · HR and data</title>
-<meta name="description" content="HR advisor who builds the analysis an HR function runs on: payroll checks, pay transparency reporting, business cases. Every figure computed twice or traced to its source.">
+<meta name="description" content="HR advisor in Kraków who builds the analysis HR decisions run on: pay transparency, people analytics, payroll checks. Three projects to look at first, and what each one shows.">
 <meta property="og:title" content="Domenico Perroni · HR and data">
-<meta property="og:description" content="Three projects in two minutes: payroll checks, a growth business case from SEC filings, and an EU pay transparency dry run.">
+<meta property="og:description" content="HR advisor who builds the analysis HR decisions run on. Three projects to look at first: EU pay transparency, an attrition model held to account, and a job search app.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://d0m3n1c0x.github.io/">
 <meta property="og:image" content="https://d0m3n1c0x.github.io/media/og.png">
@@ -58,6 +58,29 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.012em; line-height: 1.12; m
 .metro a:focus-visible { outline: none; }
 .metro a:focus-visible .ring { stroke: #ffc22e; }
 .metro a:hover { text-decoration: none; }
+
+.hero .title .now { margin-top: .7cqw; font-size: 1.42cqw; line-height: 1.6; color: #fff; }
+.hero .now a { color: #ffc22e; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.route { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 30px; }
+.route li { position: relative; display: flex; flex-direction: column; padding-top: 58px; }
+.route li::before { content: ""; position: absolute; left: 0; right: -30px; top: 12px; height: 12px; background: var(--c); }
+.route li:first-child::before { border-radius: 6px 0 0 6px; } .route li:last-child::before { right: 0; border-radius: 0 6px 6px 0; }
+.route li::after { content: ""; position: absolute; left: 0; top: 0; width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); }
+.pay { --c: var(--pay); } .people { --c: var(--people); } .hiring { --c: var(--hiring); }
+.eu-rules { --c: var(--eu-rules); } .budget { --c: var(--budget); } .tools { --c: var(--tools); }
+.route img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.route h3 { font-size: 24px; margin: 18px 0 8px; }
+.route p { margin: 0 0 12px; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+.route .shows { color: var(--ink); font-weight: 700; }
+.route b { color: var(--ink); }
+.route .more { margin: auto 0 0; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-weight: 600; }
+.route .more a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.for { font-size: 24px; margin: 52px 0 14px; }
+.roles { margin: 0; }
+.roles div { display: grid; grid-template-columns: 17em 1fr; gap: 4px 20px; padding: 11px 0 11px 18px; border-left: 8px solid var(--c); }
+.roles div + div { margin-top: 6px; }
+.roles dt { font-weight: 700; } .roles dd { margin: 0; color: var(--ink-soft); }
 
 .intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; padding-block: 48px 56px; }
 .lede { font-size: 20px; line-height: 1.5; margin: 0; }
@@ -120,6 +143,13 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 .film-text { margin-top: 10px; color: var(--muted); font-size: 16px; }
 .film-text summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 @media (max-width: 860px) {
+  .route { grid-template-columns: 1fr; }
+  .route li, .route li:last-child { padding: 0 0 44px 48px; }
+  .route li:last-child { padding-bottom: 0; }
+  .route li::before, .route li:first-child::before, .route li:last-child::before { left: 12px; right: auto; top: 0; bottom: 0; width: 12px; height: auto; border-radius: 0; }
+  .route li:last-child::before { border-radius: 0 0 6px 6px; }
+  .roles div { grid-template-columns: 1fr; }
+  .route .more { column-gap: 14px; } .route .btn { padding-inline: 16px; }
   .intro, .project, .two { grid-template-columns: 1fr; gap: 28px; }
   .intro { padding-block: 32px 40px; }
 }
@@ -131,6 +161,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   .hero .title { position: static; padding: 40px 20px 34px; }
   .hero h1 { font-size: 44px; }
   .hero .title p { font-size: 21px; margin-top: 10px; }
+  .hero .title .now { font-size: 17px; margin-top: 14px; }
   .lede { font-size: 18px; }
   .line { padding-left: 44px; }
   .line::before { left: 6px; }
@@ -146,6 +177,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     <div class="title">
       <h1>Domenico Perroni</h1>
       <p>I build the analysis that HR decisions run on</p>
+      <p class="now">HR advisor in Kraków, open to roles across Europe<br><a href="#first">Start here: three projects in a minute</a></p>
     </div>
 <!-- metro-map:start -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" class="metro" role="group" aria-label="Domenico Perroni. Map of 18 projects on 7 lines"><style>.metro .ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -166,7 +198,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 <g class="in" style="animation-delay:0.95s"><a href="#workforce-cost-model" aria-label="People budget: €192.9M"><circle cx="1000" cy="480" r="62" fill="#141A46" /><clipPath id="stop-workforce-cost-model"><circle cx="1000" cy="480" r="58"/></clipPath><g clip-path="url(#stop-workforce-cost-model)"><rect x="942" y="422" width="116" height="116" fill="#F2B41B" /><svg x="942" y="422" width="116" height="116" viewBox="-95 -95 590 590"><path d="M120 269L400 54V280Z" fill="#12151930"/><path d="M0 269H120L400 195" fill="none" stroke="#121519" stroke-width="16"/><circle cx="120" cy="269" r="19" fill="#F2B41B" stroke="#121519" stroke-width="12"/></svg></g><circle cx="1000" cy="480" r="58" fill="none" class="ring" stroke="#ffffff" stroke-width="7"/><text x="1000" y="562" font-size="21" fill="#fff" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="700">People budget</text><text x="1000" y="584" font-size="18" fill="#C3CBF0" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="500">€192.9M</text></a></g>
 <g class="in" style="animation-delay:1.00s"><a href="#strategic-workforce-plan" aria-label="Workforce plan: 2,418 stay"><circle cx="1180" cy="480" r="62" fill="#141A46" /><clipPath id="stop-strategic-workforce-plan"><circle cx="1180" cy="480" r="58"/></clipPath><g clip-path="url(#stop-strategic-workforce-plan)"><rect x="1122" y="422" width="116" height="116" fill="#F2B41B" /><svg x="1122" y="422" width="116" height="116" viewBox="-95 -95 590 590"><rect x="0" width="90" y="44.3" height="355.7" fill="#ffffff8c"/><rect x="0" width="90" y="44.3" height="355.7" fill="#121519"/><rect x="100" width="90" y="39.5" height="360.5" fill="#ffffff8c"/><rect x="100" width="90" y="85.4" height="314.6" fill="#121519"/><rect x="200" width="90" y="31.9" height="368.1" fill="#ffffff8c"/><rect x="200" width="90" y="119.5" height="280.5" fill="#121519"/><rect x="300" width="90" y="24" height="376" fill="#ffffff8c"/><rect x="300" width="90" y="150.2" height="249.8" fill="#121519"/></svg></g><circle cx="1180" cy="480" r="58" fill="none" class="ring" stroke="#ffffff" stroke-width="7"/><text x="1180" y="562" font-size="21" fill="#fff" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="700">Workforce plan</text><text x="1180" y="584" font-size="18" fill="#C3CBF0" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="500">2,418 stay</text></a></g>
 <g class="in" style="animation-delay:1.05s"><a href="#recruiting-funnel-analytics" aria-label="Recruiting funnel: 859 of 34,819"><circle cx="1000" cy="670" r="62" fill="#141A46" /><clipPath id="stop-recruiting-funnel-analytics"><circle cx="1000" cy="670" r="58"/></clipPath><g clip-path="url(#stop-recruiting-funnel-analytics)"><rect x="942" y="612" width="116" height="116" fill="#D7261E" /><svg x="942" y="612" width="116" height="116" viewBox="-95 -95 590 590"><rect x="0" y="44" width="400" height="22" fill="#fff"/><rect x="0" y="124" width="141.2" height="22" fill="#fff"/><rect x="0" y="204" width="75.6" height="22" fill="#fff"/><rect x="0" y="284" width="12" height="22" fill="#fff"/><rect x="0" y="364" width="9.9" height="22" fill="#fff"/></svg></g><circle cx="1000" cy="670" r="58" fill="none" class="ring" stroke="#ffffff" stroke-width="7"/><text x="1000" y="752" font-size="21" fill="#fff" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="700">Recruiting funnel</text><text x="1000" y="774" font-size="18" fill="#C3CBF0" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="500">859 of 34,819</text></a></g>
-<g class="in" style="animation-delay:1.10s"><a href="#job-search-agent" aria-label="Abroadway: 800+ employers"><circle cx="820" cy="670" r="62" fill="#141A46" /><clipPath id="stop-job-search-agent"><circle cx="820" cy="670" r="58"/></clipPath><g clip-path="url(#stop-job-search-agent)"><rect x="762" y="612" width="116" height="116" fill="#1C2026" /><rect x="764" y="624" width="112" height="28" fill="#343B47" rx="3" /><rect x="764" y="637.4" width="112" height="1.2" fill="#1C2026" /><text x="820" y="645.5" font-size="22" fill="#fff" text-anchor="middle" class="ar" font-weight="700" style="font-stretch:80%" letter-spacing="3">ZURICH</text><rect x="764" y="656" width="112" height="28" fill="#fff" rx="3" /><rect x="764" y="669.4" width="112" height="1.2" fill="#b9bec4" /><text x="820" y="677.5" font-size="22" fill="#14181d" text-anchor="middle" class="ar" font-weight="700" style="font-stretch:80%" letter-spacing="3">BERLIN</text><rect x="764" y="688" width="112" height="28" fill="#343B47" rx="3" /><rect x="764" y="701.4" width="112" height="1.2" fill="#1C2026" /><text x="820" y="709.5" font-size="22" fill="#fff" text-anchor="middle" class="ar" font-weight="700" style="font-stretch:80%" letter-spacing="3">PARIS</text></g><circle cx="820" cy="670" r="58" fill="none" class="ring" stroke="#ffffff" stroke-width="7"/><text x="820" y="752" font-size="21" fill="#fff" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="700">Abroadway</text><text x="820" y="774" font-size="18" fill="#C3CBF0" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="500">800+ employers</text></a></g>
+<g class="in" style="animation-delay:1.10s"><a href="#job-search-agent" aria-label="Abroadway: 1,000+ employers"><circle cx="820" cy="670" r="62" fill="#141A46" /><clipPath id="stop-job-search-agent"><circle cx="820" cy="670" r="58"/></clipPath><g clip-path="url(#stop-job-search-agent)"><rect x="762" y="612" width="116" height="116" fill="#1C2026" /><rect x="764" y="624" width="112" height="28" fill="#343B47" rx="3" /><rect x="764" y="637.4" width="112" height="1.2" fill="#1C2026" /><text x="820" y="645.5" font-size="22" fill="#fff" text-anchor="middle" class="ar" font-weight="700" style="font-stretch:80%" letter-spacing="3">ZURICH</text><rect x="764" y="656" width="112" height="28" fill="#fff" rx="3" /><rect x="764" y="669.4" width="112" height="1.2" fill="#b9bec4" /><text x="820" y="677.5" font-size="22" fill="#14181d" text-anchor="middle" class="ar" font-weight="700" style="font-stretch:80%" letter-spacing="3">BERLIN</text><rect x="764" y="688" width="112" height="28" fill="#343B47" rx="3" /><rect x="764" y="701.4" width="112" height="1.2" fill="#1C2026" /><text x="820" y="709.5" font-size="22" fill="#fff" text-anchor="middle" class="ar" font-weight="700" style="font-stretch:80%" letter-spacing="3">PARIS</text></g><circle cx="820" cy="670" r="58" fill="none" class="ring" stroke="#ffffff" stroke-width="7"/><text x="820" y="752" font-size="21" fill="#fff" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="700">Abroadway</text><text x="820" y="774" font-size="18" fill="#C3CBF0" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="500">1,000+ employers</text></a></g>
 <g class="in" style="animation-delay:1.15s"><a href="#excel-twin" aria-label="excel-twin: 34.24 or 34.25"><circle cx="280" cy="670" r="62" fill="#141A46" /><clipPath id="stop-excel-twin"><circle cx="280" cy="670" r="58"/></clipPath><g clip-path="url(#stop-excel-twin)"><rect x="222" y="612" width="116" height="116" fill="#2B3038" /><rect x="222" y="612" width="116" height="58" fill="#2B3038" /><rect x="222" y="670" width="116" height="58" fill="#F4F4F1" /><text x="280" y="657" font-size="37" fill="#fff" text-anchor="middle" font-weight="700">34.2<tspan fill="#FF7A70">4</tspan></text><text x="280" y="710" font-size="37" fill="#14181d" text-anchor="middle" font-weight="700">34.25</text></g><circle cx="280" cy="670" r="58" fill="none" class="ring" stroke="#ffffff" stroke-width="7"/><text x="280" y="752" font-size="21" fill="#fff" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="700">excel-twin</text><text x="280" y="774" font-size="18" fill="#C3CBF0" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="500">34.24 or 34.25</text></a></g>
 <g class="in" style="animation-delay:1.20s"><a href="#vimeo-growth-case" aria-label="Vimeo: 120× per account"><circle cx="100" cy="670" r="62" fill="#141A46" /><clipPath id="stop-vimeo-growth-case"><circle cx="100" cy="670" r="58"/></clipPath><g clip-path="url(#stop-vimeo-growth-case)"><rect x="42" y="612" width="116" height="116" fill="#14181d" /><rect x="76" y="636" width="62" height="62" fill="#F2B41B" /><text x="107" y="662" font-size="23" fill="#14181d" text-anchor="middle" font-weight="700">120×</text><rect x="65" y="692.5" width="5.7" height="5.7" fill="#FF7A70" /></g><circle cx="100" cy="670" r="58" fill="none" class="ring" stroke="#ffffff" stroke-width="7"/><text x="100" y="752" font-size="21" fill="#fff" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="700">Vimeo</text><text x="100" y="774" font-size="18" fill="#C3CBF0" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="500">120× per account</text></a></g>
 <g class="in" style="animation-delay:1.25s"><a href="#pompei-stratificata" aria-label="Pompeii: 5 m of deposit"><circle cx="100" cy="290" r="62" fill="#141A46" /><clipPath id="stop-pompei-stratificata"><circle cx="100" cy="290" r="58"/></clipPath><g clip-path="url(#stop-pompei-stratificata)"><rect x="42" y="232" width="116" height="116" fill="#D9C7A8" /><svg x="42" y="232" width="116" height="116" viewBox="-95 -95 590 590"><rect y="352" width="400" height="48" fill="#121519"/><rect x="0" y="272" width="190" height="80" fill="#6B5238"/><g fill="none" stroke="#fff" stroke-width="3.5"><path d="M41.8 352V272M148.2 352V272M41.8 288H148.2"/></g><path fill="none" stroke="#121519" stroke-width="3.5" d="M41.8 272V233.6L95 208L148.2 233.6V272"/><rect x="210" y="32" width="190" height="320" fill="#6B5238"/><g fill="none" stroke="#fff" stroke-width="3.5"><path d="M251.8 352V233.6M358.2 352V233.6M251.8 288H358.2"/></g><path fill="none" stroke="#fff" stroke-width="3.5" d="M251.8 235.2V233.6L305 208L358.2 233.6V235.2"/></svg></g><circle cx="100" cy="290" r="58" fill="none" class="ring" stroke="#ffffff" stroke-width="7"/><text x="100" y="372" font-size="21" fill="#fff" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="700">Pompeii</text><text x="100" y="394" font-size="18" fill="#C3CBF0" text-anchor="middle" stroke="#141A46" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-weight="500">5 m of deposit</text></a></g>
@@ -176,29 +208,60 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 <!-- metro-map:end -->
   </div></div>
   <div class="wrap intro">
-    <p class="lede">I advise on HR for the Italian market in a pan-European people operations team. Around that job I build
-      the analysis an HR function runs on: payroll checks, pay transparency reporting, business cases. Every figure is
-      computed twice, in Python and in a live spreadsheet, or traced to its source; where there are two, they must
-      agree before anything ships. Agreement shows the two are consistent, not that they are right, so the methods are
-      also tested on data where the answer is known.</p>
+    <p class="lede">I advise on HR for the Italian market in a pan-European people operations team: 150 to 180 employee
+      cases a week, with a 95% satisfaction rating. Around that job I build the analysis an HR function decides on: pay
+      transparency, people analytics, payroll checks, workforce budgets.</p>
     <div>
-      <p class="open">Based in Kraków. Open to conversations about HR advisory and reward roles in Europe, relocation included.</p>
+      <p class="open">Open to conversations about HR advisory, reward and people analytics roles in Europe, relocation included.</p>
       <div class="cta-row">
         <a class="btn primary" href="https://www.linkedin.com/in/domenico-perroni">Message me on LinkedIn</a>
         <a class="btn" href="try/">Try the tools</a>
         <a class="btn" href="cases/">One-page case studies</a>
       </div>
-      <nav class="links" aria-label="More pages">
-        <a href="map/">How the projects connect</a>
-        <a href="cases/one-organisation.html">Velatura, one company as one story</a>
-        <a href="https://github.com/D0M3N1C0X">GitHub</a>
-        <a href="https://orcid.org/0009-0001-8806-5188">ORCID</a>
-      </nav>
     </div>
   </div>
 </header>
 
 <main>
+<section class="wrap" aria-labelledby="first">
+  <h2 id="first">Three projects to look at first</h2>
+  <p class="sub">A law, a model and a product. Each case is one page. The first two run on Velatura, an invented company of 4,000 people; the third on real job postings.</p>
+  <ol class="route">
+    <li class="pay">
+      <a class="cover" href="cases/pay-transparency-readiness.html" tabindex="-1" aria-hidden="true"><img src="media/covers/pay-transparency-readiness-kit.png" width="800" height="400" alt=""></a>
+      <h3>EU pay transparency, from the law to the board</h3>
+      <p class="shows">Shows that I can turn a new law into decisions.</p>
+      <p>For an employer in four countries, 12 of 28 pay categories have to be justified or put right, each with its cause, its evidence and its deadline.</p>
+      <p><b>How it was checked:</b> on a payroll where the unfair pay was planted, so the right answer was known.</p>
+      <p class="more"><a class="btn primary" href="cases/pay-transparency-readiness.html">Read the case</a> <a href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/">Try the tool</a> <a href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit">Code</a></p>
+    </li>
+    <li class="people">
+      <a class="cover" href="cases/hr-people-analytics.html" tabindex="-1" aria-hidden="true"><img src="media/covers/hr-people-analytics.png" width="800" height="400" alt=""></a>
+      <h3>An attrition model held to account</h3>
+      <p class="shows">Shows that I can build a model and say where it should not be trusted.</p>
+      <p>It ranks who may resign (AUC 0.75), yet 88% of the people it flags stay. The report says so, and says what HR may do with it under the AI Act.</p>
+      <p><b>How it was checked:</b> on quarters it never saw, with a fairness audit that found it overstates resignations in Germany.</p>
+      <p class="more"><a class="btn primary" href="cases/hr-people-analytics.html">Read the case</a> <a href="https://d0m3n1c0x.github.io/hr-people-analytics/tool/">Try the tool</a> <a href="https://github.com/D0M3N1C0X/hr-people-analytics">Code</a></p>
+    </li>
+    <li class="hiring">
+      <a class="cover" href="cases/job-search-agent.html" tabindex="-1" aria-hidden="true"><img src="media/covers/job-search-agent.png" width="800" height="400" alt=""></a>
+      <h3>Abroadway, a job search across Europe</h3>
+      <p class="shows">Shows that I can take an idea to a product anyone can open.</p>
+      <p>Real openings from over 1,000 European employers, updated every night and scored against a CV that never leaves the page.</p>
+      <p><b>How it was checked:</b> 21 of 30 invented test postings scored as a person had labelled them, and the misses are published.</p>
+      <p class="more"><a class="btn primary" href="cases/job-search-agent.html">Read the case</a> <a href="https://d0m3n1c0x.github.io/job-search-agent/app/">Open the app</a> <a href="https://github.com/D0M3N1C0X/job-search-agent">Code</a></p>
+    </li>
+  </ol>
+  <h3 class="for">Hiring for something specific?</h3>
+  <dl class="roles">
+    <div class="pay"><dt>Reward and pay equity</dt><dd><a href="cases/equal-value-pay-ranges.html">Pay ranges of equal value</a>, <a href="https://d0m3n1c0x.github.io/job-architecture-and-levelling/">job levels</a>, <a href="cases/where-pay-transparency-bites.html">pay gaps in 27 countries</a></dd></div>
+    <div class="people"><dt>People analytics</dt><dd><a href="cases/engagement-survey-analytics.html">Engagement survey</a>, <a href="https://d0m3n1c0x.github.io/retention-uplift/">whom a stay plan keeps</a>, <a href="cases/recruiting-funnel-analytics.html">recruiting funnel</a></dd></div>
+    <div class="eu-rules"><dt>HR advisory and compliance</dt><dd><a href="cases/ai-act-hr-readiness.html">The AI Act for HR</a>, <a href="cases/controlli-cedolini.html">Italian payslip checks</a></dd></div>
+    <div class="budget"><dt>Workforce planning</dt><dd><a href="cases/workforce-cost-model.html">People budget in four countries</a>, <a href="cases/strategic-workforce-plan.html">three-year workforce plan</a></dd></div>
+    <div class="tools"><dt>HR technology</dt><dd><a href="staff/">One staff list for all the HR tools</a>, <a href="https://d0m3n1c0x.github.io/excel-twin/tool/">excel-twin</a>, <a href="map/">how the projects connect</a></dd></div>
+  </dl>
+</section>
+
 <section class="wrap" aria-labelledby="film">
   <h2 id="film">The portfolio in 90 seconds</h2>
   <p class="sub">No sound needed: the captions are on screen.</p>
@@ -219,8 +282,8 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 </section>
 
 <section class="wrap" aria-labelledby="three">
-  <h2 id="three">Three projects, two minutes</h2>
-  <p class="sub">Each one is a deliverable a team would use, not an exercise. The loops are recorded from the live pages.</p>
+  <h2 id="three">Two more, up close</h2>
+  <p class="sub">A payroll control and a business case outside HR. The loops are recorded from the live pages.</p>
 
   <article class="project pay">
     <figure>
@@ -277,37 +340,6 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
         <a class="btn" href="https://d0m3n1c0x.github.io/vimeo-growth-case/">Memo</a>
         <a class="btn" href="https://github.com/D0M3N1C0X/vimeo-growth-case">Code</a>
         <a class="btn" href="cases/vimeo-growth-case.html">One-page case</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="project pay">
-    <figure>
-      <picture>
-        <source srcset="media/kit.png" media="(prefers-reduced-motion: reduce)">
-        <img src="media/kit.webp" width="960" height="608" loading="lazy" alt="The pay transparency report: the gender pay gap by employer, the share of each pay quartile and the categories of workers that need a justification.">
-      </picture>
-      <figcaption>The report on four employers: pay gaps by Article 9 item, and where Article 10 asks for a justification.</figcaption>
-    </figure>
-    <div>
-      <h3>Ready for the EU Pay Transparency Directive?</h3>
-      <p>A dry run of Directive (EU) 2023/970 for an employer in four countries, 3,443 workers, delivered as a
-        consulting team would: what each entity owes and when, the seven reporting items, the joint pay assessment
-        screen, and a plan for the next 90 days.</p>
-      <ul class="proof">
-        <li><b>Checked against a known ground truth:</b> none of the 12 flagged categories is clear of the 5% line, and the payroll rebuilt without the planted discrimination shows which flags it caused.</li>
-        <li><b>A full year of pay and the official figures:</b> leavers and joiners in, only 8 of 12 flags stay; against Eurostat, Milan is 3.4 times Italy's figure yet ordinary for its sectors.</li>
-        <li><b>A live Excel model</b> reconciled with pandas on 582 figures, with a justification register, recalculated in LibreOffice on every change.</li>
-        <li><b>A browser tool for the client's own payroll:</b> the same assessment on any Excel or CSV export, checked against pandas on 11,213 values, and the file never leaves the computer.</li>
-        <li><b>Italy measured the Italian way:</b> the decree counts fixed pay only, so the Milan employer gets both figures, side by side.</li>
-        <li><b>A board briefing and a readiness checklist,</b> with a register of every legal source.</li>
-        <li><b>Clear about its limits:</b> synthetic data, and what each Member State's transposition can still change.</li>
-      </ul>
-      <div class="cta">
-        <a class="btn primary" href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/">Read the report</a>
-        <a class="btn" href="https://d0m3n1c0x.github.io/pay-transparency-readiness-kit/tool/">Try the tool</a>
-        <a class="btn" href="https://github.com/D0M3N1C0X/pay-transparency-readiness-kit">Code and workbook</a>
-        <a class="btn" href="cases/pay-transparency-readiness.html">One-page case</a>
       </div>
     </div>
   </article>
@@ -428,7 +460,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
         <a class="cover" href="https://github.com/D0M3N1C0X/job-search-agent" tabindex="-1" aria-hidden="true"><img src="media/covers/job-search-agent.png" width="800" height="400" loading="lazy" alt=""></a>
         <h4><a href="https://github.com/D0M3N1C0X/job-search-agent">Abroadway, the job search engine</a></h4>
         <p class="status">prototype</p>
-        <p>Real jobs from the boards of over 800 European employers, scored against a CV with rules you can read, in the browser: no account, and the CV never leaves the page. Checked on 160 synthetic postings labelled by hand: 21 of 30 held-out right, nothing worth applying to thrown away; over 700 offline tests.</p>
+        <p>Real jobs from the boards of over 1,000 European employers, scored against a CV with rules you can read, in the browser: no account, and the CV never leaves the page. Checked on 160 synthetic postings labelled by hand: 21 of 30 held-out right, nothing worth applying to thrown away; over 1,000 offline tests.</p>
         <p class="more"><a href="https://d0m3n1c0x.github.io/job-search-agent/app/">Open the app</a> · <a href="cases/job-search-agent.html">One-page case</a> · <a href="https://d0m3n1c0x.github.io/job-search-agent/demo/">Dashboard</a></p>
       </article>
       <article class="stop" id="recruiting-funnel-analytics">
@@ -501,6 +533,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <li>MSc Politics, Administration &amp; Organisation, University of Bologna</li>
       <li>Erasmus+ at Jagiellonian University, Kraków: leadership and HR management</li>
       <li>People Analytics, The Wharton School (Coursera)</li>
+      <li>Italian (native), English (C1), Spanish (B2), French (B1), Polish (A2)</li>
     </ul>
   </div>
 </section>
@@ -508,7 +541,8 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 
 <footer class="wrap">
   <a href="https://github.com/D0M3N1C0X">GitHub</a> · <a href="https://www.linkedin.com/in/domenico-perroni">LinkedIn</a> ·
-  <a href="https://orcid.org/0009-0001-8806-5188">ORCID</a> · Data in every project is public or synthetic.
+  <a href="https://orcid.org/0009-0001-8806-5188">ORCID</a> ·
+  <a href="cases/one-organisation.html">Velatura, one company as one story</a> · Data in every project is public or synthetic.
   <a href="https://github.com/D0M3N1C0X/d0m3n1c0x.github.io">Source of this page</a>.
 </footer>
 </body>

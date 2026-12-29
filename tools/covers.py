@@ -14,6 +14,7 @@ profile, and the link previews of the site's own pages.
 
 Needs node for the drawings and Playwright's Chromium for the still images.
 """
+import os
 import subprocess
 import sys
 import tempfile
@@ -54,7 +55,7 @@ def main(names):
         if unknown:
             raise SystemExit(f"not on the map: {', '.join(sorted(unknown))}")
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
             for repo, svg in drawn.items():
                 if names and repo not in names:
                     continue

@@ -949,7 +949,7 @@ CASES = [
         "question": "Which of this week's postings deserve an application, and how far can a scorer that decides it be "
                     "trusted?",
         "did": [
-            "Pulled postings from the public APIs of eight applicant tracking systems and two job feeds, each source "
+            "Pulled postings from the public APIs of nine applicant tracking systems and two job feeds, each source "
             "tested offline on a captured answer.",
             "Scored every posting against each positioning track with rules a person can read: hard gates first (a "
             "language actually required, years asked, location, seniority, terms), then keywords, every point explained.",
@@ -960,7 +960,7 @@ CASES = [
         "kpis": [("21 of 30", "held-out postings scored as labelled, up from 15 with the first rules"),
                  ("0 of 12", "postings worth applying to thrown away; all kept at least for review"),
                  ("15 of 15", "postings worth sending matched to the right positioning"),
-                 ("800+", "company boards, through 8 ATS APIs and 2 job feeds")],
+                 ("1,000+", "company boards, through 9 ATS APIs and 2 job feeds")],
         "found": [
             "The first rules scored half the held-out postings as a person would: 15 of 30. Rules written against "
             "labelled postings raised that to 20.",
@@ -975,7 +975,7 @@ CASES = [
             "decisions on.",
             "A week of real postings labelled blind, to measure the market instead of written cases.",
         ],
-        "checked": "Over 700 offline tests; the benchmark runs at every change with a floor on the tuning set, so a rule "
+        "checked": "Over 1,000 offline tests; the benchmark runs at every change with a floor on the tuning set, so a rule "
                    "that makes the scorer worse fails the build; the held-out set is replaced before the next figures "
                    "are published.",
         "links": [("Try the dashboard", f"{SITE}/job-search-agent/demo/"),
@@ -997,7 +997,7 @@ CASES = [
         "question": "Quali annunci di questa settimana meritano una candidatura, e quanto ci si può fidare di un "
                     "punteggio che lo decide?",
         "did": [
-            "Ho raccolto gli annunci dalle API pubbliche di otto sistemi di selezione e da due aggregatori, con ogni "
+            "Ho raccolto gli annunci dalle API pubbliche di nove sistemi di selezione e da due aggregatori, con ogni "
             "fonte verificata senza rete su una risposta registrata.",
             "Ho dato a ogni annuncio un punteggio per ciascun posizionamento con regole leggibili: prima i requisiti "
             "che escludono (una lingua davvero richiesta, gli anni chiesti, il luogo, il livello, le condizioni), poi "
@@ -1010,7 +1010,7 @@ CASES = [
         "kpis": [("21 su 30", "annunci di verifica valutati come da etichetta, erano 15 con le prime regole"),
                  ("0 su 12", "annunci da candidatura scartati; tutti tenuti almeno da rileggere"),
                  ("15 su 15", "annunci da inviare abbinati al posizionamento giusto"),
-                 ("800+", "bacheche aziendali, da 8 API di selezione e 2 aggregatori")],
+                 ("1.000+", "bacheche aziendali, da 9 API di selezione e 2 aggregatori")],
         "found": [
             "Le prime regole valutavano come una persona metà degli annunci di verifica: 15 su 30. Regole scritte "
             "su annunci etichettati hanno portato il risultato a 20.",
@@ -1024,7 +1024,7 @@ CASES = [
             "Le decisioni del candidato come etichette: cosa ha inviato e cosa ha scartato, da 20 decisioni in su.",
             "Una settimana di annunci veri etichettati alla cieca, per misurare il mercato e non casi scritti.",
         ],
-        "checked": "Oltre 700 test senza rete; la misura gira a ogni modifica, e una regola che peggiora il punteggio "
+        "checked": "Oltre 1.000 test senza rete; la misura gira a ogni modifica, e una regola che peggiora il punteggio "
                    "blocca la build; l'insieme di verifica si sostituisce prima di pubblicare nuove cifre.",
         "links": [("Prova la dashboard", f"{SITE}/job-search-agent/demo/"),
                   ("Come si misura il punteggio (inglese)", f"{REPO}/job-search-agent#measured-not-asserted")],
