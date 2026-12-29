@@ -4,6 +4,7 @@ import { createI18n } from "../design/i18n.js";
 import { parseCsv, readTable } from "../design/table.js";
 import { FIELDS, columns, guessDay, isPolish, onChange, peek } from "../shelf/shelf.js";
 import { shelfDialogs } from "../shelf/strip.js";
+import { calendar } from "./calendar.js";
 import { changes } from "./changes.js";
 import { mend } from "./mend.js";
 import { repair } from "./repair.js";
@@ -35,7 +36,10 @@ const named = (keys) => keys.map((k) => k.split("|").map((f) => t(`f_${f}`)).joi
 const G = glance({ at: $("glance"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named, changed: () => R.ready(Boolean(G.parts())) });
 const T = trial({ at: $("deciding"), i18n, url: (id) => TOOLS.find((x) => x.id === id).url, fields: named, changed: () => R.draw() });
 const C = changes({ at: $("changes"), i18n, fail, openKept: () => D.open(kept), changed: () => R.draw() });
-const R = report({ at: $("reporting"), i18n, parts: () => { const g = G.parts(); return g && { company: company || g.company, day: g.day, iso: g.iso, glance: g, trial: T.parts(), changes: C.parts(), check: file ? K.left() : null, home: "https://d0m3n1c0x.github.io/staff/" }; } });
+// the two tools that hold the law; the AI Act kit reads no staff list, so it has no stop on the map
+const LAW = { pay: TOOLS.find((x) => x.id === "pay").url, ai: "../ai-act-hr-readiness-kit/tool/" };
+const U = calendar({ at: $("owing"), i18n, url: (id) => LAW[id], changed: () => R.draw() });
+const R = report({ at: $("reporting"), i18n, parts: () => { const g = G.parts(); return g && { company: company || g.company, day: g.day, iso: g.iso, glance: g, trial: T.parts(), changes: C.parts(), duties: U.parts(), check: file ? K.left() : null, home: "https://d0m3n1c0x.github.io/staff/" }; } });
 const K = repair({ i18n, changed: () => { guess(); draw(); overview(); } });
 // the day the list describes, read from its dates until the person says it
 function guess() { if (!file.dayGiven) answers.snapshot = guessDay(file.table, mapping); }
@@ -123,6 +127,7 @@ function overview() {
   const list = !file ? opened : mapping.department ? listOf({ name: file.name, company, table: file.table, mapping: Object.fromEntries(FIELDS.map(({ key }) => [key, mapping[key] || ""])), answers }) : null;
   G.show(list);
   T.show(list);
+  U.show(list);
   C.show(list, file ? kept : null, (file ?? opened)?.name === "sample_staff.csv");
 }
 
@@ -177,7 +182,7 @@ origin.addEventListener("drop", (e) => { e.preventDefault(); origin.classList.re
 async function look() { kept = await peek(); if (!kept) done = false; draw(); }
 function words() { $("all-tools").href = i18n.lang === "it" ? "../try/it.html" : "../try/"; }
 i18n.apply(); words();
-i18n.onChange(() => { words(); draw(); G.draw(); T.draw(); C.draw(); R.draw(); });
+i18n.onChange(() => { words(); draw(); G.draw(); T.draw(); C.draw(); U.draw(); R.draw(); });
 onChange(look);
 await look();
 new ResizeObserver(tracks).observe($("map"));

@@ -59,8 +59,16 @@ full time, start on the day of the list, and get the bonus, title and hours usua
 ## The report
 
 A Word document for the management ([report.js](../staff/report.js)): the figures, the decision being tried, what changed
-since the earlier list, departments and countries, and how to read it all. It works nothing out: each part of the page hands
+since the earlier list, the deadlines ahead, departments and countries, and how to read it all. It works nothing out: each part of the page hands
 over what it shows, already in words. It names nobody, and can be read on the page before it is downloaded.
+
+## What the company owes
+
+The dates by which the employer of each country owes a pay gap report, the day to close a gap by, and what the AI Act asks
+of an employer that uses AI on its people ([duties.js](../staff/duties.js), [calendar.js](../staff/calendar.js)), with a
+calendar file for Outlook, Google and Apple. The law is not written here: the pay transparency kit and the AI Act kit hold
+it, with its sources and the day it was last checked, and hand it over through their `calendar.js`. A date that rests on the
+directive, because the country has no act yet, says so. The file names nobody.
 
 ## Two lists compared
 

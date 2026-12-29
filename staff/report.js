@@ -3,7 +3,7 @@
 //
 //   round(v)          -> euro as the tables of the report write them
 //   blocks(parts, t)  -> the document, as ../design/docx.js takes it. Pure.
-//     parts: { company, day, words, glance, trial, changes, check: { fix, look }, home }      trial, changes: or null
+//     parts: { company, day, words, glance, trial, changes, duties, check: { fix, look }, home }      trial, changes, duties: or null
 //   report({ at, i18n, parts }) -> { draw, ready(on) }                parts(): the parts as they are now, or null
 import { download } from "../design/table.js";
 import { word } from "../design/docx.js";
@@ -15,7 +15,7 @@ const plain = (s) => String(s ?? "").replaceAll("**", "");                    //
 // Money in a table of the report: whole figures line up, and the last digits of an estimate say nothing.
 export const round = (v) => { const by = Math.abs(v) >= 1e6 ? 1000 : 100; return Math.round(v / by) * by; };
 
-export function blocks({ company, day, words, glance, trial, changes, check, home }, t) {
+export function blocks({ company, day, words, glance, trial, changes, duties, check, home }, t) {
   const out = [{ h1: company ? t("rTitleOf", { c: plain(company) }) : t("rTitle") }, { small: t("rDay", { d: day }) }];
   for (const p of String(words ?? "").split(/\n+/).map((x) => plain(x).trim()).filter(Boolean)) out.push({ p });
   out.push({ h2: t("rShort") });
@@ -31,6 +31,7 @@ export function blocks({ company, day, words, glance, trial, changes, check, hom
     for (const l of changes.lines) out.push({ li: plain(l) });
     if (changes.bill) out.push({ table: changes.bill, widths: [60, 26] });
   }
+  if (duties) out.push({ h2: t("oTitle") }, { table: duties.rows.map((r) => r.map(plain)), widths: [22, 40, 38] }, { small: duties.note });
   for (const x of glance.tables) out.push({ h2: x.title }, { table: x.rows.map((r) => r.map(plain)), widths: x.rows[0].map((_, i) => (i ? 16 : 28)) }, ...(x.note ? [{ small: x.note }] : []));
   out.push({ h2: t("rRead") });
   for (const s of glance.stops) if (s.note) out.push({ li: `**${plain(s.name)}.** ${plain(s.note)}` });

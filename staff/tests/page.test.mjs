@@ -1,4 +1,4 @@
-// The staff page in a browser, with the four tools it asks beside it as on the published site.
+// The staff page in a browser, with the tools it asks beside it as on the published site.
 //
 //   node staff/tests/page.test.mjs FOLDER      FOLDER holds the tools' repositories
 import assert from "node:assert/strict";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const folder = process.argv[2], site = fileURLToPath(new URL("../..", import.meta.url)), TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".csv": "text/csv", ".woff2": "font/woff2" };
-const TOOL = /^\/(workforce-cost-model|strategic-workforce-plan|pay-transparency-readiness-kit|hr-people-analytics)\/(?:tool|simulator)\/(.*)$/;
+const TOOL = /^\/(workforce-cost-model|strategic-workforce-plan|pay-transparency-readiness-kit|hr-people-analytics|ai-act-hr-readiness-kit)\/(?:tool|simulator)\/(.*)$/;
 const server = createServer(async (q, a) => {
   const path = normalize(decodeURIComponent(new URL(q.url, "http://x").pathname)), m = path.match(TOOL), file = m ? join(folder, m[1], "web", m[2] || "index.html") : join(site, path.endsWith("/") ? `${path}index.html` : path);
   try { const body = await readFile(file); a.writeHead(200, { "content-type": TYPE[extname(file)] || "application/octet-stream" }); a.end(body); } catch { a.writeHead(404); a.end(); }
@@ -182,9 +182,10 @@ await test("the report in Word follows the page: the decision and the comparison
   await page.goto(base);
   assert.equal(await page.locator("#report").count(), 0);
   await sample(page);
+  await page.waitForSelector(".dates");
   await page.click("#report summary"); await page.waitForSelector("#r-paper h4");
   const paper = page.locator("#r-paper"), heads = () => paper.locator("h4").allInnerTexts();
-  assert.deepEqual(await heads(), ["In short", "Departments side by side", "Countries side by side", "How to read the figures"]);
+  assert.deepEqual(await heads(), ["In short", "What the company owes, and by when", "Departments side by side", "Countries side by side", "How to read the figures"]);
   assert.match(await paper.innerText(), /3,443 people/);
   await page.fill("#r-words", "Our words <b>first</b>.");
   assert.match(await paper.innerText(), /Our words <b>first<\/b>\./);
@@ -195,8 +196,39 @@ await test("the report in Word follows the page: the decision and the comparison
   assert.equal(file.suggestedFilename(), "staff_report_2026-06-30.docx");
   assert.match(xml, /The decision being considered/);
   await page.click("[data-trial=none]"); await page.click("[data-changes=close]");
-  assert.equal((await heads()).length, 4);
+  assert.equal((await heads()).length, 5);
 });
+await test("what the company owes: dates from the two kits, without AI, in Italian, and in a calendar file", async (page) => {
+  await sample(page);
+  await page.waitForSelector(".dates");
+  const kinds = () => page.locator("[data-duty]").evaluateAll((xs) => xs.map((x) => x.dataset.duty));
+  assert.deepEqual(await kinds(), ["report", "ai", "remedy"]);
+  assert.deepEqual(await page.locator(".where b").allInnerTexts(), ["Poland", "Italy", "Germany", "Spain"]);
+  assert.equal(await page.locator(".where .is-national").count(), 2);
+  await page.uncheck("#o-ai");
+  assert.deepEqual(await kinds(), ["report", "remedy"]);
+  await page.check("#o-ai");
+  await page.click("[data-lang=it]");
+  await page.waitForFunction(() => /Uso secondo le istruzioni/.test(document.querySelector("#duties")?.textContent));
+  assert.doesNotMatch(await page.locator("#duties").innerText(), /every year|people|undefined|\{\w+\}/);
+  const [file] = await Promise.all([page.waitForEvent("download"), page.click("[data-duties=save]")]), ics = (await readFile(await file.path(), "utf8")).replace(/\r\n /g, "");
+  assert.equal(file.suggestedFilename(), "scadenze_hr.ics");
+  assert.match(ics, /SUMMARY:Rapporto sul divario retributivo: Italia\r\n/);
+  assert.match(ics, /SUMMARY:Rapporto sul divario retributivo: Polonia \(da confermare\)/);
+  assert.equal(await wide(page), 0);
+});
+await test("one of the two kits out of reach, a small employer, on a phone", async (page) => {
+  await page.route("**/ai-act-hr-readiness-kit/**", (r) => r.abort());
+  await page.goto(base);
+  await page.setInputFiles("#file", { name: "staff.csv", mimeType: "text/csv", buffer: Buffer.from(["Employee ID;Department;Country", ...Array.from({ length: 148 }, (_, i) => `${i};Care;${i < 95 ? "Italy" : "Spain"}`)].join("\n")) });
+  await page.waitForSelector("#duties .held");
+  const text = await page.locator("#duties").innerText();
+  assert.match(text, /did not answer/);
+  assert.match(text, /No report owed for the number of people: Italy \(95\)/);
+  assert.match(text, /Italy: 95 people\. At 100 a report is owed, the first by 7 June 2031/);
+  assert.deepEqual(await page.locator(".dates time").allInnerTexts(), ["7 June 2031", "7 December 2031"]);
+  assert.equal(await wide(page), 0);
+}, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 await test("a decision on a phone, with one tool out of reach", async (page) => {
   await page.route("**/pay-transparency-readiness-kit/**", (r) => r.abort());
   await sample(page);
