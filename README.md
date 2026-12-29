@@ -1,6 +1,6 @@
 # d0m3n1c0x.github.io
 
-The front page of my portfolio: three projects readable in two minutes, then the rest.
+The front page of my portfolio: who I am and three projects to look at first, in a minute, then the rest.
 Live at **https://d0m3n1c0x.github.io/**.
 
 One HTML file. The map and the covers in it are drawn by `brand/metro` (below); the rest is written by hand. The short loops in `media/` are recorded from the live project pages with
